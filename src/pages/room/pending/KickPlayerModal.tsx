@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react';
+import { Fragment, useContext, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import tw from 'tailwind-styled-components';
 
@@ -43,7 +43,7 @@ export const KickPlayerModal = ({
       .catch((error) => setErrorMessage(error.message));
 
   return (
-    <div>
+    <Fragment>
       <HeadContent>
         <Title>{t('room.kick_room')}</Title>
       </HeadContent>
@@ -60,6 +60,6 @@ export const KickPlayerModal = ({
           closeMessage={() => setErrorMessage('')}
         />
       )}
-    </div>
+    </Fragment>
   );
 };
