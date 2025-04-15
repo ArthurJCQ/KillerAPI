@@ -34,7 +34,6 @@ function t(
   return i18nTranslate(key, interpolations);
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 function useTranslation() {
   const { t: translateFunc, ...i18nTranslation } = useI18nTranslation();
 
