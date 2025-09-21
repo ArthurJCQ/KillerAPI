@@ -14,11 +14,8 @@ export function useLeaveRoom() {
     });
   };
 
-  const onSuccess = async () => {
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ['session'] }),
-      queryClient.invalidateQueries({ queryKey: ['room'] }),
-    ]);
+  const onSuccess = () => {
+    queryClient.invalidateQueries({ queryKey: ['session'] });
   };
 
   return useMutation({
