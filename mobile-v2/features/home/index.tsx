@@ -30,7 +30,7 @@ export function Home() {
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
-            refreshing={session.isFetching}
+            refreshing={session.isPending}
             onRefresh={session.refetch}
           />
         }

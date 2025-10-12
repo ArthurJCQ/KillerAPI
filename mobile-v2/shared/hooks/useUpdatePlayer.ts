@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { PLAYER_ENDPOINT } from '@/shared/constants/endpoints';
 import { type Session } from '@/shared/types/session';
@@ -17,6 +17,8 @@ interface SessionUpdate {
 }
 
 export function useUpdatePlayer() {
+  const queryClient = useQueryClient();
+
   const mutationFn = async (session: Partial<SessionUpdate>) => {
     await wait(SHOW_LOADING_WAIT_TIME);
 
@@ -27,5 +29,9 @@ export function useUpdatePlayer() {
     });
   };
 
-  return useMutation({ mutationFn });
+  const onSuccess = () => {
+    queryClient.invalidateQueries({ queryKey: ['session'] });
+  };
+
+  return useMutation({ mutationFn, onSuccess });
 }
