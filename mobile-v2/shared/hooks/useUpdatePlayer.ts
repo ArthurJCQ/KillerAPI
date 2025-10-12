@@ -14,6 +14,7 @@ interface SessionUpdate {
   name: string;
   avatar: string;
   status: PlayerStatus;
+  expoPushToken?: string;
 }
 
 export function useUpdatePlayer() {
