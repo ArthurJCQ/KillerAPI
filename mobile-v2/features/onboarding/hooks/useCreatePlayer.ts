@@ -10,18 +10,23 @@ import { wait } from '@/shared/utils/wait';
 interface CreatePlayerParams {
   name: string;
   avatar: string;
+  expoPushToken?: string;
 }
 
 export function useCreatePlayer() {
   const queryClient = useQueryClient();
 
-  const mutationFn = async ({ name, avatar }: CreatePlayerParams) => {
+  const mutationFn = async ({
+    name,
+    avatar,
+    expoPushToken,
+  }: CreatePlayerParams) => {
     await wait(SHOW_LOADING_WAIT_TIME);
 
     return request<Session>({
       url: PLAYER_ENDPOINT,
       method: 'POST',
-      requestInit: { body: JSON.stringify({ name, avatar }) },
+      requestInit: { body: JSON.stringify({ name, avatar, expoPushToken }) },
     });
   };
 

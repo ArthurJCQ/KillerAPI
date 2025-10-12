@@ -1,3 +1,4 @@
+import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
 import { createRef } from 'react';
 import {
@@ -32,11 +33,17 @@ export function ChoosePseudo() {
   const createPlayer = useCreatePlayer();
   const { handleError } = useErrorHandler();
 
-  const handleCreatePlayer = () => {
+  const handleCreatePlayer = async () => {
+    const token = await Notifications.getExpoPushTokenAsync();
+
     if (!player?.name || !player?.avatar) return;
 
     createPlayer.mutate(
-      { name: player.name, avatar: player.avatar },
+      {
+        name: player.name,
+        avatar: player.avatar,
+        expoPushToken: token.data,
+      },
       {
         onSuccess: () => router.push('/onboarding/choose-room'),
         onError: handleError,
