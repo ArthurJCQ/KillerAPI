@@ -1,7 +1,0 @@
-{
-  "root": true,
-  "extends": ["global"],
-  "rules": {
-    "global-require": "off"
-  }
-}
