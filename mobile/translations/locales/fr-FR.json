@@ -90,7 +90,7 @@
   "room.killed.message": "Quelqu'un a réussi à vous tuer ?",
   "room.killed.notify": "Cliquez sur le bouton ci-dessous pour informer les autres joueurs que vous avez été tué.",
   "room.killed.button": "Confirmer ma mort",
-  "room.player.killed.title": "Dommage ! Vous êtes mort.",
+  "room.player.killed.title": "Vous êtes mort.",
   "room.player.killed.resume": "Les morts ne racontent pas d'histoires... Vous devez juste attendre la fin du jeu.",
   "room.player.killed.modal.title": "Tué par ma cible",
   "room.player.killed.modal.warning": "Vous ne pourrez plus jouer à cette partie et serez considéré comme mort !",

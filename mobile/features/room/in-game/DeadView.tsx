@@ -21,6 +21,8 @@ import { useTranslation } from '@/translations';
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useLeaveRoom } from '../hooks/useLeaveRoom';
 
+import { GameStats } from './GameStats';
+
 export function DeadView() {
   const insets = useSafeAreaInsets();
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
@@ -92,6 +94,7 @@ export function DeadView() {
               </View>
             )}
           </View>
+          <GameStats />
         </ScrollView>
 
         <View style={[styles.bottomActions, { paddingBottom: insets.bottom }]}>

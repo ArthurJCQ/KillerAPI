@@ -15,6 +15,7 @@ import { LoadingState } from '../state/LoadingState';
 
 import { ConfirmKill } from './ConfirmKill';
 import { DeadView } from './DeadView';
+import { GameStats } from './GameStats';
 import SettingsIcon from './icons/settings.svg';
 import { MissionView } from './MissionView';
 import { SpectatingView } from './SpectatingView';
@@ -88,6 +89,7 @@ export function InGameRoom() {
             mission={session.data.assignedMission}
             targetPlayer={session.data.target}
           />
+          <GameStats />
         </ScrollView>
         <ConfirmKill session={session.data} />
       </FadeInView>

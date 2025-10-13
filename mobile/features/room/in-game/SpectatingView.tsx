@@ -9,16 +9,15 @@ import {
   RefreshControl,
 } from 'react-native';
 
-import { Avatar } from '@/shared/components/Avatar';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { COLORS } from '@/shared/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
-import { type Player } from '@/shared/types/player';
 import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
+import { GameStats } from './GameStats';
 import SettingsIcon from './icons/settings.svg';
 
 export function SpectatingView() {
@@ -31,60 +30,6 @@ export function SpectatingView() {
     session.refetch();
     room.refetch();
   };
-
-  const getPlayersAlive = () => {
-    return (
-      room.data?.players.filter((player) => player.status === 'ALIVE') || []
-    );
-  };
-
-  const getPlayersKilled = () => {
-    return (
-      room.data?.players.filter((player) => player.status === 'KILLED') || []
-    );
-  };
-
-  const getPlayerStatusColor = (status: string) => {
-    switch (status) {
-      case 'ALIVE':
-        return '#4CAF50'; // Vert pour vivant
-      case 'KILLED':
-        return '#FF6B6B'; // Rouge pour mort
-      case 'SPECTATING':
-        return COLORS.textSecondaryColor; // Gris pour spectateur
-      default:
-        return COLORS.textSecondaryColor;
-    }
-  };
-
-  const getPlayerStatusEmoji = (status: string) => {
-    switch (status) {
-      case 'ALIVE':
-        return '💚';
-      case 'KILLED':
-        return '💀';
-      case 'SPECTATING':
-        return '👁️';
-      default:
-        return '❓';
-    }
-  };
-
-  const getPlayerStatusText = (status: string) => {
-    switch (status) {
-      case 'ALIVE':
-        return 'Vivant';
-      case 'KILLED':
-        return 'Éliminé';
-      case 'SPECTATING':
-        return 'Spectateur';
-      default:
-        return 'Inconnu';
-    }
-  };
-
-  const alivePlayers = getPlayersAlive();
-  const killedPlayers = getPlayersKilled();
 
   return (
     <View style={styles.container}>
@@ -107,7 +52,6 @@ export function SpectatingView() {
               onPress: () => router.push(`/room/${roomId}/in-game/settings`),
             }}
           />
-
           {/* Game Master Info */}
           <View style={styles.gameMasterCard}>
             <Image
@@ -133,119 +77,7 @@ export function SpectatingView() {
             </Text>
           </View>
 
-          {/* Game Stats */}
-          <View style={styles.statsCard}>
-            <Text style={styles.statsTitle}>📊 Statistiques de la partie</Text>
-            <View style={styles.statsContainer}>
-              <View style={styles.statItem}>
-                <Text style={styles.statNumber}>{alivePlayers.length}</Text>
-                <Text style={styles.statLabel}>Joueurs vivants</Text>
-              </View>
-              <View style={styles.statDivider} />
-              <View style={styles.statItem}>
-                <Text style={styles.statNumber}>{killedPlayers.length}</Text>
-                <Text style={styles.statLabel}>Joueurs morts</Text>
-              </View>
-              <View style={styles.statDivider} />
-              <View style={styles.statItem}>
-                <Text style={styles.statNumber}>
-                  {room.data?.missions.length || 0}
-                </Text>
-                <Text style={styles.statLabel}>Missions total</Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Alive Players */}
-          {alivePlayers.length > 0 && (
-            <View style={styles.playersSection}>
-              <Text style={styles.sectionTitle}>
-                💚 Joueurs encore en vie ({alivePlayers.length})
-              </Text>
-              <Text style={styles.sectionDescription}>
-                Ces joueurs sont encore dans la partie et tentent de survivre
-              </Text>
-              <View style={styles.playersContainer}>
-                {alivePlayers.map((player: Player) => (
-                  <View key={player.id} style={styles.playerCard}>
-                    <Avatar avatarId={player.avatar} size={70} />
-                    <View style={styles.playerInfo}>
-                      <View style={styles.playerNameContainer}>
-                        <Text style={styles.playerName}>{player.name}</Text>
-                        {player.id === room.data?.admin.id && (
-                          <Text style={styles.adminBadge}>Admin</Text>
-                        )}
-                      </View>
-                      <View style={styles.playerStatusContainer}>
-                        <Text style={styles.playerStatusEmoji}>
-                          {getPlayerStatusEmoji(player.status)}
-                        </Text>
-                        <Text
-                          style={[
-                            styles.playerStatus,
-                            { color: getPlayerStatusColor(player.status) },
-                          ]}
-                        >
-                          {getPlayerStatusText(player.status)}
-                        </Text>
-                      </View>
-                    </View>
-                  </View>
-                ))}
-              </View>
-            </View>
-          )}
-
-          {/* Killed Players */}
-          {killedPlayers.length > 0 && (
-            <View style={styles.playersSection}>
-              <Text style={styles.sectionTitle}>
-                💀 Joueurs éliminés ({killedPlayers.length})
-              </Text>
-              <Text style={styles.sectionDescription}>
-                Ces joueurs ont été éliminés et ne peuvent plus jouer
-              </Text>
-              <View style={styles.playersContainer}>
-                {killedPlayers.map((player: Player) => (
-                  <View
-                    key={player.id}
-                    style={[styles.playerCard, styles.killedPlayerCard]}
-                  >
-                    <Avatar
-                      avatarId={player.avatar}
-                      size={70}
-                      style={styles.killedAvatar}
-                    />
-                    <View style={styles.playerInfo}>
-                      <View style={styles.playerNameContainer}>
-                        <Text
-                          style={[styles.playerName, styles.killedPlayerName]}
-                        >
-                          {player.name}
-                        </Text>
-                        {player.id === room.data?.admin.id && (
-                          <Text style={styles.adminBadge}>Admin</Text>
-                        )}
-                      </View>
-                      <View style={styles.playerStatusContainer}>
-                        <Text style={styles.playerStatusEmoji}>
-                          {getPlayerStatusEmoji(player.status)}
-                        </Text>
-                        <Text
-                          style={[
-                            styles.playerStatus,
-                            { color: getPlayerStatusColor(player.status) },
-                          ]}
-                        >
-                          {getPlayerStatusText(player.status)}
-                        </Text>
-                      </View>
-                    </View>
-                  </View>
-                ))}
-              </View>
-            </View>
-          )}
+          <GameStats />
         </ScrollView>
       </FadeInView>
     </View>
