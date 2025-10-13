@@ -1,4 +1,4 @@
-import { type PropsWithChildren, useEffect, useRef } from 'react';
+import { type PropsWithChildren, useEffect, useMemo } from 'react';
 import { Animated } from 'react-native';
 
 interface Props extends PropsWithChildren {
@@ -6,7 +6,7 @@ interface Props extends PropsWithChildren {
 }
 
 export function FadeInView({ style, children }: Props) {
-  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const fadeAnim = useMemo(() => new Animated.Value(0), []);
 
   useEffect(() => {
     Animated.timing(fadeAnim, {

@@ -36,5 +36,5 @@ export function useRoomEvents() {
     });
 
     return () => roomEventSource.close();
-  }, [roomId, session.data?.id, room.refetch, session.refetch]);
+  }, [roomId, session.data?.id, room.refetch, session.refetch, room, session]);
 }

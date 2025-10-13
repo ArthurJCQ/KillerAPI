@@ -1,1 +1,1 @@
-cd mobile-v2 && npx lint-staged
+cd mobile && npx lint-staged

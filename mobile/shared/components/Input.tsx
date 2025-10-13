@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, TextInput, StyleSheet, Pressable } from 'react-native';
 
 import { COLORS } from '@/shared/constants/theme';
@@ -18,7 +18,7 @@ export function Input({
   innerRef,
   autoFocus = true,
 }: Props) {
-  const focusAnim = useRef(new Animated.Value(0)).current;
+  const focusAnim = useMemo(() => new Animated.Value(0), []);
   const [isFocused, setFocused] = useState(false);
   const textInputRef = useRef<TextInput>(null);
 

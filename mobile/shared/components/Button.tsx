@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useMemo } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -28,7 +28,7 @@ export function Button({
   customStyle,
   isLoading = false,
 }: Props) {
-  const focusAnim = useRef(new Animated.Value(0)).current;
+  const focusAnim = useMemo(() => new Animated.Value(0), []);
 
   const handlePressIn = () => {
     Animated.timing(focusAnim, {
