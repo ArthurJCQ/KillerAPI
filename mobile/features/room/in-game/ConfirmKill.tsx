@@ -29,7 +29,7 @@ export function ConfirmKill({ session }: ConfirmKillProps) {
   const handleKillPlayer = () => {
     if (!session.target) return;
 
-    killTargetRequest.mutate(session.target.id, {
+    killTargetRequest.mutate(session.id, {
       onError: handleError,
       onSuccess: () => setShowConfirmModal(false),
     });
