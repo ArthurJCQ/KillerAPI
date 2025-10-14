@@ -7,7 +7,6 @@ const queryClient = new QueryClient({
       retry: false,
       retryOnMount: false,
       refetchOnMount: false,
-      refetchOnWindowFocus: false,
     },
   },
 });

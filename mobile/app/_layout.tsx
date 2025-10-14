@@ -1,6 +1,8 @@
+import { focusManager } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
 import { Providers } from '@/shared/utils/providers';
 import { setupIntl } from '@/translations';
@@ -31,6 +33,15 @@ export default function RootLayout() {
 
   useEffect(() => {
     registerForPushNotificationsAsync();
+
+    // Listen to active focus and informs React Query to leverage window focus
+    const appStateListener = AppState.addEventListener('change', (status) =>
+      focusManager.setFocused(status === 'active'),
+    );
+
+    return () => {
+      appStateListener.remove();
+    };
   }, []);
 
   return (
