@@ -133,6 +133,7 @@
   "errors.MISSION_TOO_SHORT_CONTENT": "Mission trop courte.",
   "errors.CAN_NOT_MOVE_TO_IN_GAME": "Vous ne pouvez pas lancer une nouvelle partie car les conditions ne sont pas remplis.",
   "errors.ALREADY_EXIST": "Ce nom de joueur est déjà utilisé.",
+  "errors.ROOM_ALREADY_IN_GAME": "Cette partie est déjà en cours.",
   "privacy.policy.title": "Politique de confidentialité",
   "privacy.policy.description": "Cette Politique de confidentialité décrit comment vos informations personnelles sont collectées, utilisées et partagées lorsque vous utilisez notre application Killerparty (ci-après dénommée \"Application\").",
   "privacy.policy.information.title": "Informations collectées",
@@ -173,5 +174,12 @@
   "menu.language.french": "French (France)",
   "menu.language.english": "English (US)",
   "toast.mission.created": "Mission créée avec succès",
-  "toast.mission.deleted": "Mission supprimée avec succès"
+  "toast.mission.deleted": "Mission supprimée avec succès",
+  "room.kill.target.modal.title": "Éliminer votre cible",
+  "room.kill.target.your.target": "🎯 Votre cible",
+  "room.kill.target.mission.accomplished": "📋 Mission accomplie :",
+  "room.kill.target.notification.message": "En confirmant, une notification sera envoyée à {{targetName}} qui devra approuver son élimination.",
+  "room.kill.target.warning": "⚠️ Assurez-vous que votre cible a bien accompli la mission avant de confirmer !",
+  "room.kill.target.send.request": "Envoyer la demande 🎯",
+  "room.kill.target.sending": "Envoi en cours..."
 }

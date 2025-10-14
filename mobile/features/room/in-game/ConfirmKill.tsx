@@ -1,20 +1,24 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Session } from '@/shared/types/session';
+
+import { useKillTargetRequest } from '../hooks/useKillTargetRequest';
 
 interface ConfirmKillProps {
   session: Session;
 }
 
 export function ConfirmKill({ session }: ConfirmKillProps) {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const updatePlayer = useUpdatePlayer();
+  const killTargetRequest = useKillTargetRequest();
   const { handleError } = useErrorHandler();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
@@ -23,10 +27,12 @@ export function ConfirmKill({ session }: ConfirmKillProps) {
   };
 
   const handleKillPlayer = () => {
-    updatePlayer.mutate(
-      { id: session.id, status: 'KILLED' },
-      { onError: handleError, onSuccess: () => setShowConfirmModal(false) },
-    );
+    if (!session.target) return;
+
+    killTargetRequest.mutate(session.target.id, {
+      onError: handleError,
+      onSuccess: () => setShowConfirmModal(false),
+    });
   };
 
   const handleCancelKill = () => {
@@ -38,7 +44,7 @@ export function ConfirmKill({ session }: ConfirmKillProps) {
       <Button
         color="primary"
         onPress={handleShowConfirmModal}
-        text="Confirmer ma mort 💀"
+        text="Éliminer ma cible"
       />
 
       {/* Confirmation Modal */}
@@ -48,31 +54,78 @@ export function ConfirmKill({ session }: ConfirmKillProps) {
         animationType="fade"
         onRequestClose={handleCancelKill}
       >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>Êtes-vous sûr ?</Text>
+        <TouchableOpacity
+          style={styles.modalOverlay}
+          activeOpacity={1}
+          onPress={handleCancelKill}
+        >
+          <TouchableOpacity
+            style={styles.modalContent}
+            activeOpacity={1}
+            onPress={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={handleCancelKill}
+            >
+              <Text style={styles.closeButtonText}>✕</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.modalTitle}>
+              {t('room.kill.target.modal.title')}
+            </Text>
+
+            {/* Target Player Info */}
+            {session.target && (
+              <View style={styles.targetInfo}>
+                <Avatar avatarId={session.target.avatar} size={60} />
+                <View style={styles.targetDetails}>
+                  <Text style={styles.targetName}>{session.target.name}</Text>
+                  <Text style={styles.targetLabel}>
+                    {t('room.kill.target.your.target')}
+                  </Text>
+                </View>
+              </View>
+            )}
+
+            {/* Mission Info */}
+            {session.assignedMission && (
+              <View style={styles.missionInfo}>
+                <Text style={styles.missionLabel}>
+                  {t('room.kill.target.mission.accomplished')}
+                </Text>
+                <Text style={styles.missionContent}>
+                  {session.assignedMission.content}
+                </Text>
+              </View>
+            )}
+
             <Text style={styles.modalMessage}>
-              Voulez-vous vraiment confirmer votre mort ? Cette action est
-              irréversible.
+              {t('room.kill.target.notification.message', {
+                targetName: session.target?.name,
+              })}
             </Text>
 
             <View style={styles.modalButtons}>
               <TouchableOpacity
-                style={[styles.modalButton, styles.cancelButton]}
-                onPress={handleCancelKill}
-              >
-                <Text style={styles.cancelButtonText}>Annuler</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.modalButton, styles.confirmButton]}
+                style={[
+                  styles.modalButton,
+                  styles.confirmButton,
+                  killTargetRequest.isPending && styles.disabledButton,
+                ]}
                 onPress={handleKillPlayer}
+                disabled={killTargetRequest.isPending}
               >
-                <Text style={styles.confirmButtonText}>Confirmer 💀</Text>
+                <Text style={styles.confirmButtonText}>
+                  {killTargetRequest.isPending
+                    ? t('room.kill.target.sending')
+                    : t('room.kill.target.send.request')}
+                </Text>
               </TouchableOpacity>
             </View>
-          </View>
-        </View>
+          </TouchableOpacity>
+        </TouchableOpacity>
       </Modal>
     </View>
   );
@@ -99,6 +152,24 @@ const styles = StyleSheet.create({
     padding: 20,
     width: '90%',
     maxWidth: 400,
+    position: 'relative',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 16,
+    right: 16,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: COLORS.inputBorderColor,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1,
+  },
+  closeButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: COLORS.textSecondaryColor,
   },
   modalTitle: {
     fontSize: 20,
@@ -106,6 +177,7 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimaryColor,
     textAlign: 'center',
     marginBottom: 12,
+    paddingRight: 40, // Account for close button
   },
   modalMessage: {
     fontSize: 16,
@@ -131,6 +203,10 @@ const styles = StyleSheet.create({
   confirmButton: {
     backgroundColor: '#DC2626',
   },
+  disabledButton: {
+    backgroundColor: '#9CA3AF',
+    opacity: 0.6,
+  },
   cancelButtonText: {
     fontSize: 16,
     fontWeight: '600',
@@ -140,5 +216,58 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#FFFFFF',
+  },
+  targetInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.secondaryBackgroundColor,
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+    gap: 12,
+  },
+  targetDetails: {
+    flex: 1,
+  },
+  targetName: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: COLORS.textPrimaryColor,
+    marginBottom: 4,
+  },
+  targetLabel: {
+    fontSize: 14,
+    color: COLORS.textSecondaryColor,
+    fontWeight: '500',
+  },
+  targetNameInline: {
+    fontWeight: '700',
+    color: COLORS.textPrimaryColor,
+  },
+  missionInfo: {
+    backgroundColor: COLORS.secondaryBackgroundColor,
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+  },
+  missionLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: COLORS.textSecondaryColor,
+    marginBottom: 8,
+  },
+  missionContent: {
+    fontSize: 16,
+    color: COLORS.textPrimaryColor,
+    lineHeight: 22,
+    fontStyle: 'italic',
+  },
+  modalWarning: {
+    fontSize: 14,
+    color: '#F59E0B',
+    textAlign: 'center',
+    marginBottom: 20,
+    lineHeight: 20,
+    fontWeight: '500',
   },
 });

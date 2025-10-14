@@ -172,6 +172,13 @@
   "create.room.free.for.all.mode.confirm.button": "Choose the « Free for All » mode",
   "menu.language.french": "French (France)",
   "menu.language.english": "English (US)",
-  "toast.mission.created": "Mission créée avec succès",
-  "toast.mission.deleted": "Mission successfully deleted"
+  "toast.mission.created": "Mission successfully created",
+  "toast.mission.deleted": "Mission successfully deleted",
+  "room.kill.target.modal.title": "Eliminate your target",
+  "room.kill.target.your.target": "🎯 Your target",
+  "room.kill.target.mission.accomplished": "📋 Mission accomplished:",
+  "room.kill.target.notification.message": "By confirming, a notification will be sent to {targetName} who will need to approve their elimination.",
+  "room.kill.target.warning": "⚠️ Make sure your target has completed the mission before confirming!",
+  "room.kill.target.send.request": "Send request 🎯",
+  "room.kill.target.sending": "Sending..."
 }
