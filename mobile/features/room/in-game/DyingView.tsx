@@ -1,4 +1,3 @@
-import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
   Image,
@@ -20,15 +19,12 @@ import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Session } from '@/shared/types/session';
 
-import SettingsIcon from './icons/settings.svg';
-
 interface DyingViewProps {
   session: Session;
 }
 
 export function DyingView({ session }: DyingViewProps) {
   const insets = useSafeAreaInsets();
-  const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const { handleError } = useErrorHandler();
   const sessionQuery = useGetSession();
   const updatePlayer = useUpdatePlayer();
@@ -62,13 +58,7 @@ export function DyingView({ session }: DyingViewProps) {
             />
           }
         >
-          <Header
-            title="Élimination en cours"
-            rightAction={{
-              icon: SettingsIcon,
-              onPress: () => router.push(`/room/${roomId}/in-game/settings`),
-            }}
-          />
+          <Header title="Élimination en cours" />
 
           <View style={styles.mainContent}>
             <Image
@@ -125,13 +115,6 @@ export function DyingView({ session }: DyingViewProps) {
               </Text>
 
               <View style={styles.modalButtons}>
-                <TouchableOpacity
-                  style={[styles.modalButton, styles.cancelButton]}
-                  onPress={handleCancelConfirm}
-                >
-                  <Text style={styles.cancelButtonText}>Annuler</Text>
-                </TouchableOpacity>
-
                 <TouchableOpacity
                   style={[
                     styles.modalButton,
@@ -259,20 +242,12 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   },
-  cancelButton: {
-    backgroundColor: COLORS.inputBorderColor,
-  },
   confirmModalButton: {
     backgroundColor: '#DC2626',
   },
   disabledButton: {
     backgroundColor: '#9CA3AF',
     opacity: 0.6,
-  },
-  cancelButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.textPrimaryColor,
   },
   confirmModalButtonText: {
     fontSize: 16,
