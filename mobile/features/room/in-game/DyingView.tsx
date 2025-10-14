@@ -19,8 +19,6 @@ import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Session } from '@/shared/types/session';
 
-import { GameStats } from './GameStats';
-
 interface DyingViewProps {
   session: Session;
 }
@@ -60,31 +58,20 @@ export function DyingView({ session }: DyingViewProps) {
             />
           }
         >
-          <Header title="Demande d'élimination" />
+          <Header title="Élimination en cours" />
 
           <View style={styles.mainContent}>
             <Image source={require('./images/dead.png')} style={styles.image} />
 
             <Text style={styles.title}>
-              Vous êtes visé par un autre joueur!
+              Vous êtes visé par un autre joueur !
             </Text>
 
             <Text style={styles.description}>
               Un autre joueur prétend vous avoir éliminé. Vous devez confirmer
               ou contester cette élimination.
             </Text>
-
-            <View style={styles.warningBox}>
-              <Text style={styles.warningTitle}>⚠️ Important</Text>
-              <Text style={styles.warningText}>
-                • Si vous confirmez, vous serez éliminé définitivement{'\n'}• Si
-                vous contestez, l'accusation sera rejetée{'\n'}• Soyez honnête :
-                avez-vous vraiment fait la mission ?
-              </Text>
-            </View>
           </View>
-
-          <GameStats />
         </ScrollView>
 
         <View style={[styles.bottomActions, { paddingBottom: insets.bottom }]}>
@@ -172,9 +159,8 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
   },
   image: {
-    width: 120,
-    height: 120,
-    marginBottom: 20,
+    width: 300,
+    height: 300,
   },
   title: {
     fontSize: 24,
@@ -191,24 +177,6 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
 
-  warningBox: {
-    backgroundColor: '#FEF3C7',
-    borderRadius: 12,
-    padding: 16,
-    width: '100%',
-    marginBottom: 20,
-  },
-  warningTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#92400E',
-    marginBottom: 8,
-  },
-  warningText: {
-    fontSize: 14,
-    color: '#92400E',
-    lineHeight: 20,
-  },
   bottomActions: {
     paddingHorizontal: 20,
     paddingTop: 20,

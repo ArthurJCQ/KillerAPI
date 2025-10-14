@@ -11,11 +11,11 @@ import { type Session } from '@/shared/types/session';
 
 import { useKillTargetRequest } from '../hooks/useKillTargetRequest';
 
-interface ConfirmKillProps {
+interface RequestKillProps {
   session: Session;
 }
 
-export function ConfirmKill({ session }: ConfirmKillProps) {
+export function RequestKill({ session }: RequestKillProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const killTargetRequest = useKillTargetRequest();

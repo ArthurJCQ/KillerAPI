@@ -13,12 +13,12 @@ import { useLeaveRoom } from '../hooks/useLeaveRoom';
 import { ErrorState } from '../state/ErrorState';
 import { LoadingState } from '../state/LoadingState';
 
-import { ConfirmKill } from './ConfirmKill';
 import { DeadView } from './DeadView';
 import { DyingView } from './DyingView';
 import { GameStats } from './GameStats';
 import SettingsIcon from './icons/settings.svg';
 import { MissionView } from './MissionView';
+import { RequestKill } from './RequestKill';
 import { SpectatingView } from './SpectatingView';
 
 export function InGameRoom() {
@@ -96,7 +96,7 @@ export function InGameRoom() {
           />
           <GameStats />
         </ScrollView>
-        <ConfirmKill session={session.data} />
+        <RequestKill session={session.data} />
       </FadeInView>
     </View>
   );
