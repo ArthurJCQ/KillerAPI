@@ -78,11 +78,10 @@ export function DeadView() {
             </Text>
 
             <View style={styles.infoBox}>
-              <Text style={styles.infoTitle}>ℹ️ Que faire maintenant ?</Text>
+              <Text style={styles.infoTitle}>Que faire maintenant ?</Text>
               <Text style={styles.infoText}>
-                • Vous pouvez rester pour voir la fin de la partie{'\n'}• Ou
-                quitter définitivement cette partie{'\n'}• Malheureusement, vous
-                ne pourrez plus revenir si vous quittez.
+                Vous pouvez rester pour voir la fin de la partie ou quitter
+                définitivement cette partie
               </Text>
             </View>
 
@@ -143,7 +142,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.secondaryBackgroundColor,
     padding: 20,
     borderRadius: 12,
-    marginBottom: 24,
   },
   infoTitle: {
     fontSize: 16,

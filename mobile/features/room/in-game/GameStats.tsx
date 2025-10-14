@@ -67,34 +67,11 @@ export function GameStats() {
 
   return (
     <View>
-      {/* Game Stats */}
-      <View style={styles.statsCard}>
-        <Text style={styles.statsTitle}>Statistiques de la partie</Text>
-        <View style={styles.statsContainer}>
-          <View style={styles.statItem}>
-            <Text style={styles.statNumber}>{alivePlayers.length}</Text>
-            <Text style={styles.statLabel}>Joueurs vivants</Text>
-          </View>
-          <View style={styles.statDivider} />
-          <View style={styles.statItem}>
-            <Text style={styles.statNumber}>{killedPlayers.length}</Text>
-            <Text style={styles.statLabel}>Joueurs morts</Text>
-          </View>
-          <View style={styles.statDivider} />
-          <View style={styles.statItem}>
-            <Text style={styles.statNumber}>
-              {room.data?.missions.length || 0}
-            </Text>
-            <Text style={styles.statLabel}>Missions total</Text>
-          </View>
-        </View>
-      </View>
-
       {/* Alive Players */}
       {alivePlayers.length > 0 && (
         <View style={styles.playersSection}>
           <Text style={styles.sectionTitle}>
-            💚 Joueurs encore en vie ({alivePlayers.length})
+            💚 Joueurs en vie ({alivePlayers.length})
           </Text>
           <Text style={styles.sectionDescription}>
             Ces joueurs sont encore dans la partie et tentent de survivre
@@ -183,46 +160,6 @@ export function GameStats() {
 }
 
 const styles = StyleSheet.create({
-  statsCard: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 15,
-    padding: 20,
-    marginHorizontal: 20,
-    marginBottom: 20,
-  },
-  statsTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.textPrimaryColor,
-    marginBottom: 15,
-    textAlign: 'center',
-  },
-  statsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-  },
-  statItem: {
-    alignItems: 'center',
-    flex: 1,
-  },
-  statNumber: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.buttonPrimaryColor,
-    marginBottom: 4,
-  },
-  statLabel: {
-    fontSize: 12,
-    color: COLORS.textSecondaryColor,
-    textAlign: 'center',
-  },
-  statDivider: {
-    width: 1,
-    height: 40,
-    backgroundColor: COLORS.inputBorderColor,
-    marginHorizontal: 10,
-  },
   playersSection: {
     marginHorizontal: 20,
     marginBottom: 20,

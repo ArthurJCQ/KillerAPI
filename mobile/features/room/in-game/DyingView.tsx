@@ -1,3 +1,4 @@
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
   Image,
@@ -19,12 +20,15 @@ import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Session } from '@/shared/types/session';
 
+import SettingsIcon from './icons/settings.svg';
+
 interface DyingViewProps {
   session: Session;
 }
 
 export function DyingView({ session }: DyingViewProps) {
   const insets = useSafeAreaInsets();
+  const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const { handleError } = useErrorHandler();
   const sessionQuery = useGetSession();
   const updatePlayer = useUpdatePlayer();
@@ -58,10 +62,19 @@ export function DyingView({ session }: DyingViewProps) {
             />
           }
         >
-          <Header title="Élimination en cours" />
+          <Header
+            title="Élimination en cours"
+            rightAction={{
+              icon: SettingsIcon,
+              onPress: () => router.push(`/room/${roomId}/in-game/settings`),
+            }}
+          />
 
           <View style={styles.mainContent}>
-            <Image source={require('./images/dead.png')} style={styles.image} />
+            <Image
+              source={require('./images/dying.png')}
+              style={styles.image}
+            />
 
             <Text style={styles.title}>
               Vous êtes visé par un autre joueur !
