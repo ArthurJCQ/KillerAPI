@@ -134,6 +134,7 @@
   "errors.CAN_NOT_MOVE_TO_IN_GAME": "Vous ne pouvez pas lancer une nouvelle partie car les conditions ne sont pas remplis.",
   "errors.ALREADY_EXIST": "Ce nom de joueur est déjà utilisé.",
   "errors.ROOM_ALREADY_IN_GAME": "Cette partie est déjà en cours.",
+  "errors.CREATE_ROOM_UNAUTHORIZED": "Vous ne pouvez pas créer une partie car vous n'êtes pas autorisé à le faire.",
   "privacy.policy.title": "Politique de confidentialité",
   "privacy.policy.description": "Cette Politique de confidentialité décrit comment vos informations personnelles sont collectées, utilisées et partagées lorsque vous utilisez notre application Killerparty (ci-après dénommée \"Application\").",
   "privacy.policy.information.title": "Informations collectées",
