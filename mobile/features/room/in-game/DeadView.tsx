@@ -131,25 +131,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  skullContainer: {
-    marginBottom: 24,
-    padding: 20,
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 100,
-    borderWidth: 3,
-    borderColor: COLORS.errorColor,
-  },
-  skullEmoji: {
-    fontSize: 64,
-    textAlign: 'center',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: COLORS.textPrimaryColor,
-    textAlign: 'center',
-    marginBottom: 16,
-  },
   description: {
     fontSize: 16,
     color: COLORS.textSecondaryColor,
@@ -194,9 +175,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.inputBorderColor,
     gap: 12,
-  },
-  leaveButton: {
-    backgroundColor: COLORS.errorColor,
   },
   image: {
     width: 300,

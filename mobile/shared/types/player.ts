@@ -1,4 +1,4 @@
-export type PlayerStatus = 'ALIVE' | 'KILLED' | 'SPECTATING';
+export type PlayerStatus = 'ALIVE' | 'DYING' | 'KILLED' | 'SPECTATING';
 
 export interface Player {
   id: number;

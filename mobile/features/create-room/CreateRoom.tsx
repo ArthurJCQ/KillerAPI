@@ -168,12 +168,6 @@ const styles = StyleSheet.create({
   modeSection: {
     gap: 5,
   },
-  modeSectionTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: COLORS.textPrimaryColor,
-    marginBottom: 8,
-  },
   modeCard: {
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 12,

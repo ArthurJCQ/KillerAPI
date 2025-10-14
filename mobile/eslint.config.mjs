@@ -1,3 +1,4 @@
+import { fixupPluginRules } from '@eslint/compat';
 import eslint from '@eslint/js';
 import tsParser from '@typescript-eslint/parser';
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -5,6 +6,7 @@ import importPlugin from 'eslint-plugin-import';
 import prettier from 'eslint-plugin-prettier/recommended';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
+import reactNative from 'eslint-plugin-react-native';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -16,7 +18,13 @@ export default defineConfig([
   reactHooks.configs.flat.recommended,
   {
     files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
-    plugins: { react, prettier },
+    plugins: {
+      react,
+      prettier,
+      'react-native': fixupPluginRules({
+        rules: reactNative.rules,
+      }),
+    },
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -33,8 +41,10 @@ export default defineConfig([
       },
     },
     rules: {
+      'react-native/no-unused-styles': 'error',
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-var-requires': 'off',
+
       'react/jsx-fragments': ['error', 'syntax'],
       'react/prop-types': 'off',
       'react/jsx-uses-react': 'off',

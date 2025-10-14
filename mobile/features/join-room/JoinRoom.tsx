@@ -80,9 +80,6 @@ const styles = StyleSheet.create({
   scrollViewContent: {
     flexGrow: 1,
   },
-  inputContainer: {
-    gap: 20,
-  },
   buttonContainer: {
     padding: 20,
     paddingBottom: 0,

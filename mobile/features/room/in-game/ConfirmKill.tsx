@@ -197,20 +197,12 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
   },
-  cancelButton: {
-    backgroundColor: COLORS.inputBorderColor,
-  },
   confirmButton: {
     backgroundColor: '#DC2626',
   },
   disabledButton: {
     backgroundColor: '#9CA3AF',
     opacity: 0.6,
-  },
-  cancelButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.textPrimaryColor,
   },
   confirmButtonText: {
     fontSize: 16,
@@ -240,10 +232,6 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondaryColor,
     fontWeight: '500',
   },
-  targetNameInline: {
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-  },
   missionInfo: {
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 12,
@@ -261,13 +249,5 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimaryColor,
     lineHeight: 22,
     fontStyle: 'italic',
-  },
-  modalWarning: {
-    fontSize: 14,
-    color: '#F59E0B',
-    textAlign: 'center',
-    marginBottom: 20,
-    lineHeight: 20,
-    fontWeight: '500',
   },
 });

@@ -119,13 +119,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 10,
   },
-  subtitle: {
-    textAlign: 'center',
-    color: COLORS.textSecondaryColor,
-    marginTop: 5,
-    fontSize: 18,
-    fontWeight: '400',
-  },
   actions: {
     padding: 20,
     paddingBottom: 0,

@@ -229,11 +229,6 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimaryColor,
     marginBottom: 16,
   },
-  sectionDescription: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    marginBottom: 15,
-  },
   infoCard: {
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 20,
@@ -299,17 +294,6 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     lineHeight: 20,
   },
-  toggleButton: {
-    backgroundColor: COLORS.buttonPrimaryColor,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 10,
-  },
-  toggleButtonText: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: '600',
-  },
   playersSection: {
     gap: 10,
   },
@@ -345,15 +329,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
-  emptyState: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  emptyStateText: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    fontStyle: 'italic',
-  },
 
   // Danger Section
   dangerSection: {
@@ -388,17 +363,5 @@ const styles = StyleSheet.create({
   leaveButton: {
     backgroundColor: '#FF6B6B',
     width: '100%',
-  },
-
-  // Additional Section
-  additionalSection: {},
-  comingSoonText: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    textAlign: 'center',
-    fontStyle: 'italic',
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    padding: 20,
-    borderRadius: 15,
   },
 });

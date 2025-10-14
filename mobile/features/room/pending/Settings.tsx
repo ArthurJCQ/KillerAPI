@@ -300,22 +300,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.primaryBackgroundColor,
   },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingTop: 60,
-    paddingBottom: 20,
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-  },
-  closeButton: {
-    padding: 8,
-  },
   scrollView: {
     flex: 1,
   },
@@ -357,10 +341,6 @@ const styles = StyleSheet.create({
     color: COLORS.buttonPrimaryColor,
     fontWeight: '600',
   },
-  nameDisplayContainer: {
-    alignItems: 'center',
-    marginBottom: 8,
-  },
   nameEditContainer: {
     width: '100%',
     marginBottom: 16,
@@ -375,21 +355,6 @@ const styles = StyleSheet.create({
     flex: 1,
     marginTop: 10,
     padding: 15,
-  },
-  playerName: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-    marginBottom: 4,
-  },
-  editNameButton: {
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-  },
-  editNameText: {
-    fontSize: 14,
-    color: COLORS.buttonPrimaryColor,
-    fontWeight: '600',
   },
   playerStatus: {
     fontSize: 16,
@@ -466,17 +431,6 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     lineHeight: 20,
   },
-  toggleButton: {
-    backgroundColor: COLORS.buttonPrimaryColor,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 10,
-  },
-  toggleButtonText: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: '600',
-  },
   playersSection: {
     gap: 10,
   },
@@ -507,15 +461,6 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 14,
     fontWeight: '600',
-  },
-  emptyState: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  emptyStateText: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    fontStyle: 'italic',
   },
 
   // Modal Styles

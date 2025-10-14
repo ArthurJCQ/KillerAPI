@@ -70,19 +70,6 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 20,
   },
-
-  // Header
-  header: {
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-  headerTitle: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-    textAlign: 'center',
-    marginBottom: 8,
-  },
   headerSubtitle: {
     fontSize: 18,
     fontWeight: '600',
@@ -114,18 +101,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.textPrimaryColor,
     marginBottom: 8,
-  },
-  statusBadge: {
-    backgroundColor: COLORS.primaryBackgroundColor,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 15,
-    alignSelf: 'flex-start',
-  },
-  statusBadgeText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.textSecondaryColor,
   },
 
   // Mission Card

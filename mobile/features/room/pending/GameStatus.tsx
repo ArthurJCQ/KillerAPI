@@ -109,11 +109,6 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimaryColor,
     marginBottom: 8,
   },
-  sectionDescription: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    marginBottom: 15,
-  },
   conditionsContainer: {
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 15,

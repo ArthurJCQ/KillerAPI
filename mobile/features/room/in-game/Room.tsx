@@ -15,6 +15,7 @@ import { LoadingState } from '../state/LoadingState';
 
 import { ConfirmKill } from './ConfirmKill';
 import { DeadView } from './DeadView';
+import { DyingView } from './DyingView';
 import { GameStats } from './GameStats';
 import SettingsIcon from './icons/settings.svg';
 import { MissionView } from './MissionView';
@@ -53,6 +54,10 @@ export function InGameRoom() {
 
   if (session.data?.status === 'SPECTATING') {
     return <SpectatingView />;
+  }
+
+  if (session.data?.status === 'DYING') {
+    return <DyingView session={session.data} />;
   }
 
   if (
@@ -110,26 +115,5 @@ const styles = StyleSheet.create({
   },
   scrollViewContent: {
     flexGrow: 1,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 20,
-  },
-  loadingText: {
-    color: COLORS.textSecondaryColor,
-    fontSize: 16,
-  },
-  errorContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-  },
-  errorText: {
-    color: COLORS.textPrimaryColor,
-    fontSize: 16,
-    textAlign: 'center',
   },
 });

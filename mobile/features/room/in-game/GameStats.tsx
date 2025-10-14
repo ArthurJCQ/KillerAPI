@@ -183,46 +183,6 @@ export function GameStats() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.primaryBackgroundColor,
-  },
-  content: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollViewContent: {
-    flexGrow: 1,
-    paddingBottom: 20,
-  },
-  image: {
-    width: 150,
-    height: 150,
-    alignSelf: 'center',
-    marginBottom: 20,
-  },
-  gameMasterCard: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 15,
-    padding: 20,
-    marginHorizontal: 20,
-    margin: 20,
-  },
-  gameMasterTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  gameMasterDescription: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    lineHeight: 20,
-    textAlign: 'center',
-  },
   statsCard: {
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 15,
@@ -334,25 +294,5 @@ const styles = StyleSheet.create({
   playerStatus: {
     fontSize: 14,
     fontWeight: '500',
-  },
-  endGameCard: {
-    backgroundColor: '#1E3A2E',
-    borderRadius: 15,
-    padding: 20,
-    marginHorizontal: 20,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: '#4CAF50',
-  },
-  endGameTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#4CAF50',
-    marginBottom: 8,
-  },
-  endGameDescription: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    lineHeight: 20,
   },
 });

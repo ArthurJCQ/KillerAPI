@@ -217,22 +217,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.primaryBackgroundColor,
   },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingTop: 60,
-    paddingBottom: 20,
-  },
-  headerTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-  },
-  closeButton: {
-    padding: 8,
-  },
   scrollView: {
     flex: 1,
   },
@@ -274,10 +258,6 @@ const styles = StyleSheet.create({
     color: COLORS.buttonPrimaryColor,
     fontWeight: '600',
   },
-  nameDisplayContainer: {
-    alignItems: 'center',
-    marginBottom: 8,
-  },
   nameEditContainer: {
     width: '100%',
     marginBottom: 16,
@@ -292,26 +272,6 @@ const styles = StyleSheet.create({
     flex: 1,
     marginTop: 10,
     padding: 15,
-  },
-  playerName: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-    marginBottom: 4,
-  },
-  editNameButton: {
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-  },
-  editNameText: {
-    fontSize: 14,
-    color: COLORS.buttonPrimaryColor,
-    fontWeight: '600',
-  },
-  playerStatus: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.textSecondaryColor,
   },
 
   // Danger Section
@@ -347,92 +307,6 @@ const styles = StyleSheet.create({
   leaveButton: {
     backgroundColor: '#FF6B6B',
     width: '100%',
-  },
-
-  // Admin Section
-  adminSection: {
-    marginTop: 10,
-  },
-  adminCard: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 20,
-    padding: 20,
-    marginTop: 20,
-    shadowColor: COLORS.shadowColor,
-    shadowOffset: { width: 2, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-    borderWidth: 2,
-    borderColor: COLORS.buttonPrimaryColor,
-  },
-  adminHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  adminTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: COLORS.buttonPrimaryColor,
-  },
-  adminDescription: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    marginBottom: 16,
-    lineHeight: 20,
-  },
-  toggleButton: {
-    backgroundColor: COLORS.buttonPrimaryColor,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 10,
-  },
-  toggleButtonText: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  playersSection: {
-    gap: 10,
-  },
-  playerKickCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderRadius: 15,
-    padding: 15,
-    gap: 12,
-  },
-  playerInfoToKick: {
-    flex: 1,
-    gap: 4,
-  },
-  playerNameToKick: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.textPrimaryColor,
-  },
-  kickButton: {
-    backgroundColor: '#FF6B6B',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 10,
-  },
-  kickButtonText: {
-    color: 'white',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  emptyState: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  emptyStateText: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    fontStyle: 'italic',
   },
 
   // Modal Styles

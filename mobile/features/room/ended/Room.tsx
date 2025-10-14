@@ -322,42 +322,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
 
-  // Missions Section
-  missionsSection: {
-    marginBottom: 30,
-  },
-  missionsContainer: {
-    gap: 12,
-  },
-  missionCard: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 15,
-    padding: 16,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  missionNumber: {
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderRadius: 15,
-    width: 30,
-    height: 30,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-    marginTop: 2,
-  },
-  missionNumberText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.buttonPrimaryColor,
-  },
-  missionContent: {
-    flex: 1,
-    fontSize: 16,
-    color: COLORS.textPrimaryColor,
-    lineHeight: 22,
-  },
-
   // Actions Section
   actionsSection: {
     paddingHorizontal: 20,
@@ -366,20 +330,5 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.inputBorderColor,
     gap: 12,
-  },
-  primaryButton: {
-    backgroundColor: COLORS.buttonPrimaryColor,
-    borderRadius: 15,
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    alignItems: 'center',
-  },
-  primaryButtonPressed: {
-    backgroundColor: COLORS.buttonPrimaryPressedColor,
-  },
-  primaryButtonText: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: COLORS.buttonPrimaryTextColor,
   },
 });

@@ -99,22 +99,12 @@ const styles = StyleSheet.create({
   scrollViewContent: {
     flexGrow: 1,
   },
-  inputContainer: {
-    gap: 20,
-  },
   buttonContainer: {
     padding: 20,
     paddingBottom: 0,
     backgroundColor: COLORS.primaryBackgroundColor,
     borderTopWidth: 1,
     borderTopColor: COLORS.inputBorderColor,
-  },
-  lottie: {
-    width: 220,
-    height: 220,
-    marginTop: -20,
-    marginBottom: 20,
-    alignSelf: 'center',
   },
   avatar: {
     marginBottom: 20,
