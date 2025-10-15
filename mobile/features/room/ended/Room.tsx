@@ -71,7 +71,7 @@ export function EndedRoom() {
     return (
       <ErrorState
         refresh={handleRefresh}
-        refreshLoading={room.isFetching}
+        refreshLoading={room.isPending}
         leaveRoom={() => router.push('/')}
         leaveRoomLoading={false}
       />
