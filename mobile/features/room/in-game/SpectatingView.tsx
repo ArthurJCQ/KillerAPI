@@ -40,7 +40,7 @@ export function SpectatingView() {
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
-              refreshing={session.isFetching || room.isFetching}
+              refreshing={session.isPending || room.isPending}
               onRefresh={handleRefresh}
             />
           }

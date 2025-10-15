@@ -63,7 +63,7 @@ export function DeadView() {
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
-              refreshing={session.isFetching}
+              refreshing={session.isPending}
               onRefresh={session.refetch}
             />
           }

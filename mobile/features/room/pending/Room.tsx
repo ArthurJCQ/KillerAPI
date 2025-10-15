@@ -41,7 +41,7 @@ export function PendingRoom() {
     return (
       <ErrorState
         refresh={handleRefresh}
-        refreshLoading={room.isFetching}
+        refreshLoading={room.isPending}
         leaveRoomLoading={leaveRoom.isPending}
         leaveRoom={handleLeaveRoom}
       />

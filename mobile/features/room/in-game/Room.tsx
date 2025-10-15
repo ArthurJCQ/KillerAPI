@@ -11,7 +11,6 @@ import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useLeaveRoom } from '../hooks/useLeaveRoom';
 import { ErrorState } from '../state/ErrorState';
-import { LoadingState } from '../state/LoadingState';
 
 import { DeadView } from './DeadView';
 import { DyingView } from './DyingView';
@@ -37,16 +36,12 @@ export function InGameRoom() {
     leaveRoom.mutate(session.data?.id, { onError: handleError });
   };
 
-  if (room.isFetching) {
-    return <LoadingState />;
-  }
-
   if (room.error) {
     return (
       <ErrorState
         refresh={handleRefresh}
         leaveRoom={handleLeaveRoom}
-        refreshLoading={room.isFetching}
+        refreshLoading={room.isPending}
         leaveRoomLoading={false}
       />
     );
@@ -77,7 +72,7 @@ export function InGameRoom() {
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
-              refreshing={session.isFetching}
+              refreshing={session.isPending}
               onRefresh={session.refetch}
             />
           }

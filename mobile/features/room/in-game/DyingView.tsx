@@ -53,7 +53,7 @@ export function DyingView({ session }: DyingViewProps) {
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
-              refreshing={sessionQuery.isFetching}
+              refreshing={sessionQuery.isPending}
               onRefresh={sessionQuery.refetch}
             />
           }

@@ -99,7 +99,7 @@ export function Settings() {
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
-            refreshing={room.isFetching}
+            refreshing={room.isPending}
             onRefresh={room.refetch}
           />
         }
