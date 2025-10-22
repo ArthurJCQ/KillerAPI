@@ -31,8 +31,3 @@ jobs:
 
       - name: Lint code
         run: npm run lint
-
-      - name: Deploy to production
-        run: |
-          npx vercel link --yes --project killer-front --token=${{ secrets.VERCEL_TOKEN }}
-          npx vercel --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
