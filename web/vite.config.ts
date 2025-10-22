@@ -14,7 +14,7 @@ export default defineConfig({
     watch: { ignored: ['**/__tests__/**', '**/tests/**', 'coverage/**'] },
   },
   optimizeDeps: { esbuildOptions: { target: 'es2020' } },
-  build: { target: 'es2020', outDir: 'build' },
+  build: { target: 'es2020' },
   plugins: [
     react(),
     mkcert({ hosts: ['localhost'] }),
