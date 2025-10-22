@@ -31,3 +31,17 @@ jobs:
 
       - name: Lint code
         run: npm run lint
+
+      - name: SSH auth
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.PRIVATE_KEY }}" > ~/.ssh/ci_key
+          chmod 600 ~/.ssh/ci_key
+          ssh-keyscan -p "${{ secrets.PORT }}" "${{ secrets.HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Deploy to production
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/ci_key -p ${{ secrets.PORT }} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            dist/ \
+            "${{ secrets.USER }}@${{ secrets.HOST }}:${{ secrets.DEPLOY_PATH }}/"
