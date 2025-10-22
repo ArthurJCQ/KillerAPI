@@ -1,14 +1,13 @@
 import { Typography } from '@/components/Typography';
-import { useTranslation } from '@/translations';
+import { type TranslationKey, useTranslation } from '@/translations';
 
 interface StepCardProps {
   number: number;
-  titleKey: string;
-  descriptionKey: string;
-  icon: string;
+  titleKey: TranslationKey;
+  descriptionKey: TranslationKey;
 }
 
-function StepCard({ number, titleKey, descriptionKey, icon }: StepCardProps) {
+function StepCard({ number, titleKey, descriptionKey }: StepCardProps) {
   const { t } = useTranslation();
 
   return (
@@ -19,19 +18,15 @@ function StepCard({ number, titleKey, descriptionKey, icon }: StepCardProps) {
       )}
 
       <div className="relative bg-zinc-900/50 backdrop-blur-sm rounded-2xl p-8 border border-zinc-800 hover:border-purple-500/50 transition-all duration-300 group">
-        {/* Step number badge */}
-        <div className="absolute -top-4 -left-4 w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform">
-          {number}
-        </div>
-
-        {/* Icon */}
-        <div className="text-5xl mb-6 mt-4">{icon}</div>
-
         {/* Title */}
-        <Typography.H3 className="mb-4">{t(titleKey)}</Typography.H3>
+        <Typography.H3 className="mb-4 text-center">
+          {t(titleKey)}
+        </Typography.H3>
 
         {/* Description */}
-        <p className="text-gray-400 leading-relaxed">{t(descriptionKey)}</p>
+        <p className="text-gray-400 leading-relaxed text-center">
+          {t(descriptionKey)}
+        </p>
       </div>
     </div>
   );
@@ -40,27 +35,23 @@ function StepCard({ number, titleKey, descriptionKey, icon }: StepCardProps) {
 const STEPS = [
   {
     number: 1,
-    titleKey: 'home.how.to.play.step1.title',
-    descriptionKey: 'home.how.to.play.step1.description',
-    icon: '🎮',
+    titleKey: 'home.how.to.play.step1.title' as TranslationKey,
+    descriptionKey: 'home.how.to.play.step1.description' as TranslationKey,
   },
   {
     number: 2,
-    titleKey: 'home.how.to.play.step2.title',
-    descriptionKey: 'home.how.to.play.step2.description',
-    icon: '📝',
+    titleKey: 'home.how.to.play.step2.title' as TranslationKey,
+    descriptionKey: 'home.how.to.play.step2.description' as TranslationKey,
   },
   {
     number: 3,
-    titleKey: 'home.how.to.play.step3.title',
-    descriptionKey: 'home.how.to.play.step3.description',
-    icon: '🎯',
+    titleKey: 'home.how.to.play.step3.title' as TranslationKey,
+    descriptionKey: 'home.how.to.play.step3.description' as TranslationKey,
   },
   {
     number: 4,
-    titleKey: 'home.how.to.play.step4.title',
-    descriptionKey: 'home.how.to.play.step4.description',
-    icon: '🏆',
+    titleKey: 'home.how.to.play.step4.title' as TranslationKey,
+    descriptionKey: 'home.how.to.play.step4.description' as TranslationKey,
   },
 ] as const;
 
@@ -88,7 +79,6 @@ export function HowToPlay() {
               number={step.number}
               titleKey={step.titleKey}
               descriptionKey={step.descriptionKey}
-              icon={step.icon}
             />
           ))}
         </div>

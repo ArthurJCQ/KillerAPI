@@ -4,7 +4,6 @@ import { useNavigate, useOutletContext } from 'react-router-dom';
 import { type SessionQuery } from '@/services/player/types';
 
 import { DownloadCTA } from './DownloadCTA';
-import { GamePreview } from './GamePreview';
 import { Hero } from './Hero';
 import { HowToPlay } from './HowToPlay';
 
@@ -29,7 +28,6 @@ export function HomePage() {
 
       {/* Page content */}
       <Hero />
-      <GamePreview />
       <HowToPlay />
       <DownloadCTA />
     </div>
