@@ -8,6 +8,26 @@ export function DownloadCTA() {
 
   return (
     <section className="relative py-20 px-6 overflow-hidden">
+      {/* Decorative separator */}
+      <div className="max-w-4xl mx-auto mb-20">
+        <div className="relative flex items-center justify-center">
+          {/* Left line */}
+          <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-800 to-zinc-800" />
+
+          {/* Center decoration */}
+          <div className="px-6">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
+              <div className="w-3 h-3 rounded-full bg-purple-400" />
+              <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
+            </div>
+          </div>
+
+          {/* Right line */}
+          <div className="flex-1 h-px bg-gradient-to-l from-transparent via-zinc-800 to-zinc-800" />
+        </div>
+      </div>
+
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         {/* Main content */}
         <div className="bg-zinc-900/50 backdrop-blur-sm rounded-3xl p-12 border border-zinc-800 shadow-2xl">
@@ -41,7 +61,7 @@ export function DownloadCTA() {
             </div>
             <div>
               <p className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
-                4.8⭐
+                5⭐
               </p>
               <p className="text-gray-400 text-sm">Note App Store</p>
             </div>
