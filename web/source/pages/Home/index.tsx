@@ -43,7 +43,9 @@ export function HomePage() {
           <Lottie
             className="md:hidden max-w-[80vw] mx-auto"
             animationData={HomeLottie}
-            style={{ transform: 'scaleX(-1)' }}
+            style={{
+              transform: 'scaleX(-1)',
+            }}
           />
           <div className="flex items-center">
             <a
@@ -73,7 +75,9 @@ export function HomePage() {
         <Lottie
           className="hidden md:block max-w-[30rem]"
           animationData={HomeLottie}
-          style={{ transform: 'scaleX(-1)' }}
+          style={{
+            transform: 'scaleX(-1)',
+          }}
         />
       </div>
       <Gallery
