@@ -11,12 +11,6 @@ export function isPromise(
   return false;
 }
 
-export function wait(ms = 5000): Promise<void> {
-  return new Promise((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
-}
-
 export function classNames(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
