@@ -8,10 +8,6 @@ export function DownloadCTA() {
 
   return (
     <section className="relative py-20 px-6 overflow-hidden">
-      {/* Gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-pink-900/10 to-transparent" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple-500 rounded-full opacity-10 blur-3xl" />
-
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         {/* Main content */}
         <div className="bg-zinc-900/50 backdrop-blur-sm rounded-3xl p-12 border border-zinc-800 shadow-2xl">
