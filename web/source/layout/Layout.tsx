@@ -6,8 +6,6 @@ import { ModalContext } from '@/context/modal';
 import { classNames } from '@/helpers/utils';
 import { useSession } from '@/services/player/queries';
 
-import { Header } from './Header';
-
 export function Layout() {
   const { modal, closeModal } = useContext(ModalContext);
   const { isLoading, session, refetchSession } = useSession();
@@ -15,8 +13,7 @@ export function Layout() {
   return (
     <div className="flex h-full">
       <div className={classNames('w-full mx-auto')}>
-        <Header />
-        <section className="max-w-7xl mx-auto p-4 mt-[60px]">
+        <section className="mx-auto">
           <Outlet context={{ isLoading, session, refetchSession }} />
         </section>
       </div>
