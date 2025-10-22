@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 
-import { Gallery } from '@/components/Gallery';
 import { type SessionQuery } from '@/services/player/types';
 
+import { DownloadCTA } from './DownloadCTA';
+import { Features } from './Features';
+import { GamePreview } from './GamePreview';
 import { Hero } from './Hero';
-import { Rules } from './Rules';
+import { HowToPlay } from './HowToPlay';
 
 export function HomePage() {
   const navigate = useNavigate();
   const { session } = useOutletContext<SessionQuery>();
-  const [defaultAvatar, setDefaultAvatar] = useState('captain');
 
   useEffect(() => {
     if (session?.room?.id) {
@@ -19,13 +20,12 @@ export function HomePage() {
   }, [navigate, session?.room?.id]);
 
   return (
-    <>
+    <div className="overflow-hidden">
       <Hero />
-      <Gallery
-        currentAvatar={defaultAvatar}
-        setCurrentAvatar={setDefaultAvatar}
-      />
-      <Rules />
-    </>
+      <Features />
+      <GamePreview />
+      <HowToPlay />
+      <DownloadCTA />
+    </div>
   );
 }

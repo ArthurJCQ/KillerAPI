@@ -15,12 +15,13 @@ export function AppStoreLinks() {
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center gap-4 flex-wrap justify-center">
       <a
         href={APPLE_STORE_URL}
         target="_blank"
         rel="noreferrer"
         aria-label="Download on the Apple Store"
+        className="transition-transform hover:scale-105"
       >
         <AppleStore />
       </a>
@@ -28,11 +29,13 @@ export function AppStoreLinks() {
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <img
-              src={GooglePlayStore}
-              alt="Download on the Google Play Store"
-              className="h-20"
-            />
+            <div className="cursor-not-allowed opacity-60 transition-opacity hover:opacity-80">
+              <img
+                src={GooglePlayStore}
+                alt="Download on the Google Play Store"
+                className="h-20"
+              />
+            </div>
           </TooltipTrigger>
           <TooltipContent>
             <span>{t('home.android.app.coming.soon')}</span>
