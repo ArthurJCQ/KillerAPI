@@ -8,10 +8,6 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-      {/* Purple gradient blob */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-500 rounded-full opacity-20 blur-3xl animate-pulse" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-600 rounded-full opacity-10 blur-3xl" />
-
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 text-center">
         {/* Badge */}
         <div className="inline-block mb-8">
@@ -36,11 +32,6 @@ export function Hero() {
         <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-12">
           <AppStoreLinks />
         </div>
-
-        {/* Disclaimer */}
-        <p className="text-sm text-gray-400">
-          {t('home.disclaimer.mobile.app')}
-        </p>
       </div>
     </section>
   );

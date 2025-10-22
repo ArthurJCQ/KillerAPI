@@ -13,15 +13,8 @@ export function GamePreview() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left side - Text content */}
           <div>
-            <div className="inline-block mb-4">
-              <span className="px-4 py-2 bg-green-500/20 text-green-300 rounded-full text-sm font-semibold border border-green-500/30">
-                Jeu de survie
-              </span>
-            </div>
-
-            <Typography.H2 className="text-4xl md:text-5xl mb-6 leading-tight">
-              Jeu de
-              <br />
+            <Typography.H2 className="text-4xl md:text-5xl mb-6 leading-tight text-center">
+              Jeu de{' '}
               <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 survie
               </span>
@@ -33,9 +26,6 @@ export function GamePreview() {
 
             <div className="space-y-4">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">
-                  <span className="text-purple-400">✓</span>
-                </div>
                 <div>
                   <h4 className="font-semibold text-white mb-1">
                     {t('home.first.rule.title')}
@@ -47,9 +37,6 @@ export function GamePreview() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">
-                  <span className="text-purple-400">✓</span>
-                </div>
                 <div>
                   <h4 className="font-semibold text-white mb-1">
                     {t('home.second.rule.title')}
@@ -61,9 +48,6 @@ export function GamePreview() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">
-                  <span className="text-purple-400">✓</span>
-                </div>
                 <div>
                   <h4 className="font-semibold text-white mb-1">
                     {t('home.third.rule.title')}
