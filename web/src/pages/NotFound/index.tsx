@@ -57,7 +57,7 @@ export function NotFoundPage() {
                 onClick={() => navigate(-1)}
                 className="px-8 py-4 bg-gray-800 hover:bg-gray-700 rounded-xl font-bold text-white text-lg border-2 border-gray-700 hover:border-purple-500/50 transition-all duration-300 hover:scale-105 active:scale-95"
               >
-                Précédent
+                {t('notfound.previous')}
               </button>
             </div>
           </div>

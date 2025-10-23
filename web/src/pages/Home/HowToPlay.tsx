@@ -35,23 +35,23 @@ function StepCard({ number, titleKey, descriptionKey }: StepCardProps) {
 const STEPS = [
   {
     number: 1,
-    titleKey: 'home.how.to.play.step1.title' as TranslationKey,
-    descriptionKey: 'home.how.to.play.step1.description' as TranslationKey,
+    titleKey: 'home.how.to.play.step1.title',
+    descriptionKey: 'home.how.to.play.step1.description',
   },
   {
     number: 2,
-    titleKey: 'home.how.to.play.step2.title' as TranslationKey,
-    descriptionKey: 'home.how.to.play.step2.description' as TranslationKey,
+    titleKey: 'home.how.to.play.step2.title',
+    descriptionKey: 'home.how.to.play.step2.description',
   },
   {
     number: 3,
-    titleKey: 'home.how.to.play.step3.title' as TranslationKey,
-    descriptionKey: 'home.how.to.play.step3.description' as TranslationKey,
+    titleKey: 'home.how.to.play.step3.title',
+    descriptionKey: 'home.how.to.play.step3.description',
   },
   {
     number: 4,
-    titleKey: 'home.how.to.play.step4.title' as TranslationKey,
-    descriptionKey: 'home.how.to.play.step4.description' as TranslationKey,
+    titleKey: 'home.how.to.play.step4.title',
+    descriptionKey: 'home.how.to.play.step4.description',
   },
 ] as const;
 
@@ -67,7 +67,7 @@ export function HowToPlay() {
             {t('home.how.to.play.title')}
           </Typography.H2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Suivez ces étapes simples pour commencer votre première partie
+            {t('home.how.to.play.subtitle')}
           </p>
         </div>
 
