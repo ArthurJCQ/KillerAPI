@@ -21,7 +21,7 @@
     "react-router-dom": "^7.6.1"
   },
   "devDependencies": {
-    "@misklabs/config": "^0.0.12",
+    "@misklabs/config": "^1.0.5",
     "@types/node": "^22.14.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
