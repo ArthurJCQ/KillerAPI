@@ -13,6 +13,12 @@ export function Footer() {
           {/* Navigation Links */}
           <nav className="flex flex-col gap-6 items-center lg:items-start">
             <Link
+              to="/"
+              className="text-gray-400 hover:text-purple-400 transition-colors duration-200 text-sm font-medium"
+            >
+              {t('home.page.title')}
+            </Link>
+            <Link
               to="/privacy"
               className="text-gray-400 hover:text-purple-400 transition-colors duration-200 text-sm font-medium"
             >
