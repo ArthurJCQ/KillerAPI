@@ -28,14 +28,10 @@ export function Header() {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
 
-          // Determine if scrolled past a threshold
-
-          // Show/hide header based on scroll direction
-          if (currentScrollY < lastScrollY || currentScrollY < 50) {
-            // Scrolling up or near top
+          // Only show header when at the top of the page
+          if (currentScrollY < 100) {
             setIsVisible(true);
-          } else if (currentScrollY > lastScrollY && currentScrollY > 50) {
-            // Scrolling down
+          } else {
             setIsVisible(false);
           }
 
