@@ -51,19 +51,25 @@ export function DownloadCTA() {
               <p className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
                 1000+
               </p>
-              <p className="text-gray-400 text-sm">Parties jouées</p>
+              <p className="text-gray-400 text-sm">
+                {t('home.download.stats.parties')}
+              </p>
             </div>
             <div>
               <p className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
                 5000+
               </p>
-              <p className="text-gray-400 text-sm">Joueurs actifs</p>
+              <p className="text-gray-400 text-sm">
+                {t('home.download.stats.players')}
+              </p>
             </div>
             <div>
               <p className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
                 5⭐
               </p>
-              <p className="text-gray-400 text-sm">Note App Store</p>
+              <p className="text-gray-400 text-sm">
+                {t('home.download.stats.rating')}
+              </p>
             </div>
           </div>
         </div>
@@ -72,15 +78,15 @@ export function DownloadCTA() {
         <div className="mt-12 flex flex-wrap items-center justify-center gap-8 text-gray-500 text-sm">
           <div className="flex items-center gap-2">
             <span>🔒</span>
-            <span>Sécurisé et privé</span>
+            <span>{t('home.download.trust.secure')}</span>
           </div>
           <div className="flex items-center gap-2">
             <span>🆓</span>
-            <span>Gratuit à télécharger</span>
+            <span>{t('home.download.trust.free')}</span>
           </div>
           <div className="flex items-center gap-2">
             <span>📱</span>
-            <span>Disponible sur iOS</span>
+            <span>{t('home.download.trust.available')}</span>
           </div>
         </div>
       </div>
