@@ -16,7 +16,7 @@ export function Layout() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <div className={classNames('flex-1 w-full mx-auto pt-16')}>
+      <div className={classNames('flex-1 w-full mx-auto')}>
         <section className="mx-auto">
           <Outlet />
         </section>
