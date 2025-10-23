@@ -9,9 +9,9 @@ export function Footer() {
   return (
     <footer className="relative border-t border-gray-800 bg-gray-900/50 backdrop-blur-sm mt-auto">
       <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Navigation Links */}
-          <nav className="flex flex-col gap-6 items-center lg:items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+          {/* Left Column - Navigation Links */}
+          <nav className="flex flex-col items-center md:items-start gap-3 pb-8 md:pb-0 border-b md:border-b-0 border-gray-800">
             <Link
               to="/"
               className="text-gray-400 hover:text-purple-400 transition-colors duration-200 text-sm font-medium"
@@ -32,9 +32,32 @@ export function Footer() {
             </Link>
           </nav>
 
-          {/* Copyright */}
-          <div className="text-gray-500 text-sm">
-            © {currentYear} - Killerparty
+          {/* Right Column - Info Section */}
+          <div className="flex flex-col items-center md:items-end gap-3 text-sm text-gray-600 pt-0 font-medium">
+            <span className="flex items-center gap-2">Hosted in 🇪🇺</span>
+            <span>© {currentYear} / Killerparty</span>
+            <span className="text-gray-500 ">
+              Made by{' '}
+              <a
+                href="https://miskoune.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <strong className="text-gray-500 hover:text-purple-400 transition-colors duration-200">
+                  @miskoune
+                </strong>
+              </a>{' '}
+              and{' '}
+              <a
+                href="https://x.com/astroguy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <strong className="text-gray-500 hover:text-purple-400 transition-colors duration-200">
+                  @astroguy
+                </strong>
+              </a>
+            </span>
           </div>
         </div>
       </div>
