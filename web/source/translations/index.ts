@@ -1,4 +1,4 @@
-import i18next, { t as i18nTranslate } from 'i18next';
+import i18next from 'i18next';
 import {
   initReactI18next,
   useTranslation as useI18nTranslation,
@@ -30,13 +30,6 @@ function setupIntl(userLocale: string | null): void {
   });
 }
 
-function t(
-  key: TranslationKey,
-  interpolations: Record<string, unknown> = {},
-): string {
-  return i18nTranslate(key, interpolations);
-}
-
 function useTranslation() {
   const { t: translateFunc, ...i18nTranslation } = useI18nTranslation();
 
@@ -50,4 +43,4 @@ function useTranslation() {
   return { ...i18nTranslation, t: translate };
 }
 
-export { setupIntl, useTranslation, t, LOCALE };
+export { setupIntl, useTranslation };

@@ -1,16 +1,8 @@
-import { useNavigate } from 'react-router-dom';
-
-import { Button } from '@/components/Button';
 import { Typography } from '@/components/Typography';
 import { useTranslation } from '@/translations';
 
 export function NotFoundPage() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
-
-  const handleGoBack = (): void => {
-    navigate('/');
-  };
 
   return (
     <div className="flex flex-col items-center m-auto gap-4 justify-center w-[500px]">
@@ -18,10 +10,6 @@ export function NotFoundPage() {
       <Typography.H2 className="text-center">
         {t('notfound.description')}
       </Typography.H2>
-
-      <Button color="primary" onClick={handleGoBack}>
-        {t('notfound.back')}
-      </Button>
     </div>
   );
 }
