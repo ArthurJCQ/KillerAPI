@@ -7,7 +7,7 @@ import mkcert from 'vite-plugin-mkcert';
 import svgr from 'vite-plugin-svgr';
 
 export default defineConfig({
-  resolve: { alias: { '@': path.resolve(__dirname, 'source/') } },
+  resolve: { alias: { '@': path.resolve(__dirname, 'src/') } },
   server: {
     port: 4000,
     host: true,
