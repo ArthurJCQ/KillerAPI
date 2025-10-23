@@ -34,10 +34,12 @@ export function Footer() {
 
           {/* Right Column - Info Section */}
           <div className="flex flex-col items-center md:items-end gap-3 text-sm text-gray-600 pt-0 font-medium">
-            <span className="flex items-center gap-2">Hosted in 🇪🇺</span>
-            <span>© {currentYear} / Killerparty</span>
-            <span className="text-gray-500 ">
-              Made by{' '}
+            <span className="flex items-center gap-2">
+              {t('footer.hosted')}
+            </span>
+            <span>{t('footer.copyright', { year: currentYear })}</span>
+            <span className="text-gray-500">
+              {t('footer.made.by')}{' '}
               <a
                 href="https://miskoune.com"
                 target="_blank"
@@ -47,7 +49,7 @@ export function Footer() {
                   @miskoune
                 </strong>
               </a>{' '}
-              and{' '}
+              {t('footer.and')}{' '}
               <a
                 href="https://x.com/astroguy"
                 target="_blank"

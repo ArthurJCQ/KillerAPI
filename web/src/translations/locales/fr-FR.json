@@ -55,5 +55,9 @@
   "contact.title": "Contactez nous",
   "contact.description": "Si vous avez des questions ou des suggestions concernant Killerparty, n'hésitez pas à nous contacter à l'adresse suivante :",
   "contact.last.update": "Dernière mise à jour le 23/10/2025",
-  "contact.email": "contact@killerparty.app"
+  "contact.email": "contact@killerparty.app",
+  "footer.hosted": "Hébergé en 🇪🇺",
+  "footer.copyright": "© {{year}} / Killerparty",
+  "footer.made.by": "Créé par ",
+  "footer.and": " et "
 }

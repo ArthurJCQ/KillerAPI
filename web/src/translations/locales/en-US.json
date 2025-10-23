@@ -55,5 +55,9 @@
   "contact.title": "Contact Us",
   "contact.description": "If you have any questions or suggestions about Killerparty, do not hesitate to contact us at:",
   "contact.last.update": "Last Updated: 23/10/2025",
-  "contact.email": "contact@killerparty.app"
+  "contact.email": "contact@killerparty.app",
+  "footer.hosted": "Hosted in 🇪🇺",
+  "footer.copyright": "© {{year}} / Killerparty",
+  "footer.made.by": "Made by ",
+  "footer.and": " and "
 }
