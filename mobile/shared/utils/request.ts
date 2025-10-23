@@ -34,9 +34,6 @@ export async function request<T>({
 
   const result = await response.json();
 
-  // eslint-disable-next-line no-console
-  console.log('result', result);
-
   if (
     response.status === 401 &&
     ['INVALID_TOKEN', 'EXPIRED_TOKEN', 'TOKEN_NOT_FOUND'].includes(
