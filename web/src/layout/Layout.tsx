@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
 
-import { classNames } from '@/helpers/utils';
+import { classNames } from '@/helpers';
 
 export function Layout() {
   return (

@@ -1,6 +1,6 @@
 import { type PropsWithChildren } from 'react';
 
-import { classNames } from '@/helpers/utils';
+import { classNames } from '@/helpers';
 
 interface HeadingProps extends PropsWithChildren {
   className?: string;
