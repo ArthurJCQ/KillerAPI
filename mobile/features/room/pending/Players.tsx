@@ -25,6 +25,15 @@ export function Players({ roomId }: PlayersProps) {
     return t('room.missions.authored.count_zero');
   };
 
+  const isPlayerReady = (player: Player) => {
+    // In free-for-all mode, player is ready if they have at least one mission
+    if (!room.data?.isGameMastered) {
+      return player.hasAtLeastOneMission;
+    }
+    // In game master mode, all players are always ready
+    return true;
+  };
+
   return (
     <View style={styles.playersSection}>
       <Text style={styles.sectionTitle}>{t('room.players.list')}</Text>
@@ -33,25 +42,59 @@ export function Players({ roomId }: PlayersProps) {
       </Text>
 
       <View style={styles.playersContainer}>
-        {room.data?.players.map((player: Player) => (
-          <View key={player.id} style={styles.playerCard}>
-            <Avatar avatarId={player.avatar} size={80} />
-            <View style={styles.playerInfo}>
-              <View style={styles.playerNameContainer}>
-                <Text style={styles.playerName}>{player.name}</Text>
-                {player.id === room.data?.admin.id && (
-                  <Text style={styles.adminBadge}>Admin</Text>
-                )}
-                {player.id === session.data?.id && (
-                  <Text style={styles.youBadge}>Vous</Text>
-                )}
+        {room.data?.players.map((player: Player) => {
+          const ready = isPlayerReady(player);
+          return (
+            <View key={player.id} style={styles.playerCard}>
+              <Avatar avatarId={player.avatar} size={80} />
+              <View style={styles.playerInfo}>
+                <View style={styles.playerNameContainer}>
+                  <Text style={styles.playerName}>{player.name}</Text>
+                  {player.id === room.data?.admin.id && (
+                    <Text style={styles.adminBadge}>Admin</Text>
+                  )}
+                  {player.id === session.data?.id && (
+                    <Text style={styles.youBadge}>Vous</Text>
+                  )}
+                  {!room.data?.isGameMastered && (
+                    <View
+                      style={[
+                        styles.readyBadge,
+                        ready
+                          ? styles.readyBadgeActive
+                          : styles.readyBadgeInactive,
+                      ]}
+                    >
+                      <View
+                        style={[
+                          styles.readyIndicator,
+                          ready
+                            ? styles.readyIndicatorActive
+                            : styles.readyIndicatorInactive,
+                        ]}
+                      />
+                      <Text
+                        style={[
+                          styles.readyText,
+                          ready
+                            ? styles.readyTextActive
+                            : styles.readyTextInactive,
+                        ]}
+                      >
+                        {ready
+                          ? t('room.player.status.ready')
+                          : t('room.player.status.not.ready')}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+                <Text style={styles.playerStatus}>
+                  {hasPlayersAtLeastOneMission(player.hasAtLeastOneMission)}
+                </Text>
               </View>
-              <Text style={styles.playerStatus}>
-                {hasPlayersAtLeastOneMission(player.hasAtLeastOneMission)}
-              </Text>
             </View>
-          </View>
-        ))}
+          );
+        })}
       </View>
     </View>
   );
@@ -118,5 +161,40 @@ const styles = StyleSheet.create({
   playerStatus: {
     fontSize: 14,
     color: COLORS.textSecondaryColor,
+  },
+  readyBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+    gap: 4,
+  },
+  readyBadgeActive: {
+    backgroundColor: '#E8F5E9',
+  },
+  readyBadgeInactive: {
+    backgroundColor: '#FFEBEE',
+  },
+  readyIndicator: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  readyIndicatorActive: {
+    backgroundColor: '#4CAF50',
+  },
+  readyIndicatorInactive: {
+    backgroundColor: '#F44336',
+  },
+  readyText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  readyTextActive: {
+    color: '#2E7D32',
+  },
+  readyTextInactive: {
+    color: '#C62828',
   },
 });

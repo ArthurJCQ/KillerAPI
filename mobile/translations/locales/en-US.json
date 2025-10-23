@@ -46,6 +46,8 @@
   "room.missions.authored.count_zero": "Has not yet written a mission",
   "room.missions.authored.count_one": "Has written a mission",
   "room.missions.authored.count_other": "Has written {{count}} missions",
+  "room.player.status.ready": "Ready",
+  "room.player.status.not.ready": "Not ready",
   "room.players.missing.count_one": "{{count}} player needed to start the game",
   "room.players.missing.count_other": "{{count}} players needed to start the game",
   "room.players.enough.count": "Enough players to start the game",
