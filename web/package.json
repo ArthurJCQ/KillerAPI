@@ -9,16 +9,7 @@
     "lint": "npm run eslint && npm run typecheck",
     "eslint": "eslint . --ext .ts,.tsx",
     "typecheck": "tsc",
-    "clean": "rm -rf node_modules"
-  },
-  "scripts-info": {
-    "presinstall": "Script executed before installing dependencies",
-    "start": "Start the application on development environment",
-    "build": "Build the application on production environment",
-    "lint": "Run linters",
-    "eslint": "Run eslint",
-    "typecheck": "Run typescript typechecking on all files",
-    "clean": "Remove node_modules folder"
+    "check:deadcode": "ts-prune"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.4",
@@ -36,7 +27,7 @@
     "@babel/preset-env": "^7.26.9",
     "@babel/preset-react": "^7.26.3",
     "@babel/preset-typescript": "^7.27.0",
-    "@misklabs/config": "^0.0.8",
+    "@misklabs/config": "^0.0.9",
     "@radix-ui/react-navigation-menu": "^1.2.7",
     "@radix-ui/react-tooltip": "^1.2.1",
     "@types/node": "^22.14.1",
@@ -49,6 +40,7 @@
     "msw": "^2.7.4",
     "tailwind-merge": "^3.2.0",
     "tailwindcss": "^4.1.4",
+    "ts-prune": "^0.10.3",
     "typescript": "^5.8.3",
     "vite": "^6.3.6",
     "vite-plugin-mkcert": "^1.17.8",

@@ -12,16 +12,6 @@
   --text-small: 16px;
   --text-medium: 18px;
   --text-large: 20px;
-
-  /** Shadows */
-  --shadow-green: var(--color-green) 0 0 0 6px;
-}
-
-/** Toaster */
-[data-sonner-toaster][dir='ltr'] {
-  --toast-close-button-start: unset;
-  --toast-close-button-end: 0;
-  --toast-close-button-transform: translate(40%, -40%);
 }
 
 h1 {
