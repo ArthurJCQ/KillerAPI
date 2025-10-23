@@ -9,9 +9,9 @@ export function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-20">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-10">
       <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-12 items-center">
           {/* Left Side - Text Content */}
           <div className="text-center lg:text-left">
             {/* Badge */}
