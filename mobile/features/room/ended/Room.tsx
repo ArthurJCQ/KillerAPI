@@ -299,11 +299,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     marginBottom: 4,
+    flexWrap: 'wrap',
   },
   playerName: {
     fontSize: 18,
     fontWeight: '600',
     color: COLORS.textPrimaryColor,
+    flexShrink: 1,
   },
   winnerBadge: {
     fontSize: 20,
