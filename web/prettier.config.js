@@ -1,3 +1,3 @@
-import { prettierConfig } from '@misklabs/config';
+import { prettierConfig } from '@miskoune/config';
 
 export default prettierConfig;

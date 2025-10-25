@@ -1,3 +1,3 @@
-import { eslintConfig } from '@misklabs/config';
+import { eslintConfig } from '@miskoune/config';
 
 export default eslintConfig;
