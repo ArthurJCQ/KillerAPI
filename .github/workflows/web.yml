@@ -29,13 +29,13 @@ jobs:
           echo "//npm.pkg.github.com/:_authToken=${{ secrets.PACKAGE_TOKEN }}" >> ~/.npmrc
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Check linting
+        run: npm run lint
 
       - name: Build packages
         run: npm run build
-
-      - name: Lint code
-        run: npm run lint
 
       - name: SSH auth
         run: |

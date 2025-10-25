@@ -1,39 +1,99 @@
-# Killer Party - Web Application
+# Killerparty
 
-This repository contains the **Front Web Application** source code for the **Killer Party** project.
+This repository contains the **frontend** source code for the **Killerparty** app - a social game where players must eliminate their targets while avoiding being killed themselves.
 
-The technologies are around **React** and it's ecosystem.
+## 🏗️ Project Structure
 
-Entirely written in **TypeScript**, from the balls to the bones.
+This monorepo contains two applications:
 
-## How to install it
+- **`/web`** - Marketing website (React + Vite + Tailwind CSS)
+- **`/mobile`** - Cross-platform mobile app (React Native + Expo)
 
-Install dependencies by using pnpm:
+## 🛠️ Tech Stack
 
-_(Be sure to be in a correct node version (at least >= 18.18.0) before using pnpm)_
+- **TypeScript** - Type-safe development
+- **React** - UI framework
+- **React Native** - Mobile development
+- **Expo** - Mobile development platform
+- **Vite** - Build tool for web
+- **Tailwind CSS** - Styling (web)
+- **React Query** - Data fetching & caching
+- **i18next** - Internationalization
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- For mobile development: [Expo Go](https://expo.dev/go) app on your phone, or iOS Simulator/Android Emulator
+
+### Web Application
+
+Navigate to the web directory and install dependencies:
 
 ```bash
+cd web
 npm install
 ```
 
-## How to configure it
-
-Create a local **.env** file by using the existing one:
-
-```bash
-cp .env.dist .env
-```
-
-If you don't have install the **API** on your localhost yet, you should use the **STAGING API**.
-
-The **STAGING API URL** to use inside your **.env** file is: https://killer-api-demo.herokuapp.com
-
-## How to launch it
-
-Launch the Web Application by using the following command:
+Start the development server:
 
 ```bash
 npm start
 ```
 
-And voilà!
+The web app will be available at `https://localhost:4000`
+
+Build for production:
+
+```bash
+npm run build
+```
+
+### Mobile Application
+
+Navigate to the mobile directory and install dependencies:
+
+```bash
+cd mobile
+npm install
+```
+
+Start the Expo development server:
+
+```bash
+npm start
+```
+
+Run on specific platforms:
+
+- Press `i` for iOS simulator
+- Press `a` for Android emulator
+- Scan QR code with Expo Go app for physical device
+
+Build for production:
+
+```bash
+# Android
+npm run build:android
+
+# iOS
+npm run build:ios
+```
+
+- `/mobile/translations/locales/`
+
+## 📱 Features
+
+- Real-time game updates via Server-Sent Events (SSE)
+- Push notifications for game events
+- Multiple game modes (Free-for-all, Game Master)
+- Custom missions creation
+- Avatar selection
+- Room management
+- Multi-language support
+
+## 📄 License
+
+This project is private and proprietary.
