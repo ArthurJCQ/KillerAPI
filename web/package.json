@@ -20,7 +20,7 @@
     "react-router-dom": "^7.6.1"
   },
   "devDependencies": {
-    "@miskoune/config": "^1.1.1",
+    "@miskoune/config": "^1.1.3",
     "@types/node": "^22.14.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
