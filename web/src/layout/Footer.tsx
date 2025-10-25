@@ -1,6 +1,5 @@
+import { useTranslation } from '@miskoune/translate';
 import { Link } from 'react-router-dom';
-
-import { useTranslation } from '@/translations';
 
 export function Footer() {
   const { t } = useTranslation();

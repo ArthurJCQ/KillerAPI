@@ -1,5 +1,6 @@
+import { useTranslation } from '@miskoune/translate';
+
 import { H2 } from '@/components/Typography';
-import { useTranslation } from '@/translations';
 
 import { AppStoreLinks } from './AppStoreLinks';
 

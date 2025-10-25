@@ -1,7 +1,7 @@
+import { useTranslation } from '@miskoune/translate';
 import { useNavigate } from 'react-router-dom';
 
 import { H1, H2 } from '@/components/Typography';
-import { useTranslation } from '@/translations';
 
 import notFoundImage from './images/404.png';
 

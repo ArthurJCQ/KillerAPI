@@ -1,6 +1,7 @@
-import { H2, H3 } from '@/components/Typography';
-import { type TranslationKey, useTranslation } from '@/translations';
+import { useTranslation } from '@miskoune/translate';
 
+import { H2, H3 } from '@/components/Typography';
+import { type TranslationKey } from '@/translations';
 interface StepCardProps {
   number: number;
   titleKey: TranslationKey;

@@ -11,6 +11,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@miskoune/translate": "^1.0.1",
     "@tailwindcss/vite": "^4.1.4",
     "clsx": "^2.1.1",
     "i18next": "^25.0.0",

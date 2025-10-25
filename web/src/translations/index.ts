@@ -1,46 +1,19 @@
-import i18next from 'i18next';
-import {
-  initReactI18next,
-  useTranslation as useI18nTranslation,
-} from 'react-i18next';
+import { setupTranslate, type TranslationKeys } from '@miskoune/translate';
 
-import english from './locales/en-US.json';
-import french from './locales/fr-FR.json';
+import english from '@/translations/locales/en-US.json';
+import french from '@/translations/locales/fr-FR.json';
 
-const LOCALE = {
-  FRENCH: 'fr-FR',
-  ENGLISH: 'en-US',
-} as const;
+const resources = {
+  'fr-FR': { translation: french },
+  'en-US': { translation: english },
+};
 
-export type TranslationKey = keyof typeof french | keyof typeof english;
-
-/**
- * Setup the internationalization.
- * @param userLocale  - The user locale.
- */
-function setupIntl(userLocale: string | null): void {
-  i18next.use(initReactI18next).init({
-    lng: userLocale || LOCALE.FRENCH,
-    returnNull: false,
-    resources: {
-      [LOCALE.FRENCH]: { translation: french },
-      [LOCALE.ENGLISH]: { translation: english },
-    },
-    interpolation: { escapeValue: false },
+export function init18n() {
+  return setupTranslate({
+    locale: (localStorage.getItem('locale') as 'fr-FR') || 'fr-FR',
+    resources,
   });
 }
 
-function useTranslation() {
-  const { t: translateFunc, ...i18nTranslation } = useI18nTranslation();
-
-  const translate = (
-    key: TranslationKey,
-    interpolations: Record<string, unknown> = {},
-  ): string => {
-    return translateFunc(key, interpolations);
-  };
-
-  return { ...i18nTranslation, t: translate };
-}
-
-export { setupIntl, useTranslation };
+export type TranslationKey = TranslationKeys<typeof resources>;
+export type Translation = Record<TranslationKey, string>;

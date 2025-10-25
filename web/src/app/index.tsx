@@ -1,14 +1,14 @@
 import { createRoot } from 'react-dom/client';
 
-import { setupIntl } from '@/translations';
+import { init18n } from '@/translations';
 
 import { Routes } from './routes';
 
 import '@/assets/styles/index.css';
 
-const root = createRoot(document.getElementById('root') as HTMLElement);
+init18n();
 
-setupIntl(localStorage.getItem('locale'));
+const root = createRoot(document.getElementById('root') as HTMLElement);
 
 function App() {
   return <Routes />;

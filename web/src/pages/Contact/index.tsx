@@ -1,5 +1,6 @@
+import { useTranslation } from '@miskoune/translate';
+
 import { H1 } from '@/components/Typography';
-import { useTranslation } from '@/translations';
 
 export function ContactPage() {
   const { t } = useTranslation();

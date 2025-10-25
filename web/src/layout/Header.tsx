@@ -1,6 +1,6 @@
+import { useTranslation } from '@miskoune/translate';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 export function Header() {
   const { i18n } = useTranslation();

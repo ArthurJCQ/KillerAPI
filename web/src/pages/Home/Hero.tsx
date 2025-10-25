@@ -1,7 +1,8 @@
+import { useTranslation } from '@miskoune/translate';
+
 import MobileLeftSide from '@/assets/images/mobile-left-side.jpg';
 import MobileRightSide from '@/assets/images/mobile-right-side.jpg';
 import { H1 } from '@/components/Typography';
-import { useTranslation } from '@/translations';
 
 import { AppStoreLinks } from './AppStoreLinks';
 
