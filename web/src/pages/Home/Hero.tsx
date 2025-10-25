@@ -1,6 +1,6 @@
 import MobileLeftSide from '@/assets/images/mobile-left-side.jpg';
 import MobileRightSide from '@/assets/images/mobile-right-side.jpg';
-import { Typography } from '@/components/Typography';
+import { H1 } from '@/components/Typography';
 import { useTranslation } from '@/translations';
 
 import { AppStoreLinks } from './AppStoreLinks';
@@ -22,11 +22,11 @@ export function Hero() {
             </div>
 
             {/* Main Title */}
-            <Typography.H1 className="mb-6 text-5xl md:text-7xl font-black leading-tight">
+            <H1 className="mb-6 text-5xl md:text-7xl font-black leading-tight">
               <span className="bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent">
                 {t('home.title')}
               </span>
-            </Typography.H1>
+            </H1>
 
             {/* Tagline */}
             <p className="text-xl md:text-2xl text-gray-300 mb-2">

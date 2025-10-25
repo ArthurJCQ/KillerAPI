@@ -1,4 +1,4 @@
-import { Typography } from '@/components/Typography';
+import { H2, H3 } from '@/components/Typography';
 import { type TranslationKey, useTranslation } from '@/translations';
 
 interface StepCardProps {
@@ -19,9 +19,7 @@ function StepCard({ number, titleKey, descriptionKey }: StepCardProps) {
 
       <div className="relative bg-zinc-900/50 backdrop-blur-sm rounded-2xl p-8 border border-zinc-800 hover:border-purple-500/50 transition-all duration-300 group">
         {/* Title */}
-        <Typography.H3 className="mb-4 text-center">
-          {t(titleKey)}
-        </Typography.H3>
+        <H3 className="mb-4 text-center">{t(titleKey)}</H3>
 
         {/* Description */}
         <p className="text-gray-400 leading-relaxed text-center">
@@ -63,9 +61,9 @@ export function HowToPlay() {
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <Typography.H2 className="text-4xl md:text-5xl mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+          <H2 className="text-4xl md:text-5xl mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
             {t('home.how.to.play.title')}
-          </Typography.H2>
+          </H2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             {t('home.how.to.play.subtitle')}
           </p>

@@ -1,4 +1,4 @@
-import { Typography } from '@/components/Typography';
+import { H2 } from '@/components/Typography';
 import { useTranslation } from '@/translations';
 
 import { AppStoreLinks } from './AppStoreLinks';
@@ -32,9 +32,9 @@ export function DownloadCTA() {
         {/* Main content */}
         <div className="bg-zinc-900/50 backdrop-blur-sm rounded-3xl p-12 border border-zinc-800 shadow-2xl">
           <div className="mb-8">
-            <Typography.H2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent">
+            <H2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent">
               {t('home.download.title')}
-            </Typography.H2>
+            </H2>
             <p className="text-gray-300 text-lg">
               {t('home.download.subtitle')}
             </p>

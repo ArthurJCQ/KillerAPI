@@ -1,4 +1,4 @@
-import { Typography } from '@/components/Typography';
+import { H1 } from '@/components/Typography';
 import { useTranslation } from '@/translations';
 
 export function ContactPage() {
@@ -31,9 +31,9 @@ export function ContactPage() {
                 </svg>
               </div>
 
-              <Typography.H1 className="mb-4 text-4xl md:text-5xl !font-black bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
+              <H1 className="mb-4 text-4xl md:text-5xl !font-black bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
                 {t('contact.title')}
-              </Typography.H1>
+              </H1>
 
               <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
                 {t('contact.description')}

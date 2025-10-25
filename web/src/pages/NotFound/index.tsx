@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
-import { Typography } from '@/components/Typography';
+import { H1, H2 } from '@/components/Typography';
 import { useTranslation } from '@/translations';
 
 import notFoundImage from './images/404.png';
@@ -35,13 +35,13 @@ export function NotFoundPage() {
 
           {/* Content Section */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl space-y-6">
-            <Typography.H1 className="text-5xl lg:text-6xl !font-black bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
+            <H1 className="text-5xl lg:text-6xl !font-black bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
               {t('notfound.title')}
-            </Typography.H1>
+            </H1>
 
-            <Typography.H2 className="!text-xl lg:!text-2xl !font-medium text-gray-300 !pb-0">
+            <H2 className="!text-xl lg:!text-2xl !font-medium text-gray-300 !pb-0">
               {t('notfound.description')}
-            </Typography.H2>
+            </H2>
 
             {/* Action buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
