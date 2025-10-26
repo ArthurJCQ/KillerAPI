@@ -1,11 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
-/**
- * Custom semantic-release plugin to sync version to app.json
- */
 const syncVersionPlugin = {
-  prepare: async (_, { nextRelease, logger }) => {
+  prepare: async (_pluginConfig, context) => {
+    const { nextRelease, logger } = context;
+
     try {
       const appJsonPath = path.join(__dirname, 'app.json');
       const appJson = JSON.parse(fs.readFileSync(appJsonPath, 'utf8'));
@@ -23,10 +22,6 @@ const syncVersionPlugin = {
   },
 };
 
-/**
- * Semantic Release configuration for mobile app
- * @type {import('semantic-release').GlobalConfig}
- */
 module.exports = {
   branches: ['main'],
   repositoryUrl: 'https://github.com/miskoune/killerparty',
