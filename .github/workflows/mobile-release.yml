@@ -1,4 +1,4 @@
-name: Mobile App Release
+name: Mobile Release
 
 on:
   push:
@@ -7,234 +7,49 @@ on:
     paths:
       - 'mobile/**'
   workflow_dispatch:
-    inputs:
-      version_bump:
-        description: 'Version bump type'
-        required: false
-        default: 'auto'
-        type: choice
-        options:
-          - auto
-          - patch
-          - minor
-          - major
-      submit_to_stores:
-        description: 'Submit to app stores after build'
-        required: false
-        default: false
-        type: boolean
 
 jobs:
-  check-commits:
-    name: Check for new commits
-    runs-on: ubuntu-latest
-    outputs:
-      has_changes: ${{ steps.check.outputs.has_changes }}
-      version_bump: ${{ steps.analyze.outputs.version_bump }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Check for changes since last tag
-        id: check
-        run: |
-          # Get the latest tag
-          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
-
-          if [ -z "$LATEST_TAG" ]; then
-            echo "No previous tags found, treating as first release"
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-          else
-            # Check if there are commits since the last tag
-            COMMITS_SINCE_TAG=$(git rev-list $LATEST_TAG..HEAD --count)
-            if [ "$COMMITS_SINCE_TAG" -gt "0" ]; then
-              echo "Found $COMMITS_SINCE_TAG commits since last tag"
-              echo "has_changes=true" >> $GITHUB_OUTPUT
-            else
-              echo "No commits since last tag"
-              echo "has_changes=false" >> $GITHUB_OUTPUT
-            fi
-          fi
-
-      - name: Analyze commits for version bump
-        id: analyze
-        if: steps.check.outputs.has_changes == 'true'
-        run: |
-          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "HEAD")
-
-          # Get commits since last tag
-          COMMITS=$(git log $LATEST_TAG..HEAD --pretty=format:"%s")
-
-          # Check for breaking changes (major bump)
-          if echo "$COMMITS" | grep -qE "^[a-z]+(\(.+\))?!:|BREAKING CHANGE:"; then
-            echo "version_bump=major" >> $GITHUB_OUTPUT
-            echo "Detected BREAKING CHANGE - major version bump"
-          # Check for features (minor bump)
-          elif echo "$COMMITS" | grep -qE "^feat(\(.+\))?:"; then
-            echo "version_bump=minor" >> $GITHUB_OUTPUT
-            echo "Detected features - minor version bump"
-          # Default to patch bump
-          else
-            echo "version_bump=patch" >> $GITHUB_OUTPUT
-            echo "Default to patch version bump"
-          fi
-
   release:
-    name: Build and Release Mobile App
-    needs: check-commits
-    if: needs.check-commits.outputs.has_changes == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: mobile/package-lock.json
 
-      - name: Setup Expo and EAS
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install mobile dependencies
+        working-directory: ./mobile
+        run: npm ci
+
+      - name: Semantic Release
+        working-directory: ./mobile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+        run: npx semantic-release
+
+      - name: Setup Expo
         uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
 
-      - name: Install dependencies
+      - name: Build with EAS
         working-directory: ./mobile
-        run: npm ci
-
-      - name: Determine version bump
-        id: version
-        working-directory: ./mobile
-        run: |
-          # Determine which version bump to use
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ] && [ "${{ github.event.inputs.version_bump }}" != "auto" ]; then
-            BUMP_TYPE="${{ github.event.inputs.version_bump }}"
-          else
-            BUMP_TYPE="${{ needs.check-commits.outputs.version_bump }}"
-          fi
-
-          echo "bump_type=$BUMP_TYPE" >> $GITHUB_OUTPUT
-          echo "Version bump type: $BUMP_TYPE"
-
-      - name: Bump version in package.json
-        id: bump_version
-        working-directory: ./mobile
-        run: |
-          # Get current version from package.json
-          CURRENT_VERSION=$(node -p "require('./package.json').version")
-          echo "Current version: $CURRENT_VERSION"
-
-          # Bump version using npm
-          npm version ${{ steps.version.outputs.bump_type }} --no-git-tag-version
-
-          # Get new version
-          NEW_VERSION=$(node -p "require('./package.json').version")
-          echo "New version: $NEW_VERSION"
-          echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
-
-      - name: Update version in app.json
-        working-directory: ./mobile
-        run: |
-          NEW_VERSION="${{ steps.bump_version.outputs.new_version }}"
-
-          # Update version in app.json using node
-          node -e "
-            const fs = require('fs');
-            const appJson = JSON.parse(fs.readFileSync('app.json', 'utf8'));
-            appJson.expo.version = '$NEW_VERSION';
-            fs.writeFileSync('app.json', JSON.stringify(appJson, null, 2) + '\n');
-          "
-
-          echo "Updated app.json to version $NEW_VERSION"
-
-      - name: Generate changelog
-        id: changelog
-        run: |
-          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
-          NEW_VERSION="${{ steps.bump_version.outputs.new_version }}"
-
-          if [ -z "$LATEST_TAG" ]; then
-            COMMITS=$(git log --pretty=format:"- %s (%h)" --no-merges)
-          else
-            COMMITS=$(git log $LATEST_TAG..HEAD --pretty=format:"- %s (%h)" --no-merges)
-          fi
-
-          # Create changelog content
-          CHANGELOG="## What's Changed in v$NEW_VERSION
-
-$COMMITS
-
-**Full Changelog**: https://github.com/${{ github.repository }}/compare/${LATEST_TAG}...v${NEW_VERSION}"
-
-          # Save to file and output
-          echo "$CHANGELOG" > /tmp/changelog.md
-          echo "changelog_file=/tmp/changelog.md" >> $GITHUB_OUTPUT
-
-      - name: Commit version bump
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add mobile/package.json mobile/package-lock.json mobile/app.json
-          git commit -m "chore(release): bump version to ${{ steps.bump_version.outputs.new_version }}"
-          git tag -a "v${{ steps.bump_version.outputs.new_version }}" -m "Release v${{ steps.bump_version.outputs.new_version }}"
-
-      - name: Push changes
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: ${{ github.ref }}
-          tags: true
-
-      - name: Build Android App (EAS)
-        working-directory: ./mobile
-        run: |
-          echo "Building Android app with EAS..."
-          eas build --platform android --profile production --non-interactive --no-wait
+        run: eas build --platform all --profile production --non-interactive --no-wait
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Build iOS App (EAS)
-        working-directory: ./mobile
-        run: |
-          echo "Building iOS app with EAS..."
-          eas build --platform ios --profile production --non-interactive --no-wait
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: v${{ steps.bump_version.outputs.new_version }}
-          name: Release v${{ steps.bump_version.outputs.new_version }}
-          body_path: ${{ steps.changelog.outputs.changelog_file }}
-          draft: false
-          prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Submit to App Stores (Optional)
-        if: github.event.inputs.submit_to_stores == 'true'
-        working-directory: ./mobile
-        run: |
-          echo "Submitting to app stores..."
-          # Submit to Google Play
-          eas submit --platform android --latest --non-interactive || true
-          # Submit to App Store
-          eas submit --platform ios --latest --non-interactive || true
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Notify on completion
-        if: success()
-        run: |
-          echo "✅ Mobile app v${{ steps.bump_version.outputs.new_version }} released successfully!"
-          echo "Builds are being processed by EAS and will be available soon."
-          echo "Check build status at: https://expo.dev/accounts/${{ secrets.EXPO_ACCOUNT }}/projects/killerparty/builds"
