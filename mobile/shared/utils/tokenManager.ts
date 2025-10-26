@@ -1,7 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { REFRESH_TOKEN_ENDPOINT } from '../constants/endpoints';
+
 const TOKEN_KEY = 'token';
 const REFRESH_TOKEN_KEY = 'refreshToken';
+
+interface Tokens {
+  accessToken: string;
+  refreshToken: string;
+}
 
 /**
  * Token Manager
@@ -25,14 +32,9 @@ export const tokenManager = {
   /**
    * Save both access and refresh tokens
    */
-  setTokens: async (
-    accessToken: string,
-    refreshToken?: string,
-  ): Promise<void> => {
+  setTokens: async ({ accessToken, refreshToken }: Tokens): Promise<void> => {
     await AsyncStorage.setItem(TOKEN_KEY, accessToken);
-    if (refreshToken) {
-      await AsyncStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
-    }
+    await AsyncStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
   },
 
   /**
@@ -54,6 +56,36 @@ export const tokenManager = {
    */
   hasTokens: async (): Promise<boolean> => {
     const token = await AsyncStorage.getItem(TOKEN_KEY);
-    return !!token;
+
+    return Boolean(token);
+  },
+
+  /**
+   * Refresh the access token using the refresh token
+   * @returns The new access token
+   */
+  refreshAccessToken: async (): Promise<string> => {
+    const storedRefreshToken = await tokenManager.getRefreshToken();
+
+    const response = await fetch(REFRESH_TOKEN_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify({ refreshToken: storedRefreshToken }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to refresh token');
+    }
+
+    const { token, refreshToken } = await response.json();
+
+    // Store the new access token
+    await tokenManager.setTokens({ accessToken: token, refreshToken });
+
+    return token;
   },
 };

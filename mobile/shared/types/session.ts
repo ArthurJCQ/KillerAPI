@@ -9,7 +9,7 @@ export interface Session {
   room: Room | null;
   status: PlayerStatus;
   token: string;
-  refreshToken?: string;
+  refreshToken: string;
   authoredMissions?: Mission[];
   target?: TargetPlayer;
   assignedMission?: Mission;

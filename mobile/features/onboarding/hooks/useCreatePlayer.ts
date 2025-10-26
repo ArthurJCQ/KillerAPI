@@ -30,10 +30,8 @@ export function useCreatePlayer() {
     });
   };
 
-  const onSuccess = async (session: Session) => {
-    // Store both access token and refresh token
-    await tokenManager.setTokens(session.token, session.refreshToken);
-
+  const onSuccess = async ({ token, refreshToken }: Session) => {
+    await tokenManager.setTokens({ accessToken: token, refreshToken });
     queryClient.invalidateQueries({ queryKey: ['session'] });
   };
 
