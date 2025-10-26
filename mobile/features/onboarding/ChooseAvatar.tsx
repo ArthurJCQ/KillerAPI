@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
+import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
 import { AVATARS } from '@/shared/constants/avatars';
 import { COLORS } from '@/shared/constants/theme';
 
@@ -40,6 +41,7 @@ export function ChooseAvatar() {
     <View style={styles.content}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Header title="Choisir un avatar" showBackButton />
+        <ProgressIndicator currentStep={2} totalSteps={5} />
         <View style={styles.view}>
           <View style={styles.avatarGrid}>
             {AVATARS.map((avatar) => (

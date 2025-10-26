@@ -9,10 +9,11 @@ import {
 } from '@/features/onboarding/store/player';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
+import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
 import { AVATARS } from '@/shared/constants/avatars';
 import { COLORS } from '@/shared/constants/theme';
 
-export function ChooseRoom() {
+export function ProfileReady() {
   const player = usePlayerStore(selectPlayer);
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -24,7 +25,8 @@ export function ChooseRoom() {
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
       >
-        <Header title="Commencer à jouer" showBackButton />
+        <Header title="Commencer à jouer" />
+        <ProgressIndicator currentStep={4} totalSteps={5} />
         <View style={styles.view}>
           <View style={styles.playerInfoContainer}>
             {playerAvatar && (
@@ -38,13 +40,8 @@ export function ChooseRoom() {
         <View style={[styles.buttonContainer, { marginBottom: insets.bottom }]}>
           <Button
             color="primary"
-            onPress={() => router.push('/create-room')}
-            text="Créer une nouvelle partie"
-          />
-          <Button
-            color="secondary"
-            onPress={() => router.push('/join-room')}
-            text="Rejoindre une partie"
+            onPress={() => router.push('/')}
+            text="C'est parti !"
           />
         </View>
       </ScrollView>

@@ -14,6 +14,7 @@ import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
+import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
 import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 
@@ -45,7 +46,7 @@ export function ChoosePseudo() {
         expoPushToken: token.data,
       },
       {
-        onSuccess: () => router.push('/onboarding/choose-room'),
+        onSuccess: () => router.push('/onboarding/profile-ready'),
         onError: handleError,
       },
     );
@@ -55,6 +56,7 @@ export function ChoosePseudo() {
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={[styles.scrollViewContent]}>
         <Header title="Choisir un pseudo" showBackButton />
+        <ProgressIndicator currentStep={3} totalSteps={5} />
         <TouchableWithoutFeedback onPress={() => inputRef.current?.blur()}>
           <View style={[styles.view]}>
             <Avatar
