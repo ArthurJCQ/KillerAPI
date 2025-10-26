@@ -1,3 +1,14 @@
+## [2.0.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v1.0.2...killerparty-mobile@v2.0.0) (2025-10-26)
+
+### ⚠ BREAKING CHANGES
+
+* add refreshToken to Session interface for improved session management
+
+### Features
+
+* add refreshToken to Session interface for improved session management ([f322114](https://github.com/miskoune/killerparty/commit/f32211496672f8358098afc223367acd52e4792d))
+* **mobile:** implement refresh token policy for token renewal ([b612232](https://github.com/miskoune/killerparty/commit/b612232edda5ad0480964eee98dfd23f064d4f28))
+
 ## [1.0.2](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v1.0.1...killerparty-mobile@v1.0.2) (2025-10-26)
 
 ## [1.0.1](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v1.0.0...killerparty-mobile@v1.0.1) (2025-10-26)
