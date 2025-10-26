@@ -62,7 +62,7 @@ module.exports = {
           'CHANGELOG.md',
         ],
         message:
-          'chore(release): ${nextRelease.version}\n\n${nextRelease.notes}',
+          'chore(release): killerparty mobile version ${nextRelease.version}\n\n${nextRelease.notes}',
       },
     ],
     '@semantic-release/github',
