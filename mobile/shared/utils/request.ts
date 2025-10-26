@@ -2,7 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { RequestError } from './errors';
 
-// French error messages mapping
 const ERROR_MESSAGES: Record<string, string> = {
   SERVER_ERROR: 'Un problème est survenu lors du traitement de votre requête.',
   FORBIDDEN:
