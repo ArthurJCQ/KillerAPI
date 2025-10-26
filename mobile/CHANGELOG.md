@@ -1,3 +1,9 @@
+## [2.1.1](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.1.0...killerparty-mobile@v2.1.1) (2025-10-26)
+
+### Bug Fixes
+
+* add LoadingState component and integrate it into Home and Room features ([119f03f](https://github.com/miskoune/killerparty/commit/119f03f10c839e57c665dd0acf02b825c21532e9))
+
 ## [2.1.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.0.0...killerparty-mobile@v2.1.0) (2025-10-26)
 
 ### Features
