@@ -1,10 +1,10 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { PLAYER_ENDPOINT } from '@/shared/constants/endpoints';
 import { SHOW_LOADING_WAIT_TIME } from '@/shared/constants/timers';
 import { type Session } from '@/shared/types/session';
 import { request } from '@/shared/utils/request';
+import { tokenManager } from '@/shared/utils/tokenManager';
 import { wait } from '@/shared/utils/wait';
 
 interface CreatePlayerParams {
@@ -30,8 +30,9 @@ export function useCreatePlayer() {
     });
   };
 
-  const onSuccess = async ({ token }: { token: string }) => {
-    await AsyncStorage.setItem('token', token);
+  const onSuccess = async (session: Session) => {
+    // Store both access token and refresh token
+    await tokenManager.setTokens(session.token, session.refreshToken);
 
     queryClient.invalidateQueries({ queryKey: ['session'] });
   };

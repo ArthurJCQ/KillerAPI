@@ -1,4 +1,3 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -23,6 +22,7 @@ import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
+import { tokenManager } from '@/shared/utils/tokenManager';
 
 export function HomeSettings() {
   const router = useRouter();
@@ -57,7 +57,8 @@ export function HomeSettings() {
   };
 
   const handleLeaveRoom = async () => {
-    await AsyncStorage.removeItem('token');
+    // Clear both access token and refresh token
+    await tokenManager.clearTokens();
     queryClient.setQueriesData({ queryKey: ['session'] }, null);
     router.replace('/');
   };
