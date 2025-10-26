@@ -3,7 +3,6 @@ import { Image } from 'expo-image';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { COLORS } from '@/shared/constants/theme';
-import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
@@ -14,30 +13,21 @@ interface RoomCodeProps {
 }
 
 export function RoomCode({ roomCode }: RoomCodeProps) {
-  const { t } = useTranslation();
   const room = useGetRoom(roomCode);
 
   const getPlayerCount = () => {
     if (room.data?.players.length === 1) {
-      return t('room.players.count_one', {
-        count: room.data?.players.length,
-      });
+      return `${room.data?.players.length} joueur`;
     }
 
-    return t('room.players.count_other', {
-      count: room.data?.players.length,
-    });
+    return `${room.data?.players.length} joueurs`;
   };
 
   const getMissionCount = () => {
     if (room.data?.missions.length === 1) {
-      return t('room.missions.count_one', {
-        count: room.data?.missions.length,
-      });
+      return `${room.data?.missions.length} mission`;
     }
-    return t('room.missions.count_other', {
-      count: room.data?.missions.length,
-    });
+    return `${room.data?.missions.length} missions`;
   };
 
   const handleRoomCodePress = async () => {
@@ -62,7 +52,7 @@ export function RoomCode({ roomCode }: RoomCodeProps) {
         onPress={handleRoomCodePress}
       >
         <Text style={styles.roomCode}>
-          {t('room.join.room.code', { roomCode })}
+          Le code pour rejoindre cette partie est {roomCode}.
         </Text>
       </Pressable>
       <View style={styles.statsContainer}>

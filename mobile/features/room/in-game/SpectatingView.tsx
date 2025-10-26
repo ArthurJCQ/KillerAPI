@@ -13,7 +13,6 @@ import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { COLORS } from '@/shared/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
@@ -21,7 +20,6 @@ import { GameStats } from './GameStats';
 import SettingsIcon from './icons/settings.svg';
 
 export function SpectatingView() {
-  const { t } = useTranslation();
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const session = useGetSession();
   const room = useGetRoom(roomId);
@@ -59,7 +57,7 @@ export function SpectatingView() {
               style={styles.image}
             />
             <Text style={styles.gameMasterTitle}>
-              {t('room.game.master.title')}
+              Vous êtes le maître du jeu
             </Text>
             <Text style={styles.gameMasterDescription}>
               En tant que maître de jeu, vous pouvez observer le déroulement de

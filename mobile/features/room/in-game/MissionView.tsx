@@ -6,7 +6,6 @@ import { FadeInView } from '@/shared/components/FadeInView';
 import { COLORS } from '@/shared/constants/theme';
 import { type Mission } from '@/shared/types/mission';
 import { type TargetPlayer } from '@/shared/types/player';
-import { useTranslation } from '@/translations';
 
 interface MissionViewProps {
   mission: Mission;
@@ -14,8 +13,6 @@ interface MissionViewProps {
 }
 
 export function MissionView({ mission, targetPlayer }: MissionViewProps) {
-  const { t } = useTranslation();
-
   return (
     <FadeInView style={styles.container}>
       <View style={styles.missionContainer}>
@@ -25,14 +22,16 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
           <View style={styles.targetPlayerInfo}>
             <Text style={styles.targetPlayerName}>{targetPlayer.name}</Text>
             <Text style={styles.headerSubtitle}>
-              🎯 {t('room.target.to.kill', { pseudo: targetPlayer.name })}
+              🎯 Votre cible est {targetPlayer.name} !
             </Text>
           </View>
         </View>
 
         {/* Mission Card */}
         <View style={styles.missionCard}>
-          <Text style={styles.missionTitle}>{t('room.target.mission')}</Text>
+          <Text style={styles.missionTitle}>
+            Mission que doit remplir votre cible :
+          </Text>
           <View style={styles.missionContentContainer}>
             <Text style={styles.missionEmoji}>🎭</Text>
             <Text style={styles.missionContent}>{mission.content}</Text>

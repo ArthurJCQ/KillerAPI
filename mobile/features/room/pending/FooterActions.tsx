@@ -4,7 +4,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/shared/components/Button';
 import { COLORS } from '@/shared/constants/theme';
-import { useTranslation } from '@/translations';
 
 interface FooterActionsProps {
   roomId: string;
@@ -12,7 +11,6 @@ interface FooterActionsProps {
 }
 
 export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
-  const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
@@ -21,7 +19,7 @@ export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
       return 'Gérer les missions de la partie';
     }
 
-    return t('room.manage.missions');
+    return 'Gérer mes missions';
   };
 
   return (

@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
 import { Providers } from '@/shared/utils/providers';
-import { setupIntl } from '@/translations';
 import { registerForPushNotificationsAsync } from '@/utils/notifications';
 
 import App from './app';
@@ -22,9 +21,6 @@ Notifications.setNotificationHandler({
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
-
-// Setup the translations
-setupIntl('fr-FR');
 
 export default function RootLayout() {
   useEffect(() => {

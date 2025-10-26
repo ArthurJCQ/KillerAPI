@@ -14,12 +14,10 @@ import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useTranslation } from '@/translations';
 
 import { useCreateRoom } from './hooks/useCreateRoom';
 
 export function CreateRoom() {
-  const { t } = useTranslation();
   const [isGameMastered, setIsGameMastered] = useState(true);
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
@@ -38,7 +36,7 @@ export function CreateRoom() {
   return (
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Header title={t('home.create.room.choose.mode')} showBackButton />
+        <Header title="Choisir le mode de jeu" showBackButton />
 
         <View style={styles.view}>
           {/* Mode selector */}
@@ -70,7 +68,7 @@ export function CreateRoom() {
                     isGameMastered && styles.modeCardTitleSelected,
                   ]}
                 >
-                  {t('create.room.game.master.mode.title')}
+                  Mode « Maître de Jeu »
                 </Text>
               </View>
               <Text
@@ -79,7 +77,8 @@ export function CreateRoom() {
                   isGameMastered && styles.modeCardDescriptionSelected,
                 ]}
               >
-                {t('create.room.game.master.mode.description')}
+                Le mode maître de jeu désigne un seul joueur qui pourra créer
+                toutes les missions.
               </Text>
             </TouchableOpacity>
 
@@ -111,7 +110,7 @@ export function CreateRoom() {
                     !isGameMastered && styles.modeCardTitleSelected,
                   ]}
                 >
-                  {t('create.room.free.for.all.mode.title')}
+                  Mode « Chacun pour Soi »
                 </Text>
               </View>
               <Text
@@ -120,7 +119,8 @@ export function CreateRoom() {
                   !isGameMastered && styles.modeCardDescriptionSelected,
                 ]}
               >
-                {t('create.room.free.for.all.mode.description')}
+                Le mode chacun pour soi désigne un mode où chaque joueur peut
+                créer ses propres missions.
               </Text>
             </TouchableOpacity>
           </View>

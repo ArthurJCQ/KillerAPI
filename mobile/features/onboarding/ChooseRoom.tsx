@@ -11,10 +11,8 @@ import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { AVATARS } from '@/shared/constants/avatars';
 import { COLORS } from '@/shared/constants/theme';
-import { useTranslation } from '@/translations';
 
 export function ChooseRoom() {
-  const { t } = useTranslation();
   const player = usePlayerStore(selectPlayer);
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -41,12 +39,12 @@ export function ChooseRoom() {
           <Button
             color="primary"
             onPress={() => router.push('/create-room')}
-            text={t('home.create.room.button')}
+            text="Créer une nouvelle partie"
           />
           <Button
             color="secondary"
             onPress={() => router.push('/join-room')}
-            text={t('home.join.room')}
+            text="Rejoindre une partie"
           />
         </View>
       </ScrollView>

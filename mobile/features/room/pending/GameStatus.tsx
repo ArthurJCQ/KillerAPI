@@ -4,7 +4,6 @@ import { Button } from '@/shared/components/Button';
 import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
@@ -15,7 +14,6 @@ interface GameStatusProps {
 }
 
 export function GameStatus({ roomId }: GameStatusProps) {
-  const { t } = useTranslation();
   const room = useGetRoom(roomId);
   const startRoom = useStartRoom();
   const { handleError } = useErrorHandler();
@@ -33,17 +31,17 @@ export function GameStatus({ roomId }: GameStatusProps) {
 
   const getPlayersConditionText = () => {
     if (room.data?.isGameMastered) {
-      return t('room.start.party.three.players.with.game.master.condition');
+      return 'Trois joueurs minimum (sans le maître de jeu)';
     }
-    return t('room.start.party.three.players.condition');
+    return 'Trois joueurs minimum';
   };
 
   const getMissionsConditionText = () => {
     if (room.data?.isGameMastered) {
-      return t('room.start.party.same.missions.as.players.condition');
+      return 'Au moins autant de missions que de joueurs';
     }
 
-    return t('room.start.party.each.player.has.mission.condition');
+    return 'Chaque joueur a proposé une mission';
   };
 
   const roomHasEnoughMissions = () => {
@@ -58,7 +56,7 @@ export function GameStatus({ roomId }: GameStatusProps) {
     <View style={styles.gameStatusSection}>
       <View style={styles.conditionsContainer}>
         <Text style={styles.sectionTitle}>
-          {t('room.start.party.conditions')}
+          Conditions de lancement de partie
         </Text>
         <View style={styles.conditionItem}>
           <Text style={styles.conditionText}>{getPlayersConditionText()}</Text>

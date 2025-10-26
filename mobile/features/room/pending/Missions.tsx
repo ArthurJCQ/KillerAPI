@@ -17,7 +17,6 @@ import { Header } from '@/shared/components/Header';
 import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
@@ -27,7 +26,6 @@ import { useDeleteMission } from './hooks/useDeleteMission';
 export function Missions() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const router = useRouter();
-  const { t } = useTranslation();
   const [newMissionContent, setNewMissionContent] = useState('');
   const [deletingMissionId, setDeletingMissionId] = useState<number | null>(
     null,
@@ -120,7 +118,7 @@ export function Missions() {
   return (
     <View style={styles.container}>
       <Header
-        title={t('room.manage.missions')}
+        title="Gérer mes missions"
         showBackButton
         onBackPress={() => router.back()}
       />
@@ -132,11 +130,9 @@ export function Missions() {
         <FadeInView style={styles.content}>
           {/* Create New Mission Section */}
           <View style={styles.createMissionSection}>
-            <Text style={styles.sectionTitle}>
-              {t('room.create.new.mission.label')}
-            </Text>
+            <Text style={styles.sectionTitle}>Créer une nouvelle mission</Text>
             <Text style={styles.sectionDescription}>
-              {t('room.missions.description')}
+              Nouvelles missions à ajouter à la partie.
             </Text>
 
             <View style={styles.inputContainer}>
@@ -158,7 +154,7 @@ export function Missions() {
             <Button
               color="primary"
               onPress={handleCreateMission}
-              text={t('room.create.new.mission.button')}
+              text="Ajouter une mission"
               disabled={!newMissionContent.trim() || createMission.isPending}
               isLoading={createMission.isPending}
             />
@@ -168,18 +164,14 @@ export function Missions() {
           <View style={styles.missionsListSection}>
             <Text style={styles.sectionTitle}>
               {session?.authoredMissions?.length === 1
-                ? t('room.missions.count_one', {
-                    count: session?.authoredMissions?.length,
-                  })
-                : t('room.missions.count_other', {
-                    count: session?.authoredMissions?.length,
-                  })}
+                ? `${session?.authoredMissions?.length} mission`
+                : `${session?.authoredMissions?.length} missions`}
             </Text>
 
             {session?.authoredMissions?.length === 0 ? (
               <View style={styles.emptyStateContainer}>
                 <Text style={styles.emptyStateText}>
-                  {t('room.missions.empty')}
+                  Aucune mission dans la partie
                 </Text>
               </View>
             ) : (

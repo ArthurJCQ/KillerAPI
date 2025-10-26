@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,7 +15,6 @@ interface RequestKillProps {
 }
 
 export function RequestKill({ session }: RequestKillProps) {
-  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const killTargetRequest = useKillTargetRequest();
   const { handleError } = useErrorHandler();
@@ -72,9 +70,7 @@ export function RequestKill({ session }: RequestKillProps) {
               <Text style={styles.closeButtonText}>✕</Text>
             </TouchableOpacity>
 
-            <Text style={styles.modalTitle}>
-              {t('room.kill.target.modal.title')}
-            </Text>
+            <Text style={styles.modalTitle}>Éliminer votre cible</Text>
 
             {/* Target Player Info */}
             {session.target && (
@@ -82,9 +78,7 @@ export function RequestKill({ session }: RequestKillProps) {
                 <Avatar avatarId={session.target.avatar} size={60} />
                 <View style={styles.targetDetails}>
                   <Text style={styles.targetName}>{session.target.name}</Text>
-                  <Text style={styles.targetLabel}>
-                    {t('room.kill.target.your.target')}
-                  </Text>
+                  <Text style={styles.targetLabel}>🎯 Votre cible</Text>
                 </View>
               </View>
             )}
@@ -92,9 +86,7 @@ export function RequestKill({ session }: RequestKillProps) {
             {/* Mission Info */}
             {session.assignedMission && (
               <View style={styles.missionInfo}>
-                <Text style={styles.missionLabel}>
-                  {t('room.kill.target.mission.accomplished')}
-                </Text>
+                <Text style={styles.missionLabel}>📋 Mission accomplie :</Text>
                 <Text style={styles.missionContent}>
                   {session.assignedMission.content}
                 </Text>
@@ -102,9 +94,8 @@ export function RequestKill({ session }: RequestKillProps) {
             )}
 
             <Text style={styles.modalMessage}>
-              {t('room.kill.target.notification.message', {
-                targetName: session.target?.name,
-              })}
+              En confirmant, une notification sera envoyée à{' '}
+              {session.target?.name} qui devra approuver son élimination.
             </Text>
 
             <View style={styles.modalButtons}>
@@ -119,8 +110,8 @@ export function RequestKill({ session }: RequestKillProps) {
               >
                 <Text style={styles.confirmButtonText}>
                   {killTargetRequest.isPending
-                    ? t('room.kill.target.sending')
-                    : t('room.kill.target.send.request')}
+                    ? 'Envoi en cours...'
+                    : 'Envoyer la demande 🎯'}
                 </Text>
               </TouchableOpacity>
             </View>

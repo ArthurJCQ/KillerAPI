@@ -16,7 +16,6 @@ import { Header } from '@/shared/components/Header';
 import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useLeaveRoom } from '../hooks/useLeaveRoom';
@@ -26,7 +25,6 @@ import { GameStats } from './GameStats';
 export function DeadView() {
   const insets = useSafeAreaInsets();
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
-  const { t } = useTranslation();
   const { handleError } = useErrorHandler();
   const session = useGetSession();
   const room = useGetRoom(roomId);
@@ -38,15 +36,15 @@ export function DeadView() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      t('alert.leave.warning.title'),
-      t('alert.leave.warning.description'),
+      'Vous êtes sur le point de quitter la partie',
+      'Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?',
       [
         {
           text: 'Annuler',
           style: 'cancel',
         },
         {
-          text: t('room.leave.confirm.button'),
+          text: 'Quitter la partie',
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -73,9 +71,7 @@ export function DeadView() {
           <View style={styles.mainContent}>
             <Image source={require('./images/dead.png')} style={styles.image} />
 
-            <Text style={styles.description}>
-              {t('room.player.killed.title')}
-            </Text>
+            <Text style={styles.description}>Vous êtes mort.</Text>
 
             <View style={styles.infoBox}>
               <Text style={styles.infoTitle}>Que faire maintenant ?</Text>
@@ -100,7 +96,7 @@ export function DeadView() {
           <Button
             color="primary"
             onPress={confirmLeaveRoom}
-            text={t('room.leave.confirm.button')}
+            text="Quitter la partie"
             isLoading={leaveRoom.isPending}
           />
         </View>

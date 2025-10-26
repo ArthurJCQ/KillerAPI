@@ -17,7 +17,6 @@ import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
-import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useKickPlayer } from '../hooks/useKickPlayer';
@@ -25,7 +24,6 @@ import { useLeaveRoom } from '../hooks/useLeaveRoom';
 
 export function Settings() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
-  const { t } = useTranslation();
   const router = useRouter();
   const { handleError } = useErrorHandler();
   const session = useGetSession();
@@ -39,15 +37,15 @@ export function Settings() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      t('alert.leave.warning.title'),
-      t('alert.leave.warning.description'),
+      'Vous êtes sur le point de quitter la partie',
+      'Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?',
       [
         {
           text: 'Annuler',
           style: 'cancel',
         },
         {
-          text: t('room.leave.confirm.button'),
+          text: 'Quitter la partie',
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -189,7 +187,7 @@ export function Settings() {
             <View style={styles.dangerActions}>
               <Button
                 color="secondary"
-                text={t('room.leave.current.room')}
+                text="Quitter la partie en cours"
                 onPress={confirmLeaveRoom}
                 isLoading={leaveRoom.isPending}
                 customStyle={styles.leaveButton}

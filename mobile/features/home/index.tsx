@@ -15,10 +15,8 @@ import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { COLORS } from '@/shared/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useTranslation } from '@/translations';
 
 export function Home() {
-  const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const session = useGetSession();
@@ -66,12 +64,12 @@ export function Home() {
                 <Button
                   color="primary"
                   onPress={() => router.push('/create-room')}
-                  text={t('home.create.room.button')}
+                  text="Créer une nouvelle partie"
                 />
                 <Button
                   color="secondary"
                   onPress={() => router.push('/join-room')}
-                  text={t('home.join.room')}
+                  text="Rejoindre une partie"
                 />
               </>
             ) : (

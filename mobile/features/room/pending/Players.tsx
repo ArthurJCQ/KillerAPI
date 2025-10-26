@@ -4,7 +4,6 @@ import { Avatar } from '@/shared/components/Avatar';
 import { COLORS } from '@/shared/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
-import { useTranslation } from '@/translations';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
@@ -13,16 +12,15 @@ interface PlayersProps {
 }
 
 export function Players({ roomId }: PlayersProps) {
-  const { t } = useTranslation();
   const room = useGetRoom(roomId);
   const session = useGetSession();
 
   const hasPlayersAtLeastOneMission = (hasAtLeastOneMission: boolean) => {
     if (hasAtLeastOneMission) {
-      return t('room.missions.authored.count_one');
+      return 'À écrit au moins une mission';
     }
 
-    return t('room.missions.authored.count_zero');
+    return "N'a pas encore écrit de mission";
   };
 
   const isPlayerReady = (player: Player) => {
@@ -36,9 +34,9 @@ export function Players({ roomId }: PlayersProps) {
 
   return (
     <View style={styles.playersSection}>
-      <Text style={styles.sectionTitle}>{t('room.players.list')}</Text>
+      <Text style={styles.sectionTitle}>Joueurs dans la partie</Text>
       <Text style={styles.sectionDescription}>
-        {t('room.players.list.description')}
+        Liste de tous les joueurs de la partie
       </Text>
 
       <View style={styles.playersContainer}>
@@ -81,9 +79,7 @@ export function Players({ roomId }: PlayersProps) {
                             : styles.readyTextInactive,
                         ]}
                       >
-                        {ready
-                          ? t('room.player.status.ready')
-                          : t('room.player.status.not.ready')}
+                        {ready ? 'Prêt' : 'Pas prêt'}
                       </Text>
                     </View>
                   )}
