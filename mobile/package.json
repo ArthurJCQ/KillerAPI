@@ -57,6 +57,7 @@
     "@types/react": "^19.1.13",
     "@typescript-eslint/eslint-plugin": "^8.31.0",
     "@typescript-eslint/parser": "^8.31.0",
+    "conventional-changelog-conventionalcommits": "^9.1.0",
     "eslint": "^9.36.0",
     "eslint-plugin-react-native": "^5.0.0",
     "expo-dev-client": "~6.0.12",
