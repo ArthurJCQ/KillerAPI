@@ -1,3 +1,9 @@
+## [2.1.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.0.0...killerparty-mobile@v2.1.0) (2025-10-26)
+
+### Features
+
+* add onboarding flow ([b166ba7](https://github.com/miskoune/killerparty/commit/b166ba7f1c17b0a2ba72bb647c7d2a8fac04c94e))
+
 ## [2.0.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v1.0.2...killerparty-mobile@v2.0.0) (2025-10-26)
 
 ### ⚠ BREAKING CHANGES
