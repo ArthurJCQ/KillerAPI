@@ -3,3 +3,11 @@ const API_URL = 'https://api.killerparty.app';
 export const PLAYER_ENDPOINT = `${API_URL}/player`;
 export const ROOM_ENDPOINT = `${API_URL}/room`;
 export const MISSION_ENDPOINT = `${API_URL}/mission`;
+
+const MERCURE_URL = `${API_URL}/.well-known/mercure`;
+
+/**
+ * --- TOPICS (SSE)  ---
+ */
+export const ROOM_TOPIC = `${MERCURE_URL}?topic=room`;
+export const PLAYER_TOPIC = `${MERCURE_URL}?topic=player`;

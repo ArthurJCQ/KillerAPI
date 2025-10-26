@@ -4,7 +4,7 @@ import EventSource from 'react-native-sse';
 
 import { useGetRoom } from '@/features/room/hooks/useGetRoom';
 
-import { PLAYER_TOPIC, ROOM_TOPIC } from '../constants/sse';
+import { PLAYER_TOPIC, ROOM_TOPIC } from '../constants/endpoints';
 import { type Room } from '../types/room';
 
 import { useGetSession } from './useGetSession';
