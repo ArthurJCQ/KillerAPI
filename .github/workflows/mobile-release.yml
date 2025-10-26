@@ -2,11 +2,9 @@ name: Mobile Release
 
 on:
   push:
-    branches:
-      - main
     paths:
       - 'mobile/**'
-  workflow_dispatch:
+    branches: [main]
 
 jobs:
   release:
@@ -23,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          registry-url: https://npm.pkg.github.com/
+          scope: '@miskoune'
 
       - name: Install mobile dependencies
         working-directory: ./mobile
