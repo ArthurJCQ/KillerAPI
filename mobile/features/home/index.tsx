@@ -18,10 +18,16 @@ import { FadeInView } from '@/shared/components/FadeInView';
 import { COLORS } from '@/shared/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
+import { LoadingState } from '../../shared/components/LoadingState';
+
 export function Home() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const session = useGetSession();
+
+  if (session.isPending) {
+    return <LoadingState />;
+  }
 
   return (
     <View style={styles.container}>

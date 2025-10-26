@@ -8,10 +8,10 @@ import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
+import { LoadingState } from '../../../shared/components/LoadingState';
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useLeaveRoom } from '../hooks/useLeaveRoom';
 import { ErrorState } from '../state/ErrorState';
-import { LoadingState } from '../state/LoadingState';
 
 import { FooterActions } from './FooterActions';
 import { Players } from './Players';

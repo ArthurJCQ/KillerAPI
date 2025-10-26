@@ -4,6 +4,7 @@ import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
+import { LoadingState } from '@/shared/components/LoadingState';
 import { COLORS } from '@/shared/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
@@ -35,6 +36,10 @@ export function InGameRoom() {
   const handleLeaveRoom = () => {
     leaveRoom.mutate(session.data?.id, { onError: handleError });
   };
+
+  if (room.isPending) {
+    return <LoadingState />;
+  }
 
   if (room.error) {
     return (

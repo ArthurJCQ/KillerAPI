@@ -16,10 +16,10 @@ import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
 
+import { LoadingState } from '../../../shared/components/LoadingState';
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useLeaveRoom } from '../hooks/useLeaveRoom';
 import { ErrorState } from '../state/ErrorState';
-import { LoadingState } from '../state/LoadingState';
 
 export function EndedRoom() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
