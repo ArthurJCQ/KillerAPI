@@ -41,7 +41,7 @@ export function ChooseAvatar() {
     <View style={styles.content}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Header title="Choisir un avatar" showBackButton />
-        <ProgressIndicator currentStep={2} totalSteps={5} />
+        <ProgressIndicator currentStep={0} totalSteps={3} />
         <View style={styles.view}>
           <View style={styles.avatarGrid}>
             {AVATARS.map((avatar) => (

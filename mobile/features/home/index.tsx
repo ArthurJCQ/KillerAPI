@@ -7,12 +7,11 @@ import {
   ScrollView,
   RefreshControl,
   TouchableOpacity,
-  Pressable,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import RulesIcon from '@/shared/assets/icons/rules.svg';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
-import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { COLORS } from '@/shared/constants/theme';
@@ -62,59 +61,47 @@ export function Home() {
                 loop
               />
             </View>
-
-            {/* User Welcome Section for logged in users */}
-            {session?.data?.name && (
-              <View style={styles.welcomeCard}>
-                <Avatar
-                  avatarId={session.data.avatar}
-                  size={60}
-                  style={styles.avatar}
-                />
-                <View style={styles.welcomeTextContainer}>
-                  <Text style={styles.welcomeText}>Bonjour,</Text>
-                  <Text style={styles.welcomeName}>{session.data.name}</Text>
-                </View>
-                {session?.data?.name && (
-                  <Pressable
-                    onPress={() => router.push('/settings')}
-                    style={({ pressed }) => [
-                      styles.icon,
-                      styles.iconContainer,
-                      pressed && styles.iconPressedContainer,
-                    ]}
-                  >
-                    <SettingsIcon
-                      height={20}
-                      width={20}
-                      color={COLORS.arrowColor}
-                    />
-                  </Pressable>
-                )}
-              </View>
-            )}
-
-            {/* Quick Stats or Info Cards */}
-            {session?.data?.name && (
-              <View style={styles.infoCards}>
-                <TouchableOpacity
-                  style={styles.infoCard}
-                  onPress={() => router.push('/onboarding/how-to-play')}
-                >
-                  <Text style={styles.infoCardTitle}>Revoir le tutoriel</Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.infoCard}
-                  onPress={() => router.push('/rules')}
-                >
-                  <Text style={styles.infoCardTitle}>Règles du jeu</Text>
-                </TouchableOpacity>
-              </View>
-            )}
           </View>
         </FadeInView>
       </ScrollView>
+
+      {/* Info Cards */}
+      {session?.data?.name && (
+        <>
+          <View style={styles.welcomeCard}>
+            <View style={styles.welcomeTextContainer}>
+              <Text style={styles.welcomeText}>Bonjour,</Text>
+              <Text style={styles.welcomeName}>{session.data.name}</Text>
+            </View>
+          </View>
+          <View style={styles.infoCards}>
+            <TouchableOpacity
+              style={styles.infoCard}
+              onPress={() => router.push('/settings')}
+            >
+              <SettingsIcon
+                height={18}
+                width={18}
+                color={COLORS.buttonSecondaryColor}
+              />
+              <Text style={styles.infoCardTitle}>Configuration</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.infoCard}
+              onPress={() => router.push('/onboarding/how-to-play')}
+            >
+              <RulesIcon
+                height={20}
+                width={20}
+                color={COLORS.buttonSecondaryColor}
+              />
+              <Text style={styles.infoCardTitle}>Revoir les règles</Text>
+            </TouchableOpacity>
+          </View>
+        </>
+      )}
+
       {/* Action Buttons */}
       <View style={[styles.actions, { marginBottom: insets.bottom }]}>
         {session?.data?.name ? (
@@ -196,30 +183,22 @@ const styles = StyleSheet.create({
   welcomeCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.secondaryBackgroundColor,
+    backgroundColor: COLORS.primaryBackgroundColor,
     borderRadius: 16,
-    padding: 16,
     marginHorizontal: 20,
-    marginTop: 20,
-    shadowColor: COLORS.shadowColor,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 4,
   },
-  avatar: {
-    marginRight: 16,
-  },
-  welcomeTextContainer: {
-    flex: 1,
-  },
+
+  welcomeTextContainer: {},
+
   welcomeText: {
-    fontSize: 14,
+    fontSize: 22,
+    fontWeight: '400',
+
     color: COLORS.textSecondaryColor,
-    marginBottom: 2,
   },
+
   welcomeName: {
-    fontSize: 20,
+    fontSize: 40,
     fontWeight: '700',
     color: COLORS.textPrimaryColor,
   },
@@ -227,15 +206,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     paddingHorizontal: 20,
-    marginTop: 16,
-    marginBottom: 20,
+    paddingVertical: 16,
   },
   infoCard: {
-    flex: 1,
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
+
+    flexDirection: 'row',
+    gap: 8,
+    shadowColor: COLORS.shadowColor,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
   },
   infoCardTitle: {
     fontSize: 13,
@@ -250,14 +234,5 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.inputBorderColor,
     gap: 15,
-  },
-  icon: {
-    borderRadius: 10,
-  },
-  iconContainer: {
-    padding: 8,
-  },
-  iconPressedContainer: {
-    backgroundColor: COLORS.arrowButtonPressedColor,
   },
 });

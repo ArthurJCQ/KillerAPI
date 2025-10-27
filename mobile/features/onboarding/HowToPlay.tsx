@@ -1,9 +1,9 @@
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useState, useRef } from 'react';
 import {
   View,
   StyleSheet,
-  Text,
   Dimensions,
   Pressable,
   FlatList,
@@ -23,40 +23,46 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const tutorialSteps = [
   {
-    title: 'Comment jouer ?',
+    title: 'Jeu multi-joueurs',
     description:
-      "Killer Party est un jeu d'assassinat en temps réel. Vous recevez une cible secrète et une mission à accomplir pour l'éliminer.",
-    emoji: '🎮',
+      'Killerparty est un jeu social multi-joueurs. Vous jouez une partie en temps réel avec vos amis.',
+    image: require('./images/how-to-play.png'),
   },
   {
-    title: 'Votre cible secrète',
+    title: 'Cible et mission',
     description:
-      "Au début du jeu, vous recevez le nom d'un joueur à éliminer. Gardez cette information secrète ! Personne ne doit savoir qui vous ciblez.",
-    emoji: '🎯',
+      "Au début d'une partie, vous recevrez le nom d'un autre joueur ainsi qu'une mission. Gardez ces informations secrètes !",
+    image: require('./images/target.png'),
   },
   {
     title: 'Les missions',
     description:
-      "Pour éliminer votre cible, vous devez la faire accomplir une mission spécifique (ex : faire un high-five, dire un mot précis). Votre cible ne doit pas se rendre compte que c'est une mission !",
-    emoji: '📝',
+      'Selon le mode de jeu choisi, les missions seront créées par le maître de jeu ou par les joueurs.\n Elles seront ensuite distribuées aléatoirement entre les joueurs.',
+    image: require('./images/missions.png'),
   },
   {
-    title: 'Élimination discrète',
+    title: 'Eliminer votre cible',
     description:
-      "Une fois que votre cible a accompli la mission sans s'en apercevoir, validez l'élimination dans l'app. Si votre cible accepte, vous héritez de sa cible et d'une nouvelle mission.",
-    emoji: '🕵️',
+      "Pour éliminer votre cible, vous devez la faire accomplir la mission qui vous a été assignée (ex : faire un high-five...). Votre cible ne doit pas se rendre compte que c'est une mission !",
+    image: require('./images/mission.png'),
+  },
+  {
+    title: 'Élimination',
+    description:
+      "Une fois que votre cible a accompli la mission sans s'en apercevoir, validez l'élimination.\n Vous hériterez de sa cible et de sa mission !",
+    image: require('./images/elimination.png'),
   },
   {
     title: 'Soyez vigilant',
     description:
       "Pendant que vous chassez, quelqu'un vous chasse aussi ! Restez attentif et méfiez-vous des comportements suspects de vos amis.",
-    emoji: '👀',
+    image: require('./images/counter-elimination.png'),
   },
   {
     title: 'La victoire',
     description:
-      "Le dernier joueur en vie remporte la partie ! Soyez stratégique, discret et rapide pour l'emporter.",
-    emoji: '👑',
+      'Le dernier joueur en vie remporte la partie ! Un nombre de point sera également attribué à chaque joueur en fonction de sa performance.',
+    image: require('./images/winner.png'),
   },
 ];
 
@@ -74,6 +80,17 @@ export function HowToPlay() {
     setCurrentIndex(index);
   };
 
+  const goToPrevious = () => {
+    if (currentIndex > 0) {
+      flatListRef.current?.scrollToIndex({
+        index: currentIndex - 1,
+        animated: true,
+      });
+    } else {
+      router.back();
+    }
+  };
+
   const goToNext = () => {
     if (currentIndex < tutorialSteps.length - 1) {
       flatListRef.current?.scrollToIndex({
@@ -85,7 +102,7 @@ export function HowToPlay() {
       if (isLoggedIn) {
         router.back();
       } else {
-        router.push('/onboarding/game-modes');
+        router.push('/onboarding/choose-avatar');
       }
     }
   };
@@ -93,7 +110,7 @@ export function HowToPlay() {
   const renderItem = ({ item }: { item: (typeof tutorialSteps)[0] }) => (
     <View style={styles.slideContainer}>
       <View style={styles.emojiContainer}>
-        <Text style={styles.emoji}>{item.emoji}</Text>
+        <Image source={item.image} style={styles.image} />
       </View>
       <TutorialCard
         title={item.title}
@@ -108,15 +125,16 @@ export function HowToPlay() {
       <Header
         title="Comment jouer ?"
         showBackButton
+        onBackPress={goToPrevious}
         rightAction={
           !isLoggedIn
             ? {
                 icon: CloseIcon,
-                onPress: () => router.push('/onboarding/game-modes'),
+                onPress: () => router.push('/onboarding/choose-avatar'),
               }
             : {
                 icon: CloseIcon,
-                onPress: () => router.push('/'),
+                onPress: () => router.back(),
               }
         }
       />
@@ -192,9 +210,9 @@ const styles = StyleSheet.create({
   emojiContainer: {
     marginBottom: 30,
   },
-  emoji: {
-    fontSize: 80,
-    textAlign: 'center',
+  image: {
+    height: 300,
+    width: 300,
   },
   card: {
     width: SCREEN_WIDTH - 40,

@@ -56,7 +56,7 @@ export function ChoosePseudo() {
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={[styles.scrollViewContent]}>
         <Header title="Choisir un pseudo" showBackButton />
-        <ProgressIndicator currentStep={3} totalSteps={5} />
+        <ProgressIndicator currentStep={1} totalSteps={3} />
         <TouchableWithoutFeedback onPress={() => inputRef.current?.blur()}>
           <View style={[styles.view]}>
             <Avatar

@@ -26,7 +26,7 @@ export function ProfileReady() {
         showsVerticalScrollIndicator={false}
       >
         <Header title="Commencer à jouer" />
-        <ProgressIndicator currentStep={4} totalSteps={5} />
+        <ProgressIndicator currentStep={2} totalSteps={3} />
         <View style={styles.view}>
           <View style={styles.playerInfoContainer}>
             {playerAvatar && (

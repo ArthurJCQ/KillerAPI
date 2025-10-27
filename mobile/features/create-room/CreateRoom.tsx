@@ -68,7 +68,7 @@ export function CreateRoom() {
                     isGameMastered && styles.modeCardTitleSelected,
                   ]}
                 >
-                  Mode « Maître de Jeu »
+                  Maître de Jeu
                 </Text>
               </View>
               <Text
@@ -77,9 +77,16 @@ export function CreateRoom() {
                   isGameMastered && styles.modeCardDescriptionSelected,
                 ]}
               >
-                Le mode maître de jeu désigne un seul joueur qui pourra créer
-                toutes les missions.
+                Un seul joueur (le
+                <Text style={styles.modeCardTitleSelected}> maître de jeu</Text>
+                ) crée toutes les missions pour tous les joueurs. Idéal pour des
+                missions coordonnées et thématiques.
               </Text>
+              <View style={styles.prosList}>
+                <Text style={styles.prosItem}>
+                  ✓ Parfait pour les grandes soirées
+                </Text>
+              </View>
             </TouchableOpacity>
 
             {/* Free for all mode */}
@@ -110,7 +117,7 @@ export function CreateRoom() {
                     !isGameMastered && styles.modeCardTitleSelected,
                   ]}
                 >
-                  Mode « Chacun pour Soi »
+                  Chacun pour Soi
                 </Text>
               </View>
               <Text
@@ -119,9 +126,13 @@ export function CreateRoom() {
                   !isGameMastered && styles.modeCardDescriptionSelected,
                 ]}
               >
-                Le mode chacun pour soi désigne un mode où chaque joueur peut
-                créer ses propres missions.
+                Chaque joueur crée ses missions qui seront ensuite distribués
+                aléatoirement entre les joueurs. Plus d'autonomie et de
+                créativité pour tous les participants.
               </Text>
+              <View style={styles.prosList}>
+                <Text style={styles.prosItem}>✓ Idéal pour petits groupes</Text>
+              </View>
             </TouchableOpacity>
           </View>
         </View>
@@ -184,6 +195,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 8,
+  },
+  prosList: {
+    gap: 8,
+    marginTop: 12,
+  },
+  prosItem: {
+    fontSize: 14,
+    color: '#22c55e',
   },
   radioButton: {
     width: 20,
