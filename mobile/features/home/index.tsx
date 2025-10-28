@@ -116,19 +116,14 @@ export function Home() {
             <Button
               color="primary"
               onPress={() => router.push('/create-room')}
-              text="Créer une nouvelle partie"
-            />
-            <Button
-              color="secondary"
-              onPress={() => router.push('/join-room')}
-              text="Rejoindre une partie"
+              text="Commencer une partie"
             />
           </>
         ) : (
           <Button
             color="primary"
             onPress={() => router.push('/onboarding/how-to-play')}
-            text="Commencer"
+            text="Commencer à jouer"
           />
         )}
       </View>
@@ -200,8 +195,8 @@ const styles = StyleSheet.create({
   welcomeText: {
     fontSize: 22,
     fontWeight: '400',
-
     color: COLORS.textSecondaryColor,
+    marginBottom: -10,
   },
 
   welcomeName: {
@@ -213,14 +208,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingTop: 16,
   },
   infoCard: {
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
-
+    flex: 1,
     flexDirection: 'row',
     gap: 8,
     shadowColor: COLORS.shadowColor,

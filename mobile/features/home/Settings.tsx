@@ -129,7 +129,7 @@ export function HomeSettings() {
                       disabled={updatePlayer.isPending}
                     />
                     <Button
-                      color="secondary"
+                      color="destructive"
                       text="Supprimer mon profil"
                       onPress={confirmLeaveRoom}
                       customStyle={styles.leaveButton}
@@ -256,6 +256,8 @@ const styles = StyleSheet.create({
 
   leaveButton: {
     backgroundColor: '#FF6B6B',
+    borderColor: COLORS.errorColor,
+    borderRadius: 12,
     width: '100%',
   },
 

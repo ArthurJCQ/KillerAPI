@@ -1,5 +1,4 @@
 import { Image, type ImageSource } from 'expo-image';
-import LottieView from 'lottie-react-native';
 import { type ReactNode } from 'react';
 import {
   View,
@@ -15,8 +14,6 @@ interface Props {
   title?: string;
   description: string | ReactNode;
   image?: ImageSource;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  lottie?: any;
   children?: ReactNode;
   cardStyle?: StyleProp<ViewStyle>;
 }
@@ -25,7 +22,6 @@ export function TutorialCard({
   title,
   description,
   image,
-  lottie,
   children,
   cardStyle,
 }: Props) {
@@ -34,9 +30,7 @@ export function TutorialCard({
       {image && (
         <Image source={image} style={styles.image} contentFit="contain" />
       )}
-      {lottie && (
-        <LottieView source={lottie} autoPlay loop style={styles.lottie} />
-      )}
+
       {title && <Text style={styles.title}>{title}</Text>}
       {typeof description === 'string' ? (
         <Text style={styles.description}>{description}</Text>
@@ -57,11 +51,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   image: {
-    width: 200,
-    height: 200,
-    marginBottom: 20,
-  },
-  lottie: {
     width: 200,
     height: 200,
     marginBottom: 20,
