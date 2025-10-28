@@ -95,7 +95,7 @@ export function Home() {
             <>
               <Button
                 color="primary"
-                onPress={() => router.push('/create-room')}
+                onPress={() => router.push('/room-choice')}
                 text="Commencer une partie"
               />
             </>

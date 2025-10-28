@@ -55,7 +55,7 @@ export function JoinRoom() {
         <View style={[styles.buttonContainer, { marginBottom: insets.bottom }]}>
           <Button
             disabled={!roomCode || updatePlayer.isPending}
-            color="primary"
+            color="secondary"
             onPress={handleRoomName}
             text="Rejoindre la partie"
             isLoading={updatePlayer.isPending}
@@ -83,9 +83,6 @@ const styles = StyleSheet.create({
   buttonContainer: {
     padding: 20,
     paddingBottom: 0,
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.inputBorderColor,
   },
   image: {
     height: 200,

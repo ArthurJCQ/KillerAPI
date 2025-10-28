@@ -10,7 +10,7 @@ export const COLORS = {
   buttonPrimaryTextColor: '#212328',
   arrowButtonColor: '#2B3138',
   arrowButtonPressedColor: '#525354',
-  arrowColor: '#FED32B',
+  arrowColor: '#ffffff',
   arrowColorInactive: '#74767E',
   inputBorderColor: '#74767E',
   inputBackgroundColor: '#2F323A',
