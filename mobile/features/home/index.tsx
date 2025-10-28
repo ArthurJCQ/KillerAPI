@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import RulesIcon from '@/shared/assets/icons/rules.svg';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
@@ -29,6 +28,8 @@ export function Home() {
 
   return (
     <View style={styles.container}>
+      {/* Sticky Icons */}
+
       <ScrollView
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
@@ -67,23 +68,14 @@ export function Home() {
                 <Text style={styles.welcomeText}>Bonjour,</Text>
                 <Text style={styles.welcomeName}>{session.data.name}</Text>
               </View>
-            </View>
-            <View style={styles.infoCards}>
+
               <Button
                 color="secondary"
-                size="small"
                 onPress={() => router.push('/settings')}
                 text="Paramètres"
                 IconComponent={SettingsIcon}
-                customStyle={styles.infoButton}
-              />
-              <Button
-                color="secondary"
                 size="small"
-                onPress={() => router.push('/onboarding/how-to-play')}
-                text="Tutoriel"
-                IconComponent={RulesIcon}
-                customStyle={styles.infoButton}
+                customStyle={{ width: 'auto' }}
               />
             </View>
           </>
@@ -117,6 +109,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.primaryBackgroundColor,
   },
+
   scrollViewContent: {
     flex: 1,
   },
@@ -152,47 +145,38 @@ const styles = StyleSheet.create({
     fontSize: 40,
     fontWeight: '700',
     color: COLORS.textPrimaryColor,
-    textAlign: 'center',
-    marginTop: 10,
     letterSpacing: 2,
   },
   subtitle: {
     fontSize: 16,
     color: COLORS.textSecondaryColor,
-    textAlign: 'center',
     marginTop: 8,
     marginBottom: 20,
   },
   welcomeCard: {
     flexDirection: 'row',
-    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 10,
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
     backgroundColor: COLORS.primaryBackgroundColor,
     borderRadius: 16,
     marginHorizontal: 20,
+    textAlign: 'center',
   },
 
   welcomeText: {
     fontSize: 22,
     fontWeight: '400',
     color: COLORS.textSecondaryColor,
-    marginBottom: -10,
+    marginLeft: 2,
   },
 
   welcomeName: {
-    fontSize: 40,
+    fontSize: 38,
     fontWeight: '700',
     color: COLORS.textPrimaryColor,
   },
-  infoCards: {
-    flexDirection: 'row',
-    gap: 12,
-    paddingHorizontal: 20,
-    paddingTop: 16,
-  },
-  infoButton: {
-    flex: 1,
-  },
-
   actions: {
     paddingHorizontal: 20,
     paddingTop: 10,

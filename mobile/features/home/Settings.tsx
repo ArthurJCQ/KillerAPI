@@ -41,7 +41,7 @@ export function HomeSettings() {
     if (playerName.trim() && playerName !== session.data?.name) {
       updatePlayer.mutate(
         { id: session.data?.id, name: playerName.trim() },
-        { onError: handleError },
+        { onError: handleError, onSuccess: () => router.back() },
       );
     }
   };
@@ -51,7 +51,7 @@ export function HomeSettings() {
       setSelectedAvatar(avatarId);
       updatePlayer.mutate(
         { id: session.data?.id, avatar: avatarId },
-        { onError: handleError },
+        { onError: handleError, onSuccess: () => router.back() },
       );
     }
   };
