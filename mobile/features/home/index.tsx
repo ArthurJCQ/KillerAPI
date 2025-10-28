@@ -1,12 +1,13 @@
+import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import LottieView from 'lottie-react-native';
 import {
   Text,
   View,
   StyleSheet,
   ScrollView,
-  RefreshControl,
   TouchableOpacity,
+  RefreshControl,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -27,6 +28,16 @@ export function Home() {
   if (session.isPending) {
     return <LoadingState />;
   }
+
+  const handlePressSettings = () => {
+    impactAsync(ImpactFeedbackStyle.Light);
+    router.push('/settings');
+  };
+
+  const handlePressRules = () => {
+    impactAsync(ImpactFeedbackStyle.Light);
+    router.push('/onboarding/how-to-play');
+  };
 
   return (
     <View style={styles.container}>
@@ -49,58 +60,54 @@ export function Home() {
           {/* Main Content */}
           <View style={styles.mainContent}>
             <View style={styles.header}>
-              <Text style={styles.title}>KILLER PARTY</Text>
+              <Text style={styles.title}>KILLERPARTY</Text>
               <Text style={styles.subtitle}>
                 Le jeu d'assassinat mystère 🎯
               </Text>
-
-              <LottieView
-                source={require('./lotties/home.json')}
-                autoPlay
+              <Image
+                source={require('./images/home.png')}
                 style={styles.image}
-                loop
               />
             </View>
           </View>
         </FadeInView>
-      </ScrollView>
-
-      {/* Info Cards */}
-      {session?.data?.name && (
-        <>
-          <View style={styles.welcomeCard}>
-            <View style={styles.welcomeTextContainer}>
-              <Text style={styles.welcomeText}>Bonjour,</Text>
-              <Text style={styles.welcomeName}>{session.data.name}</Text>
+        {/* Info Cards */}
+        {session?.data?.name && (
+          <>
+            <View style={styles.welcomeCard}>
+              <View style={styles.welcomeTextContainer}>
+                <Text style={styles.welcomeText}>Bonjour,</Text>
+                <Text style={styles.welcomeName}>{session.data.name}</Text>
+              </View>
             </View>
-          </View>
-          <View style={styles.infoCards}>
-            <TouchableOpacity
-              style={styles.infoCard}
-              onPress={() => router.push('/settings')}
-            >
-              <SettingsIcon
-                height={18}
-                width={18}
-                color={COLORS.buttonSecondaryColor}
-              />
-              <Text style={styles.infoCardTitle}>Configuration</Text>
-            </TouchableOpacity>
+            <View style={styles.infoCards}>
+              <TouchableOpacity
+                style={styles.infoCard}
+                onPress={handlePressSettings}
+              >
+                <SettingsIcon
+                  height={18}
+                  width={18}
+                  color={COLORS.buttonSecondaryColor}
+                />
+                <Text style={styles.infoCardTitle}>Configuration</Text>
+              </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.infoCard}
-              onPress={() => router.push('/onboarding/how-to-play')}
-            >
-              <RulesIcon
-                height={20}
-                width={20}
-                color={COLORS.buttonSecondaryColor}
-              />
-              <Text style={styles.infoCardTitle}>Revoir les règles</Text>
-            </TouchableOpacity>
-          </View>
-        </>
-      )}
+              <TouchableOpacity
+                style={styles.infoCard}
+                onPress={handlePressRules}
+              >
+                <RulesIcon
+                  height={20}
+                  width={20}
+                  color={COLORS.buttonSecondaryColor}
+                />
+                <Text style={styles.infoCardTitle}>Revoir les règles</Text>
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
+      </ScrollView>
 
       {/* Action Buttons */}
       <View style={[styles.actions, { marginBottom: insets.bottom }]}>

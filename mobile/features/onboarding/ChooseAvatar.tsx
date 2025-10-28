@@ -1,3 +1,4 @@
+import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import {
@@ -36,7 +37,10 @@ export function ChooseAvatar() {
   const insets = useSafeAreaInsets();
   const player = usePlayerStore(selectPlayer);
   const updatePlayer = usePlayerStore(selectUpdatePlayer);
-
+  const handleUpdateAvatar = (avatarId: string) => {
+    impactAsync(ImpactFeedbackStyle.Light);
+    updatePlayer({ avatar: avatarId });
+  };
   return (
     <View style={styles.content}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
@@ -47,7 +51,7 @@ export function ChooseAvatar() {
             {AVATARS.map((avatar) => (
               <Pressable
                 key={avatar.id}
-                onPress={() => updatePlayer({ avatar: avatar.id })}
+                onPress={() => handleUpdateAvatar(avatar.id)}
                 style={[
                   styles.avatarCard,
                   player?.avatar === avatar.id && styles.avatarCardSelected,

@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { useMemo } from 'react';
 import {
   ActivityIndicator,
@@ -31,6 +32,7 @@ export function Button({
   const focusAnim = useMemo(() => new Animated.Value(0), []);
 
   const handlePressIn = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     Animated.timing(focusAnim, {
       toValue: 1,
       duration: 150,
@@ -72,13 +74,10 @@ export function Button({
         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} // Increase touch area
         pressRetentionOffset={{ top: 10, bottom: 10, left: 10, right: 10 }}
       >
-        {isLoading ? (
-          <Animated.View>
-            <ActivityIndicator color={styles.text.color} />
-          </Animated.View>
-        ) : (
+        <Animated.View style={styles.buttonContent}>
+          {isLoading && <ActivityIndicator color={styles.text.color} />}
           <Text style={styles.text}>{text}</Text>
-        )}
+        </Animated.View>
       </Pressable>
     </Animated.View>
   );
@@ -98,6 +97,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  buttonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
   },
   text: {
     color: COLORS.buttonPrimaryTextColor,

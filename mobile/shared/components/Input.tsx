@@ -1,3 +1,4 @@
+import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, TextInput, StyleSheet, Pressable } from 'react-native';
 
@@ -31,6 +32,7 @@ export function Input({
   }, [autoFocus, refToUse]);
 
   const handleFocus = () => {
+    impactAsync(ImpactFeedbackStyle.Light);
     setFocused(true);
 
     // Ensure the input is focused with a slight delay to make sure the animation has started
@@ -88,6 +90,7 @@ export function Input({
             borderWidth: 0.5,
           },
         ]}
+        onPressIn={() => impactAsync(ImpactFeedbackStyle.Light)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onChangeText={setValue}
@@ -101,7 +104,6 @@ export function Input({
 
 const styles = StyleSheet.create({
   content: {
-    flex: 1,
     position: 'relative',
   },
   labelContainer: {

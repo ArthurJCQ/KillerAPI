@@ -123,35 +123,19 @@ export function HomeSettings() {
                   <View style={styles.nameEditButtons}>
                     <Button
                       color="primary"
-                      text="Sauvegarder"
+                      text="Mettre à jour"
                       onPress={handleUpdateName}
                       isLoading={updatePlayer.isPending}
-                      customStyle={styles.smallButton}
-                      disabled={
-                        updatePlayer.isPending ||
-                        playerName.trim() === session.data?.name
-                      }
+                      disabled={updatePlayer.isPending}
+                    />
+                    <Button
+                      color="secondary"
+                      text="Supprimer mon profil"
+                      onPress={confirmLeaveRoom}
+                      customStyle={styles.leaveButton}
                     />
                   </View>
                 </View>
-              </View>
-            </View>
-
-            {/* Danger Zone */}
-            <View style={styles.dangerSection}>
-              <Text style={styles.dangerTitle}>⚠️ Zone de danger</Text>
-              <Text style={styles.dangerDescription}>
-                Attention ! Cette action est irréversible.
-              </Text>
-
-              <View style={styles.dangerActions}>
-                <Button
-                  color="secondary"
-                  text="Supprimer mon profil"
-                  onPress={confirmLeaveRoom}
-                  isLoading={updatePlayer.isPending}
-                  customStyle={styles.leaveButton}
-                />
               </View>
             </View>
           </FadeInView>
@@ -264,47 +248,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   nameEditButtons: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     justifyContent: 'space-between',
-    marginTop: 12,
+    marginTop: 20,
     gap: 12,
   },
-  smallButton: {
-    flex: 1,
-    marginTop: 10,
-    padding: 15,
-  },
 
-  // Danger Section
-  dangerSection: {
-    backgroundColor: '#2B1D1A',
-    borderRadius: 20,
-    padding: 20,
-    borderWidth: 2,
-    borderColor: '#FF6B6B',
-    shadowColor: '#FF6B6B',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  dangerTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#FF6B6B',
-    marginBottom: 12,
-    textAlign: 'center',
-  },
-  dangerDescription: {
-    fontSize: 14,
-    color: '#FFB3B3',
-    lineHeight: 20,
-    textAlign: 'center',
-    marginBottom: 20,
-  },
-  dangerActions: {
-    alignItems: 'center',
-  },
   leaveButton: {
     backgroundColor: '#FF6B6B',
     width: '100%',

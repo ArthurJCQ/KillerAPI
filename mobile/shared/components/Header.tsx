@@ -1,3 +1,4 @@
+import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { type SVGProps } from 'react';
 import {
@@ -32,10 +33,18 @@ export function Header({
   const router = useRouter();
 
   const handleBackPress = () => {
+    impactAsync(ImpactFeedbackStyle.Light);
     if (onBackPress) {
       onBackPress();
     } else {
       router.back();
+    }
+  };
+
+  const handleRightActionPress = () => {
+    impactAsync(ImpactFeedbackStyle.Light);
+    if (rightAction?.onPress) {
+      rightAction.onPress();
     }
   };
 
@@ -59,7 +68,7 @@ export function Header({
       <Text style={styles.title}>{title}</Text>
       {rightAction ? (
         <Pressable
-          onPress={rightAction.onPress}
+          onPress={handleRightActionPress}
           style={({ pressed }) => [
             styles.icon,
             styles.rightActionContainer,
