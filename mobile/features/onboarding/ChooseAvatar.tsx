@@ -115,8 +115,8 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   avatarCardSelected: {
-    borderColor: COLORS.buttonPrimaryColor,
-    backgroundColor: COLORS.buttonPrimaryColor + '20',
+    borderColor: COLORS.greenColor,
+    backgroundColor: COLORS.greenColor + '20',
   },
   avatarImageContainer: {
     width: AVATAR_WIDTH - 32,
@@ -135,13 +135,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   avatarNameSelected: {
-    color: COLORS.buttonPrimaryColor,
+    color: COLORS.greenColor,
   },
   buttonContainer: {
     padding: PADDING,
     paddingBottom: 0,
     backgroundColor: COLORS.primaryBackgroundColor,
-
     gap: 12,
   },
 });

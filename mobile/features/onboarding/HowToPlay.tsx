@@ -169,6 +169,9 @@ export function HowToPlay() {
                 style={[
                   styles.indicator,
                   index === currentIndex && styles.indicatorActive,
+                  index <= currentIndex && {
+                    backgroundColor: COLORS.greenColor,
+                  },
                 ]}
               />
             </Pressable>
@@ -231,7 +234,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.inputBorderColor,
   },
   indicatorActive: {
-    backgroundColor: COLORS.buttonPrimaryColor,
+    backgroundColor: COLORS.greenColor,
     width: 24,
   },
   buttonContainer: {

@@ -39,11 +39,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.inputBorderColor,
   },
   dotActive: {
-    backgroundColor: COLORS.buttonPrimaryColor,
+    backgroundColor: COLORS.greenColor,
   },
   dotCurrent: {
-    backgroundColor: COLORS.buttonPrimaryColor,
+    backgroundColor: COLORS.greenColor,
     width: 24,
   },
 });
-
