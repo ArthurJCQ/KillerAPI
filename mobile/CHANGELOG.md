@@ -1,3 +1,9 @@
+## [2.3.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.2.0...killerparty-mobile@v2.3.0) (2025-10-28)
+
+### Features
+
+* integrate expo-linear-gradient and update button styles ([7d4c98a](https://github.com/miskoune/killerparty/commit/7d4c98a0b7e64b758290a88ec5947b695f80eb56))
+
 ## [2.2.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.1.1...killerparty-mobile@v2.2.0) (2025-10-27)
 
 ### Features
