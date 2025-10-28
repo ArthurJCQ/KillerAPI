@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useMemo } from 'react';
+import { type SVGProps, useMemo } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -18,9 +18,11 @@ interface Props {
   disabled?: boolean;
   customStyle?: StyleProp<ViewStyle>;
   isLoading?: boolean;
+  IconComponent?: React.ComponentType<SVGProps<SVGElement>>;
+  size?: 'default' | 'small';
 }
 
-// Graphite/granite-inspired gradient colors - dark and transparent
+// Gradient colors - dark graphite primary with blue secondary
 const GRADIENT_COLORS = {
   primary: {
     normal: [
@@ -36,14 +38,14 @@ const GRADIENT_COLORS = {
   },
   secondary: {
     normal: [
-      'rgba(35, 35, 40, 0.7)',
-      'rgba(45, 45, 50, 0.65)',
-      'rgba(55, 55, 60, 0.6)',
-    ] as const, // Dark granite gradient
+      'rgba(30, 50, 80, 0.7)',
+      'rgba(40, 65, 100, 0.65)',
+      'rgba(50, 80, 120, 0.6)',
+    ] as const, // Dark blue graphite gradient
     pressed: [
-      'rgba(50, 50, 55, 0.75)',
-      'rgba(60, 60, 65, 0.7)',
-      'rgba(70, 70, 75, 0.65)',
+      'rgba(40, 65, 100, 0.75)',
+      'rgba(50, 80, 120, 0.7)',
+      'rgba(60, 95, 140, 0.65)',
     ] as const, // Slightly lighter on press
   },
   destructive: {
@@ -67,6 +69,8 @@ export function Button({
   disabled,
   customStyle,
   isLoading = false,
+  IconComponent,
+  size = 'default',
 }: Props) {
   const scaleAnim = useMemo(() => new Animated.Value(1), []);
   const glowAnim = useMemo(() => new Animated.Value(0), []);
@@ -118,6 +122,7 @@ export function Button({
   });
 
   const gradientColors = GRADIENT_COLORS[color].normal;
+  const isSmall = size === 'small';
 
   return (
     <Animated.View
@@ -132,6 +137,7 @@ export function Button({
       <Animated.View
         style={[
           styles.shadowContainer,
+          isSmall && styles.shadowContainerSmall,
           {
             shadowOpacity,
             shadowRadius,
@@ -142,7 +148,11 @@ export function Button({
           colors={gradientColors}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          style={[styles.gradient, (disabled || isLoading) && styles.disabled]}
+          style={[
+            styles.gradient,
+            isSmall && styles.gradientSmall,
+            (disabled || isLoading) && styles.disabled,
+          ]}
         >
           <Pressable
             style={styles.button}
@@ -154,8 +164,17 @@ export function Button({
             pressRetentionOffset={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <Animated.View style={styles.buttonContent}>
-              {isLoading && <ActivityIndicator color="#ffffff" />}
-              <Text style={styles.text}>{text}</Text>
+              {IconComponent && (
+                <IconComponent
+                  height={isSmall ? 16 : 20}
+                  width={isSmall ? 16 : 20}
+                  color="#ffffff"
+                />
+              )}
+              {isLoading && <ActivityIndicator size={8} color="#ffffff" />}
+              <Text style={[styles.text, isSmall && styles.textSmall]}>
+                {text}
+              </Text>
             </Animated.View>
           </Pressable>
         </LinearGradient>
@@ -179,6 +198,9 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 8, // Android shadow
   },
+  shadowContainerSmall: {
+    borderRadius: 10,
+  },
   gradient: {
     borderRadius: 12,
     padding: 16,
@@ -186,8 +208,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.2)',
   },
+  gradientSmall: {
+    borderRadius: 10,
+    padding: 10,
+  },
   button: {
-    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -205,6 +230,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     textTransform: 'uppercase',
     letterSpacing: 0.4,
+  },
+  textSmall: {
+    fontSize: 12,
+    letterSpacing: 0.3,
   },
   disabled: {
     opacity: 0.5,

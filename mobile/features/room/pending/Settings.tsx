@@ -159,11 +159,13 @@ export function PendingRoomSettings() {
                       text="Sauvegarder"
                       onPress={handleUpdateName}
                       isLoading={updatePlayer.isPending}
-                      customStyle={styles.smallButton}
-                      disabled={
-                        updatePlayer.isPending ||
-                        playerName.trim() === session.data?.name
-                      }
+                      disabled={updatePlayer.isPending}
+                    />
+                    <Button
+                      color="destructive"
+                      text="Quitter la partie en cours"
+                      onPress={confirmLeaveRoom}
+                      isLoading={leaveRoom.isPending}
                     />
                   </View>
                 </View>
@@ -215,25 +217,6 @@ export function PendingRoomSettings() {
                 </View>
               </View>
             )}
-
-            {/* Danger Zone */}
-            <View style={styles.dangerSection}>
-              <Text style={styles.dangerTitle}>⚠️ Zone de danger</Text>
-              <Text style={styles.dangerDescription}>
-                Attention ! Cette action est irréversible. Une fois que vous
-                quittez la partie, vous ne pourrez plus y revenir.
-              </Text>
-
-              <View style={styles.dangerActions}>
-                <Button
-                  color="secondary"
-                  text="Quitter la partie en cours"
-                  onPress={confirmLeaveRoom}
-                  isLoading={leaveRoom.isPending}
-                  customStyle={styles.leaveButton}
-                />
-              </View>
-            </View>
           </FadeInView>
         </ScrollView>
       </View>
@@ -344,55 +327,15 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   nameEditButtons: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: 'column',
     marginTop: 12,
-    gap: 12,
+    gap: 8,
   },
-  smallButton: {
-    flex: 1,
-    marginTop: 10,
-    padding: 15,
-  },
+
   playerStatus: {
     fontSize: 16,
     fontWeight: '600',
     color: COLORS.textSecondaryColor,
-  },
-
-  // Danger Section
-  dangerSection: {
-    backgroundColor: '#2B1D1A',
-    borderRadius: 20,
-    padding: 20,
-    borderWidth: 2,
-    borderColor: '#FF6B6B',
-    shadowColor: '#FF6B6B',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  dangerTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#FF6B6B',
-    marginBottom: 12,
-    textAlign: 'center',
-  },
-  dangerDescription: {
-    fontSize: 14,
-    color: '#FFB3B3',
-    lineHeight: 20,
-    textAlign: 'center',
-    marginBottom: 20,
-  },
-  dangerActions: {
-    alignItems: 'center',
-  },
-  leaveButton: {
-    backgroundColor: '#FF6B6B',
-    width: '100%',
   },
 
   // Admin Section

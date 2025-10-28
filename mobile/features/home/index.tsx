@@ -1,4 +1,3 @@
-import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import {
@@ -6,7 +5,6 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
   RefreshControl,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -28,16 +26,6 @@ export function Home() {
   if (session.isPending) {
     return <LoadingState />;
   }
-
-  const handlePressSettings = () => {
-    impactAsync(ImpactFeedbackStyle.Light);
-    router.push('/settings');
-  };
-
-  const handlePressRules = () => {
-    impactAsync(ImpactFeedbackStyle.Light);
-    router.push('/onboarding/how-to-play');
-  };
 
   return (
     <View style={styles.container}>
@@ -62,7 +50,7 @@ export function Home() {
             <View style={styles.header}>
               <Text style={styles.title}>KILLERPARTY</Text>
               <Text style={styles.subtitle}>
-                Le jeu d'assassinat mystère 🎯
+                Le jeu d'assassinat entre amis
               </Text>
               <Image
                 source={require('./images/home.png')}
@@ -75,58 +63,51 @@ export function Home() {
         {session?.data?.name && (
           <>
             <View style={styles.welcomeCard}>
-              <View style={styles.welcomeTextContainer}>
+              <View>
                 <Text style={styles.welcomeText}>Bonjour,</Text>
                 <Text style={styles.welcomeName}>{session.data.name}</Text>
               </View>
             </View>
             <View style={styles.infoCards}>
-              <TouchableOpacity
-                style={styles.infoCard}
-                onPress={handlePressSettings}
-              >
-                <SettingsIcon
-                  height={18}
-                  width={18}
-                  color={COLORS.buttonSecondaryColor}
-                />
-                <Text style={styles.infoCardTitle}>Configuration</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.infoCard}
-                onPress={handlePressRules}
-              >
-                <RulesIcon
-                  height={20}
-                  width={20}
-                  color={COLORS.buttonSecondaryColor}
-                />
-                <Text style={styles.infoCardTitle}>Revoir les règles</Text>
-              </TouchableOpacity>
+              <Button
+                color="secondary"
+                size="small"
+                onPress={() => router.push('/settings')}
+                text="Paramètres"
+                IconComponent={SettingsIcon}
+                customStyle={styles.infoButton}
+              />
+              <Button
+                color="secondary"
+                size="small"
+                onPress={() => router.push('/onboarding/how-to-play')}
+                text="Tutoriel"
+                IconComponent={RulesIcon}
+                customStyle={styles.infoButton}
+              />
             </View>
           </>
         )}
-      </ScrollView>
 
-      {/* Action Buttons */}
-      <View style={[styles.actions, { marginBottom: insets.bottom }]}>
-        {session?.data?.name ? (
-          <>
+        {/* Action Buttons */}
+        <View style={[styles.actions, { marginBottom: insets.bottom }]}>
+          {session?.data?.name ? (
+            <>
+              <Button
+                color="primary"
+                onPress={() => router.push('/create-room')}
+                text="Commencer une partie"
+              />
+            </>
+          ) : (
             <Button
               color="primary"
-              onPress={() => router.push('/create-room')}
-              text="Commencer une partie"
+              onPress={() => router.push('/onboarding/how-to-play')}
+              text="Commencer à jouer"
             />
-          </>
-        ) : (
-          <Button
-            color="primary"
-            onPress={() => router.push('/onboarding/how-to-play')}
-            text="Commencer à jouer"
-          />
-        )}
-      </View>
+          )}
+        </View>
+      </ScrollView>
     </View>
   );
 }
@@ -190,8 +171,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
   },
 
-  welcomeTextContainer: {},
-
   welcomeText: {
     fontSize: 22,
     fontWeight: '400',
@@ -210,27 +189,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 16,
   },
-  infoCard: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 12,
-    padding: 16,
-    alignItems: 'center',
+  infoButton: {
     flex: 1,
-    flexDirection: 'row',
-    gap: 8,
-    shadowColor: COLORS.shadowColor,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
   },
-  infoCardTitle: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: COLORS.textPrimaryColor,
-    textAlign: 'center',
-  },
+
   actions: {
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 10,
     paddingBottom: 0,
     gap: 15,
   },
