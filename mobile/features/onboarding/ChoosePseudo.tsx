@@ -72,18 +72,18 @@ export function ChoosePseudo() {
             />
           </View>
         </TouchableWithoutFeedback>
-
-        <View style={[styles.buttonContainer]}>
-          <Button
-            disabled={!player?.name || createPlayer.isPending}
-            color="primary"
-            onPress={handleCreatePlayer}
-            text="Suivant"
-            customStyle={{ marginBottom: insets.bottom }}
-            isLoading={createPlayer.isPending}
-          />
-        </View>
       </ScrollView>
+
+      <View style={[styles.buttonContainer]}>
+        <Button
+          disabled={!player?.name || createPlayer.isPending}
+          color="primary"
+          onPress={handleCreatePlayer}
+          text="Suivant"
+          customStyle={{ marginBottom: insets.bottom }}
+          isLoading={createPlayer.isPending}
+        />
+      </View>
     </View>
   );
 }
@@ -102,11 +102,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   buttonContainer: {
-    padding: 20,
-    paddingBottom: 0,
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.inputBorderColor,
+    paddingHorizontal: 20,
   },
   avatar: {
     marginBottom: 20,

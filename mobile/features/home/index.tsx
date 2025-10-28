@@ -237,9 +237,6 @@ const styles = StyleSheet.create({
   actions: {
     padding: 20,
     paddingBottom: 0,
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.inputBorderColor,
     gap: 15,
   },
 });

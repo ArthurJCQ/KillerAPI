@@ -35,7 +35,7 @@ export function Button({
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     Animated.timing(focusAnim, {
       toValue: 1,
-      duration: 150,
+      duration: 50,
       useNativeDriver: false,
     }).start();
   };
@@ -43,7 +43,7 @@ export function Button({
   const handlePressOut = () => {
     Animated.timing(focusAnim, {
       toValue: 0,
-      duration: 150,
+      duration: 50,
       useNativeDriver: false,
     }).start();
   };
