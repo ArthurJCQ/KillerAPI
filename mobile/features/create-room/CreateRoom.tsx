@@ -35,7 +35,10 @@ export function CreateRoom() {
 
   return (
     <View style={[styles.content]}>
-      <ScrollView contentContainerStyle={styles.scrollViewContent}>
+      <ScrollView
+        contentContainerStyle={styles.scrollViewContent}
+        showsVerticalScrollIndicator={false}
+      >
         <Header title="Choisir le mode de jeu" showBackButton />
 
         <View style={styles.view}>
@@ -188,8 +191,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   modeCardSelected: {
-    borderColor: COLORS.buttonPrimaryColor,
-    backgroundColor: COLORS.buttonPrimaryColor + '20',
+    borderColor: COLORS.greenColor,
+    backgroundColor: COLORS.greenColor + '20',
   },
   modeCardHeader: {
     flexDirection: 'row',
@@ -202,7 +205,7 @@ const styles = StyleSheet.create({
   },
   prosItem: {
     fontSize: 14,
-    color: '#22c55e',
+    color: COLORS.greenColor,
   },
   radioButton: {
     width: 20,
@@ -215,13 +218,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   radioButtonSelected: {
-    borderColor: COLORS.buttonPrimaryColor,
+    borderColor: COLORS.greenColor,
   },
   radioButtonInner: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: COLORS.buttonPrimaryColor,
+    backgroundColor: COLORS.greenColor,
   },
   modeCardTitle: {
     fontSize: 16,
@@ -230,7 +233,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   modeCardTitleSelected: {
-    color: COLORS.buttonPrimaryColor,
+    color: COLORS.greenColor,
   },
   modeCardDescription: {
     fontSize: 14,

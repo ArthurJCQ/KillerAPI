@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   buttonContainer: {
-    gap: 16,
+    gap: 8,
     paddingHorizontal: 20,
   },
 });

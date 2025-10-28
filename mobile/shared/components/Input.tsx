@@ -1,6 +1,14 @@
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, TextInput, StyleSheet, Pressable } from 'react-native';
+import {
+  Animated,
+  TextInput,
+  StyleSheet,
+  Pressable,
+  type StyleProp,
+  type ViewStyle,
+  type TextStyle,
+} from 'react-native';
 
 import { COLORS } from '@/shared/constants/theme';
 
@@ -10,6 +18,7 @@ interface Props {
   label: string;
   innerRef?: React.RefObject<TextInput | null>;
   autoFocus?: boolean;
+  customStyle?: StyleProp<ViewStyle>;
 }
 
 export function Input({
@@ -18,6 +27,7 @@ export function Input({
   label,
   innerRef,
   autoFocus = true,
+  customStyle,
 }: Props) {
   const focusAnim = useMemo(() => new Animated.Value(0), []);
   const [isFocused, setFocused] = useState(false);
@@ -50,7 +60,7 @@ export function Input({
   }, [focusAnim, isFocused, value]);
 
   return (
-    <Pressable style={styles.content} onPress={handleFocus}>
+    <Pressable style={[styles.content]} onPress={handleFocus}>
       <Animated.View
         style={[
           styles.labelContainer,
@@ -85,6 +95,7 @@ export function Input({
         ref={refToUse}
         style={[
           styles.input,
+          customStyle as StyleProp<TextStyle>,
           (isFocused || value) && {
             borderColor: COLORS.inputBorderColor,
             borderWidth: 0.5,
@@ -120,7 +131,7 @@ const styles = StyleSheet.create({
   },
   input: {
     color: COLORS.textPrimaryColor,
-    backgroundColor: COLORS.inputBackgroundColor,
+    backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 10,
     fontSize: 18,
     padding: 16,

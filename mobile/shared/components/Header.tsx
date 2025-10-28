@@ -60,7 +60,7 @@ export function Header({
           ]}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
-          <BackIcon height={20} width={20} fill={COLORS.arrowColor} />
+          <BackIcon height={20} width={20} fill={COLORS.whiteColor} />
         </Pressable>
       ) : (
         <View style={styles.placeholder} />
@@ -83,7 +83,7 @@ export function Header({
             <rightAction.icon
               height={20}
               width={20}
-              color={COLORS.arrowColor}
+              color={COLORS.whiteColor}
             />
           )}
         </Pressable>

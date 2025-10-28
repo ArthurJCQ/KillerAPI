@@ -10,8 +10,10 @@ import {
   Modal,
   TouchableOpacity,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import CloseIcon from '@/shared/assets/icons/close.svg';
+import RulesIcon from '@/shared/assets/icons/rules.svg';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
@@ -30,7 +32,7 @@ export function HomeSettings() {
   const updatePlayer = useUpdatePlayer();
   const { handleError } = useErrorHandler();
   const queryClient = useQueryClient();
-
+  const insets = useSafeAreaInsets();
   const [playerName, setPlayerName] = useState(session.data?.name || '');
   const [selectedAvatar, setSelectedAvatar] = useState(
     session.data?.avatar || '',
@@ -41,7 +43,7 @@ export function HomeSettings() {
     if (playerName.trim() && playerName !== session.data?.name) {
       updatePlayer.mutate(
         { id: session.data?.id, name: playerName.trim() },
-        { onError: handleError, onSuccess: () => router.back() },
+        { onError: handleError },
       );
     }
   };
@@ -51,7 +53,7 @@ export function HomeSettings() {
       setSelectedAvatar(avatarId);
       updatePlayer.mutate(
         { id: session.data?.id, avatar: avatarId },
-        { onError: handleError, onSuccess: () => router.back() },
+        { onError: handleError },
       );
     }
   };
@@ -95,7 +97,7 @@ export function HomeSettings() {
           showsVerticalScrollIndicator={false}
         >
           <FadeInView style={styles.content}>
-            <Text style={styles.sectionTitle}>👤 Vos informations</Text>
+            <Text style={styles.sectionTitle}>Vos informations</Text>
             <View style={styles.playerCard}>
               <View style={styles.playerInfo}>
                 <TouchableOpacity
@@ -140,6 +142,19 @@ export function HomeSettings() {
             </View>
           </FadeInView>
         </ScrollView>
+        <View
+          style={[
+            styles.tutorialButtonContainer,
+            { marginBottom: insets.bottom },
+          ]}
+        >
+          <Button
+            color="secondary"
+            text="Revoir le tutoriel"
+            onPress={() => router.push('/onboarding/how-to-play')}
+            IconComponent={RulesIcon}
+          />
+        </View>
       </View>
 
       {/* Avatar Selection Modal */}
@@ -250,8 +265,13 @@ const styles = StyleSheet.create({
   nameEditButtons: {
     flexDirection: 'column',
     justifyContent: 'space-between',
-    marginTop: 20,
+    marginTop: 12,
     gap: 12,
+  },
+
+  tutorialButtonContainer: {
+    paddingHorizontal: 20,
+    marginBottom: 20,
   },
 
   leaveButton: {
