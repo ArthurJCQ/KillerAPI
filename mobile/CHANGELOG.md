@@ -1,3 +1,10 @@
+## [2.4.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.3.0...killerparty-mobile@v2.4.0) (2025-10-30)
+
+### Features
+
+* add Guess Killer feature for player interaction ([8b2b562](https://github.com/miskoune/killerparty/commit/8b2b5627437652187a963d3e6fce24eaa07afdcb))
+* implement mission switching functionality in MissionView ([a0dd30c](https://github.com/miskoune/killerparty/commit/a0dd30cd81d65d90c570096711dd065c328c3658))
+
 ## [2.3.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.2.0...killerparty-mobile@v2.3.0) (2025-10-28)
 
 ### Features
