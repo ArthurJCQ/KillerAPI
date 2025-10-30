@@ -1,3 +1,10 @@
+## [2.4.3](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.2...killerparty-mobile@v2.4.3) (2025-10-30)
+
+### Bug Fixes
+
+* android push notification ([d040975](https://github.com/miskoune/killerparty/commit/d04097501511af34b7311376424d3f5da71700d0))
+* buttons alignment insets on android ([b622ee9](https://github.com/miskoune/killerparty/commit/b622ee941761f6f03202c3df529d72893f708ed1))
+
 ## [2.4.2](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.1...killerparty-mobile@v2.4.2) (2025-10-30)
 
 ## [2.4.1](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.0...killerparty-mobile@v2.4.1) (2025-10-30)
