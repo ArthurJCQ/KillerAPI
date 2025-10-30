@@ -105,9 +105,7 @@ export function Settings() {
         <FadeInView style={styles.content}>
           {/* Room Information */}
           <View style={styles.infoSection}>
-            <Text style={styles.sectionTitle}>
-              📋 Informations de la partie
-            </Text>
+            <Text style={styles.sectionTitle}>Informations de la partie</Text>
             <View style={styles.infoCard}>
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>Nom de la partie :</Text>
@@ -120,9 +118,7 @@ export function Settings() {
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>Statut :</Text>
                 <Text style={[styles.infoValue, styles.statusValue]}>
-                  {room.data?.status === 'IN_GAME'
-                    ? '🎮 En cours'
-                    : '⏳ En attente'}
+                  {room.data?.status === 'IN_GAME' ? 'En cours' : 'En attente'}
                 </Text>
               </View>
               <View style={styles.infoRow}>
@@ -137,7 +133,7 @@ export function Settings() {
           {/* Admin Section - Kick AFK Players */}
           {isAdmin && kickablePlayer.length > 0 && (
             <View style={styles.adminSection}>
-              <Text style={styles.sectionTitle}>👑 Administration</Text>
+              <Text style={styles.sectionTitle}>Administration</Text>
               <View style={styles.adminCard}>
                 <View style={styles.adminHeader}>
                   <Text style={styles.adminTitle}>Gestion des joueurs</Text>
@@ -176,23 +172,19 @@ export function Settings() {
             </View>
           )}
 
-          {/* Danger Zone */}
-          <View style={styles.dangerSection}>
-            <Text style={styles.dangerTitle}>⚠️ Zone de danger</Text>
-            <Text style={styles.dangerDescription}>
-              Attention ! Cette action est irréversible. Une fois que vous
-              quittez la partie, vous ne pourrez plus y revenir.
-            </Text>
-
-            <View style={styles.dangerActions}>
-              <Button
-                color="secondary"
-                text="Quitter la partie en cours"
-                onPress={confirmLeaveRoom}
-                isLoading={leaveRoom.isPending}
-                customStyle={styles.leaveButton}
-              />
-            </View>
+          <View style={{ gap: 12 }}>
+            <Button
+              color="secondary"
+              text="Revoir le tutoriel"
+              onPress={() => router.push('/onboarding/how-to-play')}
+              isLoading={leaveRoom.isPending}
+            />
+            <Button
+              color="destructive"
+              text="Quitter la partie"
+              onPress={confirmLeaveRoom}
+              isLoading={leaveRoom.isPending}
+            />
           </View>
         </FadeInView>
       </ScrollView>
@@ -326,40 +318,5 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 14,
     fontWeight: '600',
-  },
-
-  // Danger Section
-  dangerSection: {
-    backgroundColor: '#2B1D1A',
-    borderRadius: 20,
-    padding: 20,
-    borderWidth: 2,
-    borderColor: '#FF6B6B',
-    shadowColor: '#FF6B6B',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  dangerTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#FF6B6B',
-    marginBottom: 12,
-    textAlign: 'center',
-  },
-  dangerDescription: {
-    fontSize: 14,
-    color: '#FFB3B3',
-    lineHeight: 20,
-    textAlign: 'center',
-    marginBottom: 20,
-  },
-  dangerActions: {
-    alignItems: 'center',
-  },
-  leaveButton: {
-    backgroundColor: '#FF6B6B',
-    width: '100%',
   },
 });

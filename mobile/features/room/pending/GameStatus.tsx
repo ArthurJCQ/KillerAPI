@@ -130,6 +130,6 @@ const styles = StyleSheet.create({
     color: COLORS.errorColor,
   },
   conditionMet: {
-    color: COLORS.buttonPrimaryColor,
+    color: COLORS.greenColor,
   },
 });

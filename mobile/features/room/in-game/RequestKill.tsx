@@ -73,23 +73,15 @@ export function RequestKill({ session }: RequestKillProps) {
             <Text style={styles.modalTitle}>Éliminer votre cible</Text>
 
             {/* Target Player Info */}
-            {session.target && (
+            {session.target && session.assignedMission && (
               <View style={styles.targetInfo}>
                 <Avatar avatarId={session.target.avatar} size={60} />
                 <View style={styles.targetDetails}>
                   <Text style={styles.targetName}>{session.target.name}</Text>
-                  <Text style={styles.targetLabel}>🎯 Votre cible</Text>
+                  <Text style={styles.targetLabel}>
+                    {session.assignedMission.content}
+                  </Text>
                 </View>
-              </View>
-            )}
-
-            {/* Mission Info */}
-            {session.assignedMission && (
-              <View style={styles.missionInfo}>
-                <Text style={styles.missionLabel}>📋 Mission accomplie :</Text>
-                <Text style={styles.missionContent}>
-                  {session.assignedMission.content}
-                </Text>
               </View>
             )}
 
@@ -111,7 +103,7 @@ export function RequestKill({ session }: RequestKillProps) {
                 <Text style={styles.confirmButtonText}>
                   {killTargetRequest.isPending
                     ? 'Envoi en cours...'
-                    : 'Envoyer la demande 🎯'}
+                    : 'Envoyer la notification'}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -222,23 +214,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: COLORS.textSecondaryColor,
     fontWeight: '500',
-  },
-  missionInfo: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
-  },
-  missionLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.textSecondaryColor,
-    marginBottom: 8,
-  },
-  missionContent: {
-    fontSize: 16,
-    color: COLORS.textPrimaryColor,
-    lineHeight: 22,
-    fontStyle: 'italic',
   },
 });
