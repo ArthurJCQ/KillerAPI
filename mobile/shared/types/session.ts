@@ -14,4 +14,5 @@ export interface Session {
   target?: TargetPlayer;
   assignedMission?: Mission;
   expoPushToken?: string;
+  missionSwitchUsed?: boolean;
 }

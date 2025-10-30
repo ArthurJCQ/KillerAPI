@@ -1,12 +1,24 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Modal,
+  Alert,
+} from 'react-native';
 
 import SwapIcon from '@/shared/assets/icons/swap.svg';
 import { Avatar } from '@/shared/components/Avatar';
+import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { COLORS } from '@/shared/constants/theme';
+import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
+import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Mission } from '@/shared/types/mission';
 import { type TargetPlayer } from '@/shared/types/player';
+
+import { useSwitchMission } from '../hooks/useSwitchMission';
 
 interface MissionViewProps {
   mission: Mission;
@@ -14,6 +26,36 @@ interface MissionViewProps {
 }
 
 export function MissionView({ mission, targetPlayer }: MissionViewProps) {
+  const [showSwitchModal, setShowSwitchModal] = useState(false);
+  const switchMission = useSwitchMission();
+  const { handleError } = useErrorHandler();
+  const session = useGetSession();
+
+  const handleShowSwitchModal = () => {
+    if (session.data?.missionSwitchUsed) {
+      return Alert.alert(
+        'Vous avez déjà changé de mission pour cette cible.',
+        "Vous ne pouvez changer de mission qu'une seule fois par cible.",
+        [{ text: 'OK', style: 'cancel' }],
+      );
+    }
+    setShowSwitchModal(true);
+  };
+
+  const handleCancelSwitch = () => {
+    setShowSwitchModal(false);
+  };
+
+  const handleConfirmSwitch = () => {
+    if (!session.data?.id) return;
+
+    switchMission.mutate(session.data.id, {
+      onError: handleError,
+      onSuccess: () => {
+        setShowSwitchModal(false);
+      },
+    });
+  };
   return (
     <FadeInView style={styles.container}>
       <View style={styles.missionContainer}>
@@ -37,11 +79,15 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
           </Text>
           <View style={styles.missionContentContainer}>
             <Text style={styles.missionContent}>{mission.content}</Text>
-            <TouchableOpacity onPress={() => {}}>
+            <TouchableOpacity onPress={handleShowSwitchModal}>
               <SwapIcon
                 height={18}
                 width={18}
-                color={COLORS.buttonPrimaryColor}
+                color={
+                  session.data?.missionSwitchUsed
+                    ? COLORS.errorColor
+                    : COLORS.buttonPrimaryColor
+                }
               />
             </TouchableOpacity>
           </View>
@@ -55,6 +101,75 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
           </Text>
         </View>
       </View>
+
+      {/* Switch Mission Modal */}
+      <Modal
+        visible={showSwitchModal}
+        transparent
+        animationType="fade"
+        onRequestClose={handleCancelSwitch}
+      >
+        <TouchableOpacity
+          style={styles.modalOverlay}
+          activeOpacity={1}
+          onPress={handleCancelSwitch}
+        >
+          <TouchableOpacity
+            style={styles.modalContent}
+            activeOpacity={1}
+            onPress={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={handleCancelSwitch}
+            >
+              <Text style={styles.closeButtonText}>✕</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.modalTitle}>Changer de mission</Text>
+
+            {/* Info Section */}
+            <View style={styles.infoContainer}>
+              <View style={styles.infoRow}>
+                <Text style={styles.infoText}>
+                  Vous ne pouvez changer de mission{' '}
+                  <Text style={styles.infoHighlight}>qu'une seule fois</Text>{' '}
+                  par cible.
+                </Text>
+              </View>
+
+              <View style={styles.infoRow}>
+                <Text style={styles.infoText}>
+                  En changeant de mission, vous ne gagnerez plus que{' '}
+                  <Text style={styles.infoHighlight}>5 points</Text> au lieu de{' '}
+                  <Text style={styles.infoHighlight}>10 points</Text> pour cette
+                  elimination.
+                </Text>
+              </View>
+            </View>
+
+            {/* Current Mission Display */}
+            <View style={styles.currentMissionContainer}>
+              <Text style={styles.currentMissionLabel}>Mission actuelle :</Text>
+              <Text style={styles.currentMissionText}>{mission.content}</Text>
+            </View>
+
+            <Text style={styles.modalMessage}>
+              Voulez-vous vraiment changer de mission ?
+            </Text>
+
+            <View style={styles.modalButtons}>
+              <Button
+                text="Confirmer"
+                onPress={handleConfirmSwitch}
+                color="secondary"
+                isLoading={switchMission.isPending}
+              />
+            </View>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
     </FadeInView>
   );
 }
@@ -109,6 +224,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: COLORS.textSecondaryColor,
     marginBottom: 6,
+    marginLeft: 4,
   },
   missionContentContainer: {
     flexDirection: 'row',
@@ -148,5 +264,97 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     flex: 1,
     fontWeight: '500',
+  },
+
+  // Modal Styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: COLORS.primaryBackgroundColor,
+    borderRadius: 20,
+    padding: 24,
+    width: '90%',
+    maxWidth: 400,
+    position: 'relative',
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 16,
+    right: 16,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: COLORS.inputBorderColor,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1,
+  },
+  closeButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: COLORS.textSecondaryColor,
+  },
+  modalTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: COLORS.textPrimaryColor,
+    textAlign: 'center',
+    marginBottom: 20,
+    paddingRight: 40,
+  },
+  infoContainer: {
+    backgroundColor: COLORS.secondaryBackgroundColor,
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+    gap: 12,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+  },
+  infoText: {
+    flex: 1,
+    fontSize: 14,
+    color: COLORS.textPrimaryColor,
+    lineHeight: 20,
+  },
+  infoHighlight: {
+    fontWeight: '700',
+    color: COLORS.buttonPrimaryColor,
+  },
+  currentMissionContainer: {
+    backgroundColor: COLORS.secondaryBackgroundColor,
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+  },
+  currentMissionLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: COLORS.textSecondaryColor,
+    marginBottom: 8,
+    textTransform: 'uppercase',
+  },
+  currentMissionText: {
+    fontSize: 14,
+    color: COLORS.textPrimaryColor,
+    lineHeight: 20,
+  },
+  modalMessage: {
+    fontSize: 16,
+    color: COLORS.textPrimaryColor,
+    textAlign: 'center',
+
+    lineHeight: 22,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
   },
 });

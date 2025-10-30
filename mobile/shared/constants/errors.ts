@@ -15,4 +15,6 @@ export const ERROR_MESSAGES: Record<string, string> = {
   CREATE_ROOM_UNAUTHORIZED:
     "Vous ne pouvez pas créer une partie car vous n'êtes pas autorisé à le faire.",
   ROOM_NOT_FOUND: "La partie que vous tentez de rejoindre n'existe pas.",
+  MISSION_SWITCH_ALREADY_USED:
+    'Vous avez déjà changé de mission pour cette cible.',
 };
