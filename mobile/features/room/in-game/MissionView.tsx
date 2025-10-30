@@ -117,13 +117,14 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 12,
     padding: 12,
+    gap: 12,
   },
   missionContent: {
-    fontSize: 18,
+    fontSize: 14,
     color: COLORS.textPrimaryColor,
-    lineHeight: 26,
     flex: 1,
-    fontWeight: '500',
+    fontWeight: '400',
+    textAlign: 'justify',
   },
 
   // Warning
