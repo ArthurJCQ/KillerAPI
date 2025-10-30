@@ -31,6 +31,7 @@ export function InGameRoom() {
   const { handleError } = useErrorHandler();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+
   const handleRefresh = () => {
     session.refetch();
   };

@@ -198,14 +198,12 @@ const styles = StyleSheet.create({
   // Target Player Card
   targetPlayerCard: {
     borderRadius: 20,
-
     flexDirection: 'column',
     alignItems: 'center',
     shadowColor: COLORS.shadowColor,
     shadowOffset: { width: 2, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
-    elevation: 8,
   },
   targetPlayerInfo: {
     alignItems: 'center',
@@ -256,7 +254,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
-    elevation: 4,
   },
   warningText: {
     fontSize: 13,
@@ -350,7 +347,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.textPrimaryColor,
     textAlign: 'center',
-
+    marginBottom: 12,
     lineHeight: 22,
   },
   modalButtons: {

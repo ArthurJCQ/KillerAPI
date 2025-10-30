@@ -268,7 +268,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 2, height: 2 },
     shadowOpacity: 0.5,
     shadowRadius: 5,
-    elevation: 5,
   },
   sectionTitle: {
     fontSize: 20,
@@ -329,7 +328,6 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 1, height: 1 },
     shadowOpacity: 0.3,
     shadowRadius: 3,
-    elevation: 3,
   },
   missionContent: {
     flex: 1,

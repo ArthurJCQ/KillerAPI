@@ -196,7 +196,6 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.4,
     shadowRadius: 8,
-    elevation: 8, // Android shadow
   },
   shadowContainerSmall: {
     borderRadius: 10,
