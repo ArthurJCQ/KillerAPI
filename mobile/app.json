@@ -21,7 +21,8 @@
         "foregroundImage": "./images/icon.png",
         "backgroundColor": "#212328"
       },
-      "package": "com.killerparty.mobile"
+      "package": "com.killerparty.mobile",
+      "googleServicesFile": "./google-services.json"
     },
     "plugins": [
       "expo-router",
