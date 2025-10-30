@@ -36,7 +36,7 @@ export function RequestKill({ session }: RequestKillProps) {
   };
 
   return (
-    <View style={[styles.bottomActions, { paddingBottom: 10 }]}>
+    <View style={[styles.bottomActions]}>
       <Button
         color="primary"
         onPress={handleShowConfirmModal}
@@ -117,8 +117,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 20,
     backgroundColor: COLORS.primaryBackgroundColor,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.inputBorderColor,
+
     gap: 12,
   },
   modalOverlay: {

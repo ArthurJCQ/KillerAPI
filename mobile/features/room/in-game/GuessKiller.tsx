@@ -7,7 +7,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
@@ -24,7 +23,6 @@ interface GuessKillerProps {
 }
 
 export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
-  const insets = useSafeAreaInsets();
   const guessKiller = useGuessKiller();
   const { handleError } = useErrorHandler();
   const [showGuessModal, setShowGuessModal] = useState(false);
@@ -72,7 +70,7 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
         color="secondary"
         onPress={handleShowGuessModal}
         text="Je suspecte quelqu'un !"
-        customStyle={[styles.bottomActions, { paddingBottom: insets.bottom }]}
+        customStyle={[styles.bottomActions]}
       />
 
       {/* Guess Modal */}

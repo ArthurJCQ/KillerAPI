@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
@@ -29,7 +30,7 @@ export function InGameRoom() {
   const leaveRoom = useLeaveRoom();
   const { handleError } = useErrorHandler();
   const router = useRouter();
-
+  const insets = useSafeAreaInsets();
   const handleRefresh = () => {
     session.refetch();
   };
@@ -97,13 +98,25 @@ export function InGameRoom() {
           />
           <GameStats />
         </ScrollView>
-        <RequestKill session={session.data} />
-        <GuessKiller
-          session={session.data}
-          alivePlayers={room.data?.players.filter(
-            (player) => player.status === 'ALIVE',
+        <View
+          style={{
+            marginBottom: insets.bottom,
+            borderTopWidth: 1,
+            borderTopColor: COLORS.inputBorderColor,
+            gap: 12,
+          }}
+        >
+          <RequestKill session={session.data} />
+          {room.data?.players.filter((player) => player.status === 'ALIVE')
+            .length > 2 && (
+            <GuessKiller
+              session={session.data}
+              alivePlayers={room.data?.players.filter(
+                (player) => player.status === 'ALIVE',
+              )}
+            />
           )}
-        />
+        </View>
       </FadeInView>
     </View>
   );
