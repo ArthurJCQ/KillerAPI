@@ -25,7 +25,7 @@ export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
   return (
     <View style={[styles.bottomActions, { paddingBottom: insets.bottom }]}>
       <Button
-        color="secondary"
+        color="primary"
         onPress={() => {
           router.push(`/room/${roomId}/pending/missions`);
         }}

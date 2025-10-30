@@ -95,7 +95,7 @@ export function Home() {
             <Button
               color="primary"
               onPress={() => router.push('/onboarding/how-to-play')}
-              text="Commencer à jouer"
+              text="Commencer"
             />
           )}
         </View>

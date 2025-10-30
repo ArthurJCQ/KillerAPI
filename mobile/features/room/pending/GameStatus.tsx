@@ -82,7 +82,7 @@ export function GameStatus({ roomId }: GameStatusProps) {
           </Text>
         </View>
         <Button
-          color="primary"
+          color="secondary"
           onPress={handleStartRoom}
           text="Lancer la partie"
           disabled={

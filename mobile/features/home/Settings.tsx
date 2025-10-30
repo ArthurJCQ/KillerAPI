@@ -142,19 +142,17 @@ export function HomeSettings() {
             </View>
           </FadeInView>
         </ScrollView>
-        <View
-          style={[
+
+        <Button
+          color="secondary"
+          text="Revoir le tutoriel"
+          onPress={() => router.push('/onboarding/how-to-play')}
+          IconComponent={RulesIcon}
+          customStyle={[
             styles.tutorialButtonContainer,
             { marginBottom: insets.bottom },
           ]}
-        >
-          <Button
-            color="secondary"
-            text="Revoir le tutoriel"
-            onPress={() => router.push('/onboarding/how-to-play')}
-            IconComponent={RulesIcon}
-          />
-        </View>
+        />
       </View>
 
       {/* Avatar Selection Modal */}

@@ -10,7 +10,9 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import RulesIcon from '@/shared/assets/icons/rules.svg';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
@@ -36,7 +38,7 @@ export function Missions() {
   const { handleError } = useErrorHandler();
   const createMission = useCreateMission();
   const deleteMission = useDeleteMission();
-
+  const insets = useSafeAreaInsets();
   useEffect(function autoFocus() {
     textInputRef.current?.focus();
   }, []);
@@ -202,6 +204,16 @@ export function Missions() {
           </View>
         </FadeInView>
       </ScrollView>
+      <Button
+        color="secondary"
+        text="Revoir le tutoriel"
+        onPress={() => router.push('/onboarding/how-to-play')}
+        IconComponent={RulesIcon}
+        customStyle={[
+          styles.tutorialButtonContainer,
+          { marginBottom: insets.bottom },
+        ]}
+      />
     </View>
   );
 }
@@ -239,6 +251,11 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimaryColor,
     fontSize: 16,
     textAlign: 'center',
+  },
+
+  tutorialButtonContainer: {
+    paddingHorizontal: 20,
+    marginBottom: 20,
   },
 
   // Create Mission Section

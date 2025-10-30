@@ -20,7 +20,7 @@ export function useRoomRedirect() {
     if (session.data?.room?.id && session.data.room.status) {
       const roomRoute = MAP_ROOM_STATUS_TO_ROUTE.get(session.data.room.status);
 
-      if (!pathname.includes(roomRoute!)) {
+      if (!pathname.includes(roomRoute!) && !pathname.includes('onboarding')) {
         router.replace(
           `/room/${session.data.room.id}/${roomRoute}` as RelativePathString,
         );
