@@ -16,6 +16,7 @@ import { ErrorState } from '../state/ErrorState';
 import { DeadView } from './DeadView';
 import { DyingView } from './DyingView';
 import { GameStats } from './GameStats';
+import { GuessKiller } from './GuessKiller';
 import SettingsIcon from './icons/settings.svg';
 import { MissionView } from './MissionView';
 import { RequestKill } from './RequestKill';
@@ -97,6 +98,12 @@ export function InGameRoom() {
           <GameStats />
         </ScrollView>
         <RequestKill session={session.data} />
+        <GuessKiller
+          session={session.data}
+          alivePlayers={room.data?.players.filter(
+            (player) => player.status === 'ALIVE',
+          )}
+        />
       </FadeInView>
     </View>
   );

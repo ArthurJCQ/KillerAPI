@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
@@ -15,7 +14,6 @@ interface RequestKillProps {
 }
 
 export function RequestKill({ session }: RequestKillProps) {
-  const insets = useSafeAreaInsets();
   const killTargetRequest = useKillTargetRequest();
   const { handleError } = useErrorHandler();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -38,7 +36,7 @@ export function RequestKill({ session }: RequestKillProps) {
   };
 
   return (
-    <View style={[styles.bottomActions, { paddingBottom: insets.bottom }]}>
+    <View style={[styles.bottomActions, { paddingBottom: 10 }]}>
       <Button
         color="primary"
         onPress={handleShowConfirmModal}
