@@ -179,7 +179,9 @@ export function HowToPlay() {
         </View>
       </View>
 
-      <View style={[styles.buttonContainer, { marginBottom: insets.bottom }]}>
+      <View
+        style={[styles.buttonContainer, { marginBottom: insets.bottom + 10 }]}
+      >
         <Button
           color="primary"
           onPress={goToNext}

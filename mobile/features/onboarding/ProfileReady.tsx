@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     padding: 20,
-    paddingBottom: 0,
+    paddingBottom: 10,
     gap: 15,
   },
   avatar: {

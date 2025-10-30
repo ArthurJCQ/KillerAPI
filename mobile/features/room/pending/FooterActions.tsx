@@ -23,7 +23,7 @@ export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
   };
 
   return (
-    <View style={[styles.bottomActions, { paddingBottom: insets.bottom }]}>
+    <View style={[styles.bottomActions, { paddingBottom: insets.bottom + 10 }]}>
       <Button
         color="primary"
         onPress={() => {
@@ -42,6 +42,5 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryBackgroundColor,
     borderTopWidth: 1,
     borderTopColor: COLORS.inputBorderColor,
-    gap: 12,
   },
 });

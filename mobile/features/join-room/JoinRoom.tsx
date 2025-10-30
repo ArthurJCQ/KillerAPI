@@ -52,7 +52,9 @@ export function JoinRoom() {
           </View>
         </TouchableWithoutFeedback>
 
-        <View style={[styles.buttonContainer, { marginBottom: insets.bottom }]}>
+        <View
+          style={[styles.buttonContainer, { marginBottom: insets.bottom + 10 }]}
+        >
           <Button
             disabled={!roomCode || updatePlayer.isPending}
             color="secondary"

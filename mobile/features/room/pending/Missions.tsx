@@ -211,7 +211,7 @@ export function Missions() {
         IconComponent={RulesIcon}
         customStyle={[
           styles.tutorialButtonContainer,
-          { marginBottom: insets.bottom },
+          { marginBottom: insets.bottom + 10 },
         ]}
       />
     </View>

@@ -101,7 +101,7 @@ export function InGameRoom() {
         </ScrollView>
         <View
           style={{
-            marginBottom: insets.bottom,
+            marginBottom: insets.bottom + 10,
             borderTopWidth: 1,
             borderTopColor: COLORS.inputBorderColor,
             gap: 12,

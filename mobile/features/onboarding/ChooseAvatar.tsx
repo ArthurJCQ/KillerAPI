@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     padding: PADDING,
-    paddingBottom: 0,
+    paddingBottom: 10,
     backgroundColor: COLORS.primaryBackgroundColor,
     gap: 12,
   },

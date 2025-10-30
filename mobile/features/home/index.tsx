@@ -82,7 +82,7 @@ export function Home() {
         )}
 
         {/* Action Buttons */}
-        <View style={[styles.actions, { marginBottom: insets.bottom }]}>
+        <View style={[styles.actions, { marginBottom: insets.bottom + 10 }]}>
           {session?.data?.name ? (
             <>
               <Button

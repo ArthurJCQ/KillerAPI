@@ -103,6 +103,7 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     paddingHorizontal: 20,
+    paddingBottom: 10,
   },
   avatar: {
     marginBottom: 20,

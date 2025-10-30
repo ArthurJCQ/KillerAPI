@@ -34,7 +34,9 @@ export function RoomChoice() {
           </View>
         </View>
       </ScrollView>
-      <View style={[styles.buttonContainer, { marginBottom: insets.bottom }]}>
+      <View
+        style={[styles.buttonContainer, { marginBottom: insets.bottom + 10 }]}
+      >
         <Button
           color="primary"
           onPress={() => router.push('/create-room')}
@@ -81,7 +83,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   buttonContainer: {
-    gap: 8,
+    gap: 12,
     paddingHorizontal: 20,
   },
 });

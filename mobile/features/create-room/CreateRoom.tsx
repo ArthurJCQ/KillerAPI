@@ -146,7 +146,7 @@ export function CreateRoom() {
           color="primary"
           onPress={handleCreateRoom}
           text="Créer la partie"
-          customStyle={{ marginBottom: insets.bottom }}
+          customStyle={{ marginBottom: insets.bottom + 10 }}
           isLoading={createRoom.isPending}
         />
       </View>

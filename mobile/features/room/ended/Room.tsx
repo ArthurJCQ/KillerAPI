@@ -166,7 +166,9 @@ export function EndedRoom() {
 
           {/* Actions */}
         </ScrollView>
-        <View style={[styles.actionsSection, { paddingBottom: insets.bottom }]}>
+        <View
+          style={[styles.actionsSection, { paddingBottom: insets.bottom + 10 }]}
+        >
           <Button
             color="primary"
             text="Nouvelle partie"
