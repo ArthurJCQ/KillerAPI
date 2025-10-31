@@ -17,4 +17,5 @@ export const ERROR_MESSAGES: Record<string, string> = {
   ROOM_NOT_FOUND: "La partie que vous tentez de rejoindre n'existe pas.",
   MISSION_SWITCH_ALREADY_USED:
     'Vous avez déjà changé de mission pour cette cible.',
+  PLAYER_NAME_TOO_LONG_CONTENT: 'Votre pseudo est trop long.',
 };

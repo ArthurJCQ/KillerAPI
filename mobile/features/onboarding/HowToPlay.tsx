@@ -43,7 +43,7 @@ const tutorialSteps = [
   {
     title: 'Eliminer votre cible',
     description:
-      "Pour éliminer votre cible, vous devez la faire accomplir la mission qui vous a été assignée (ex : faire un high-five...). Votre cible ne doit pas se rendre compte que c'est une mission !",
+      "Pour éliminer votre cible, vous devez lui faire accomplir la mission qui vous a été assignée (ex : faire un high-five...). Votre cible ne doit pas se rendre compte que c'est une mission !",
     image: require('./images/mission.png'),
   },
   {
