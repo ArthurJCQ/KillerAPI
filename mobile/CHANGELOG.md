@@ -1,3 +1,9 @@
+## [2.4.4](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.3...killerparty-mobile@v2.4.4) (2025-10-31)
+
+### Bug Fixes
+
+* update tutorial step description and add new error message for player name length ([9920c01](https://github.com/miskoune/killerparty/commit/9920c01821545db18c599d15f1b732de25cc1814))
+
 ## [2.4.3](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.2...killerparty-mobile@v2.4.3) (2025-10-30)
 
 ### Bug Fixes
