@@ -1,3 +1,14 @@
+## [2.6.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.5.0...killerparty-mobile@v2.6.0) (2025-11-02)
+
+### Features
+
+* add preview build configuration for iOS in eas.json and update package.json scripts ([c32cc3c](https://github.com/miskoune/killerparty/commit/c32cc3ca7151a8c75ca2432569a0314c43b15415))
+* implement kill contest feature with API integration ([63b46ea](https://github.com/miskoune/killerparty/commit/63b46ea3ab95deaa328bd08de7756473e6fe3032))
+
+### Bug Fixes
+
+* improved user confirmation flow in DyingView ([b9cf87a](https://github.com/miskoune/killerparty/commit/b9cf87a70d654304c21d3ad3f2470402e242ce03))
+
 ## [2.5.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.4...killerparty-mobile@v2.5.0) (2025-11-02)
 
 ### Features
