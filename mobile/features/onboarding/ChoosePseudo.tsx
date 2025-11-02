@@ -10,12 +10,12 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { COLORS } from '@/constants/theme';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
 import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
-import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 
 import { useCreatePlayer } from './hooks/useCreatePlayer';

@@ -1,8 +1,8 @@
 import { useLocalSearchParams } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
 
-import { Avatar } from '@/shared/components/Avatar';
 import { COLORS } from '@/constants/theme';
+import { Avatar } from '@/shared/components/Avatar';
 import { type Player } from '@/shared/types/player';
 
 import { useGetRoom } from '../hooks/useGetRoom';

@@ -9,10 +9,10 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { COLORS } from '@/constants/theme';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
-import { COLORS } from '@/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
 import { LoadingState } from '../../shared/components/LoadingState';

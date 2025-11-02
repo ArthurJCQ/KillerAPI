@@ -1,10 +1,10 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 
+import { COLORS } from '@/constants/theme';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
-import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 

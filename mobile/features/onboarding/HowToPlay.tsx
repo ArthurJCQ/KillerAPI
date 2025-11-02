@@ -12,11 +12,11 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { COLORS } from '@/constants/theme';
 import CloseIcon from '@/shared/assets/icons/close.svg';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { TutorialCard } from '@/shared/components/TutorialCard';
-import { COLORS } from '@/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');

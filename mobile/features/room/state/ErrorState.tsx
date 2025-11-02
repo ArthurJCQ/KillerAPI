@@ -7,9 +7,9 @@ import {
   View,
 } from 'react-native';
 
+import { COLORS } from '@/constants/theme';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
-import { COLORS } from '@/constants/theme';
 
 interface ErrorStateProps {
   refresh: () => void;

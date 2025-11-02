@@ -9,9 +9,9 @@ import {
   RefreshControl,
 } from 'react-native';
 
+import { COLORS } from '@/constants/theme';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
-import { COLORS } from '@/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
 import { useGetRoom } from '../hooks/useGetRoom';

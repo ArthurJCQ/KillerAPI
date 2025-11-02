@@ -10,14 +10,14 @@ import {
   TouchableOpacity,
 } from 'react-native';
 
+import { AVATARS } from '@/constants/avatars';
+import { COLORS } from '@/constants/theme';
 import CloseIcon from '@/shared/assets/icons/close.svg';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
-import { AVATARS } from '@/constants/avatars';
-import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';

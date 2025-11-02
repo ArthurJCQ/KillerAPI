@@ -8,11 +8,11 @@ import {
   Alert,
 } from 'react-native';
 
+import { COLORS } from '@/constants/theme';
 import SwapIcon from '@/shared/assets/icons/swap.svg';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
-import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Mission } from '@/shared/types/mission';

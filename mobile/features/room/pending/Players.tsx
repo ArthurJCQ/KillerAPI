@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Avatar } from '@/shared/components/Avatar';
 import { COLORS } from '@/constants/theme';
+import { Avatar } from '@/shared/components/Avatar';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
 

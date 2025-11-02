@@ -2,8 +2,8 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/shared/components/Button';
 import { COLORS } from '@/constants/theme';
+import { Button } from '@/shared/components/Button';
 
 interface FooterActionsProps {
   roomId: string;

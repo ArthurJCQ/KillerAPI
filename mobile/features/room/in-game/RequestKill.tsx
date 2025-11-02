@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { COLORS } from '@/constants/theme';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
-import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { type Session } from '@/shared/types/session';
 

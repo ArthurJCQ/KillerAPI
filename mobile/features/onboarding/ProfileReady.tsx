@@ -3,6 +3,8 @@ import { useRouter } from 'expo-router';
 import { View, StyleSheet, ScrollView, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AVATARS } from '@/constants/avatars';
+import { COLORS } from '@/constants/theme';
 import {
   usePlayerStore,
   selectPlayer,
@@ -10,8 +12,6 @@ import {
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
-import { AVATARS } from '@/constants/avatars';
-import { COLORS } from '@/constants/theme';
 
 export function ProfileReady() {
   const player = usePlayerStore(selectPlayer);
