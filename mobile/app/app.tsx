@@ -1,8 +1,9 @@
+import * as NavigationBar from 'expo-navigation-bar';
 import { getExpoPushTokenAsync } from 'expo-notifications';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/shared/constants/theme';
@@ -15,6 +16,10 @@ export default function App() {
   const updatePlayer = useUpdatePlayer();
 
   useEffect(() => {
+    if (Platform.OS === 'android') {
+      NavigationBar.setVisibilityAsync('hidden');
+    }
+
     if (session.data?.expoPushToken) {
       getExpoPushTokenAsync().then((token) => {
         if (token.data !== session.data.expoPushToken) {
