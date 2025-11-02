@@ -5,7 +5,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,6 +17,8 @@ import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Session } from '@/shared/types/session';
+
+import { ConfirmationModal } from './modals/ConfirmationModal';
 
 interface DyingViewProps {
   session: Session;
@@ -86,53 +87,15 @@ export function DyingView({ session }: DyingViewProps) {
         </View>
       </FadeInView>
 
-      {/* Confirmation Modal */}
-      {showConfirmModal && (
-        <View style={styles.modalOverlay}>
-          <TouchableOpacity
-            style={styles.modalOverlay}
-            activeOpacity={1}
-            onPress={handleCancelConfirm}
-          >
-            <TouchableOpacity
-              style={styles.modalContent}
-              activeOpacity={1}
-              onPress={(e) => e.stopPropagation()}
-            >
-              <TouchableOpacity
-                style={styles.closeButton}
-                onPress={handleCancelConfirm}
-              >
-                <Text style={styles.closeButtonText}>✕</Text>
-              </TouchableOpacity>
-
-              <Text style={styles.modalTitle}>Confirmer votre élimination</Text>
-
-              <Text style={styles.modalMessage}>
-                Êtes-vous sûr de vouloir confirmer votre élimination ? Cette
-                action est irréversible et vous ne pourrez plus participer à
-                cette partie.
-              </Text>
-
-              <View style={styles.modalButtons}>
-                <TouchableOpacity
-                  style={[
-                    styles.modalButton,
-                    styles.confirmModalButton,
-                    updatePlayer.isPending && styles.disabledButton,
-                  ]}
-                  onPress={handleApproveKill}
-                  disabled={updatePlayer.isPending}
-                >
-                  <Text style={styles.confirmModalButtonText}>
-                    {updatePlayer.isPending ? 'Confirmation...' : 'Confirmer'}
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            </TouchableOpacity>
-          </TouchableOpacity>
-        </View>
-      )}
+      <ConfirmationModal
+        visible={showConfirmModal}
+        title="Confirmer votre élimination"
+        message="Êtes-vous sûr de vouloir confirmer votre élimination ? Cette action est irréversible et vous ne pourrez plus participer à cette partie."
+        confirmText={updatePlayer.isPending ? 'Confirmation...' : 'Confirmer'}
+        isLoading={updatePlayer.isPending}
+        onConfirm={handleApproveKill}
+        onCancel={handleCancelConfirm}
+      />
     </View>
   );
 }
@@ -179,79 +142,5 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryBackgroundColor,
     borderTopWidth: 1,
     borderTopColor: COLORS.inputBorderColor,
-  },
-  // Modal styles
-  modalOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalContent: {
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderRadius: 20,
-    padding: 20,
-    width: '90%',
-    maxWidth: 400,
-    position: 'relative',
-  },
-  closeButton: {
-    position: 'absolute',
-    top: 16,
-    right: 16,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: COLORS.inputBorderColor,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 1,
-  },
-  closeButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: COLORS.textSecondaryColor,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-    textAlign: 'center',
-    marginBottom: 12,
-    paddingRight: 40,
-  },
-  modalMessage: {
-    fontSize: 16,
-    color: COLORS.textPrimaryColor,
-    textAlign: 'center',
-    marginBottom: 20,
-    lineHeight: 22,
-  },
-  modalButtons: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  modalButton: {
-    flex: 1,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  confirmModalButton: {
-    backgroundColor: '#DC2626',
-  },
-  disabledButton: {
-    backgroundColor: '#9CA3AF',
-    opacity: 0.6,
-  },
-  confirmModalButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFFFFF',
   },
 });
