@@ -1,3 +1,10 @@
+## [2.5.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.4...killerparty-mobile@v2.5.0) (2025-11-02)
+
+### Features
+
+* add expo-navigation-bar for improved navigation control ([3f164aa](https://github.com/miskoune/killerparty/commit/3f164aa26f024b6dc90bcba661f3b63032628b95))
+* update player session and add refresh token functionality ([dd97378](https://github.com/miskoune/killerparty/commit/dd97378a55aac60aa9bafa59d777ccbcd37297c0))
+
 ## [2.4.4](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.4.3...killerparty-mobile@v2.4.4) (2025-10-31)
 
 ### Bug Fixes
