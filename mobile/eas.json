@@ -4,14 +4,16 @@
   },
   "build": {
     "development": {
-      "developmentClient": true,
       "distribution": "internal",
-      "credentialsSource": "remote"
+      "developmentClient": true
     },
-    "simulator": {
-      "extends": "development",
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
       "ios": {
-        "simulator": true
+        "simulator": false
       }
     },
     "production": {
