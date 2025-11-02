@@ -18,6 +18,8 @@ import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Session } from '@/shared/types/session';
 
+import { useKillContest } from '../hooks/useKillContest';
+
 import { ConfirmationModal } from './modals/ConfirmationModal';
 
 interface DyingViewProps {
@@ -29,6 +31,7 @@ export function DyingView({ session }: DyingViewProps) {
   const { handleError } = useErrorHandler();
   const sessionQuery = useGetSession();
   const updatePlayer = useUpdatePlayer();
+  const killContest = useKillContest();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   const handleApproveKill = () => {
@@ -44,6 +47,10 @@ export function DyingView({ session }: DyingViewProps) {
 
   const handleCancelConfirm = () => {
     setShowConfirmModal(false);
+  };
+
+  const handleContestKill = () => {
+    killContest.mutate(session.id, { onError: handleError });
   };
 
   return (
@@ -83,6 +90,12 @@ export function DyingView({ session }: DyingViewProps) {
             color="primary"
             onPress={handleShowConfirmModal}
             text="Confirmer ma mort"
+          />
+          <Button
+            color="secondary"
+            onPress={handleContestKill}
+            text="Contester l'élimination"
+            disabled={killContest.isPending}
           />
         </View>
       </FadeInView>
@@ -142,5 +155,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryBackgroundColor,
     borderTopWidth: 1,
     borderTopColor: COLORS.inputBorderColor,
+    gap: 12,
   },
 });

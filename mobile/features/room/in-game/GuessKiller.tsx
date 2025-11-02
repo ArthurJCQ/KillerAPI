@@ -103,12 +103,7 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
             <Text style={styles.modalMessage}>
               Vous avez la possibilité de{' '}
               <Text style={styles.highlightText}>suspecter un joueur</Text> de
-              vous avoir comme <Text style={styles.highlightText}>cible</Text>.
-            </Text>
-
-            <Text style={styles.modalMessage}>
-              Sélectionnez le joueur que vous pensez être votre{' '}
-              <Text style={styles.highlightText}>présumé tueur</Text>.
+              vous avoir comme <Text style={styles.highlightText}>tueur</Text>.
             </Text>
 
             <Text style={styles.modalMessage}>
