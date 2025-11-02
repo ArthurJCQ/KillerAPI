@@ -14,8 +14,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
-import { AVATARS } from '@/shared/constants/avatars';
-import { COLORS } from '@/shared/constants/theme';
+import { AVATARS } from '@/constants/avatars';
+import { COLORS } from '@/constants/theme';
 
 import {
   selectPlayer,

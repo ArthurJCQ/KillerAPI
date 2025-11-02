@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 
-import { PLAYER_ENDPOINT } from '@/shared/constants/endpoints';
+import { PLAYER_ENDPOINT } from '@/constants/endpoints';
 import { request } from '@/shared/utils/request';
 
 export function useLeaveRoom() {

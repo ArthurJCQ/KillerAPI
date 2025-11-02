@@ -1,6 +1,6 @@
 import { View, StyleSheet } from 'react-native';
 
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 
 interface Props {
   currentStep: number;

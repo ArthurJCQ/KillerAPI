@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 
-import { PLAYER_ENDPOINT } from '@/shared/constants/endpoints';
+import { PLAYER_ENDPOINT } from '@/constants/endpoints';
 import { request } from '@/shared/utils/request';
 
 export function useSwitchMission() {

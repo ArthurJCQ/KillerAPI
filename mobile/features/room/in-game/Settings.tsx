@@ -13,7 +13,7 @@ import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';

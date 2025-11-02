@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 
 import BackIcon from '../assets/icons/back.svg';
 

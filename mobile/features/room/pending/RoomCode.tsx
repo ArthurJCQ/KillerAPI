@@ -2,7 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import { Image } from 'expo-image';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/shared/components/Button';
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 
 interface FooterActionsProps {
   roomId: string;

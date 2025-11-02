@@ -15,7 +15,7 @@ import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
 import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 
 import { useCreatePlayer } from './hooks/useCreatePlayer';

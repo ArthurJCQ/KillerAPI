@@ -1,6 +1,6 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 
 export function LoadingState() {
   return (

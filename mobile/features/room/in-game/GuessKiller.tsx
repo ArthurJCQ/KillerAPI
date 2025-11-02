@@ -10,7 +10,7 @@ import {
 
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { type Player } from '@/shared/types/player';
 import { type Session } from '@/shared/types/session';

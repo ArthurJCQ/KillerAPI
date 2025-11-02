@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { REFRESH_TOKEN_ENDPOINT } from '../constants/endpoints';
+import { REFRESH_TOKEN_ENDPOINT } from '../../constants/endpoints';
 
 const TOKEN_KEY = 'token';
 const REFRESH_TOKEN_KEY = 'refreshToken';

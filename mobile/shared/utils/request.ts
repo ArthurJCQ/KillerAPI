@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES } from '../constants/errors';
+import { ERROR_MESSAGES } from '../../constants/errors';
 
 import { RequestError } from './errors';
 import { tokenManager } from './tokenManager';

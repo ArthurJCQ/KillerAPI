@@ -10,7 +10,7 @@ import {
   type TextStyle,
 } from 'react-native';
 
-import { COLORS } from '@/shared/constants/theme';
+import { COLORS } from '@/constants/theme';
 
 interface Props {
   value: string;

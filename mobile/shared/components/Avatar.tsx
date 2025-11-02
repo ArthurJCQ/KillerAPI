@@ -7,8 +7,8 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { AVATARS } from '@/shared/constants/avatars';
-import { COLORS } from '@/shared/constants/theme';
+import { AVATARS } from '@/constants/avatars';
+import { COLORS } from '@/constants/theme';
 
 interface AvatarProps {
   onPress?: () => void;

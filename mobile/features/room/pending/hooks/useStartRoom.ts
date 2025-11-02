@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { ROOM_ENDPOINT } from '@/shared/constants/endpoints';
+import { ROOM_ENDPOINT } from '@/constants/endpoints';
 import { request } from '@/shared/utils/request';
 
 export function useStartRoom() {

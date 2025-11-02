@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { PLAYER_ENDPOINT } from '@/shared/constants/endpoints';
-import { SHOW_LOADING_WAIT_TIME } from '@/shared/constants/timers';
+import { PLAYER_ENDPOINT } from '@/constants/endpoints';
+import { SHOW_LOADING_WAIT_TIME } from '@/constants/timers';
 import { type Session } from '@/shared/types/session';
 import { request } from '@/shared/utils/request';
 import { tokenManager } from '@/shared/utils/tokenManager';
