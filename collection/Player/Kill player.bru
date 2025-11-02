@@ -5,7 +5,7 @@ meta {
 }
 
 patch {
-  url: https://api.killerparty.app/player/6/kill-target-request
+  url: {{apiUrl}}/player/6/kill-target-request
   body: none
   auth: bearer
 }
@@ -16,4 +16,5 @@ auth:bearer {
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

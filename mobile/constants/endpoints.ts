@@ -1,4 +1,4 @@
-const API_URL = 'https://api.killerparty.app';
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export const PLAYER_ENDPOINT = `${API_URL}/player`;
 export const ROOM_ENDPOINT = `${API_URL}/room`;
