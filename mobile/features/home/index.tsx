@@ -14,6 +14,7 @@ import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { useGetSession } from '@/shared/hooks/useGetSession';
+import { trackEvent } from '@/utils/analytics';
 
 import { LoadingState } from '../../shared/components/LoadingState';
 
@@ -26,10 +27,13 @@ export function Home() {
     return <LoadingState />;
   }
 
+  const handleStart = () => {
+    trackEvent.track('Onboarding Started');
+    router.push('/onboarding/how-to-play');
+  };
+
   return (
     <View style={styles.container}>
-      {/* Sticky Icons */}
-
       <ScrollView
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
@@ -71,7 +75,12 @@ export function Home() {
 
               <Button
                 color="secondary"
-                onPress={() => router.push('/settings')}
+                onPress={() => {
+                  trackEvent.track('Settings Button Clicked', {
+                    from: 'home',
+                  });
+                  router.push('/settings');
+                }}
                 text="Paramètres"
                 IconComponent={SettingsIcon}
                 size="small"
@@ -87,16 +96,15 @@ export function Home() {
             <>
               <Button
                 color="primary"
-                onPress={() => router.push('/room-choice')}
+                onPress={() => {
+                  trackEvent.track('Start Game Button Clicked');
+                  router.push('/room-choice');
+                }}
                 text="Commencer une partie"
               />
             </>
           ) : (
-            <Button
-              color="primary"
-              onPress={() => router.push('/onboarding/how-to-play')}
-              text="Commencer"
-            />
+            <Button color="primary" onPress={handleStart} text="Commencer" />
           )}
         </View>
       </ScrollView>

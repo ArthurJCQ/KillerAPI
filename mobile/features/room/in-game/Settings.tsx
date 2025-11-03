@@ -17,6 +17,7 @@ import { Header } from '@/shared/components/Header';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
+import { trackEvent } from '@/utils/analytics';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useKickPlayer } from '../hooks/useKickPlayer';
@@ -32,6 +33,7 @@ export function Settings() {
   const kickPlayer = useKickPlayer();
 
   const handleLeaveRoom = () => {
+    trackEvent.track('Room Left', { from: 'in_game_settings' });
     leaveRoom.mutate(session.data?.id, { onError: handleError });
   };
 
@@ -70,6 +72,7 @@ export function Settings() {
           text: 'Exclure',
           style: 'destructive',
           onPress: () => {
+            trackEvent.track('Player Kicked', { from: 'in_game_settings' });
             kickPlayer.mutate(playerId, { onError: handleError });
           },
         },
@@ -176,7 +179,12 @@ export function Settings() {
             <Button
               color="secondary"
               text="Revoir le tutoriel"
-              onPress={() => router.push('/onboarding/how-to-play')}
+              onPress={() => {
+                trackEvent.track('Tutorial Reopened', {
+                  from: 'in_game_settings',
+                });
+                router.push('/onboarding/how-to-play');
+              }}
               isLoading={leaveRoom.isPending}
             />
             <Button

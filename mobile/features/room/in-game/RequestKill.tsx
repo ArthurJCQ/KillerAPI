@@ -6,6 +6,7 @@ import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { type Session } from '@/shared/types/session';
+import { trackEvent } from '@/utils/analytics';
 
 import { useKillTargetRequest } from '../hooks/useKillTargetRequest';
 
@@ -25,6 +26,7 @@ export function RequestKill({ session }: RequestKillProps) {
   const handleKillPlayer = () => {
     if (!session.target) return;
 
+    trackEvent.track('Kill Request Sent', { targetName: session.target.name });
     killTargetRequest.mutate(session.id, {
       onError: handleError,
       onSuccess: () => setShowConfirmModal(false),

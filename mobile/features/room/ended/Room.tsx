@@ -15,6 +15,7 @@ import { FadeInView } from '@/shared/components/FadeInView';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
+import { trackEvent } from '@/utils/analytics';
 
 import { LoadingState } from '../../../shared/components/LoadingState';
 import { useGetRoom } from '../hooks/useGetRoom';
@@ -60,6 +61,7 @@ export function EndedRoom() {
   };
 
   const handleLeaveRoom = () => {
+    trackEvent.track('New Game Started', { from: 'ended_room' });
     leaveRoom.mutate(session.data?.id, { onError: handleError });
   };
 

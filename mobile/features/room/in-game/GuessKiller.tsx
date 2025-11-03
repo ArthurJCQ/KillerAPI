@@ -14,6 +14,7 @@ import { Button } from '@/shared/components/Button';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { type Player } from '@/shared/types/player';
 import { type Session } from '@/shared/types/session';
+import { trackEvent } from '@/utils/analytics';
 
 import { useGuessKiller } from '../hooks/useGuessKiller';
 
@@ -39,6 +40,9 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
   const handleConfirmGuess = () => {
     if (!selectedPlayer) return;
 
+    trackEvent.track('Killer Guessed', {
+      guessedPlayerName: selectedPlayer.name,
+    });
     guessKiller.mutate(
       {
         playerId: session.id,

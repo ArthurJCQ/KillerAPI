@@ -9,11 +9,22 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '@/constants/theme';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
+import { trackEvent } from '@/utils/analytics';
 
 export default function App() {
   const insets = useSafeAreaInsets();
   const session = useGetSession();
   const updatePlayer = useUpdatePlayer();
+
+  useEffect(() => {
+    const initTracking = async () => {
+      await trackEvent.init();
+      trackEvent.setServerURL('https://api-eu.mixpanel.com');
+      trackEvent.track('App Launched');
+    };
+
+    initTracking();
+  }, []);
 
   useEffect(() => {
     if (Platform.OS === 'android') {

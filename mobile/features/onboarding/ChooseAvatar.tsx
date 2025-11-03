@@ -16,6 +16,7 @@ import { COLORS } from '@/constants/theme';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
+import { trackEvent } from '@/utils/analytics';
 
 import {
   selectPlayer,
@@ -37,10 +38,17 @@ export function ChooseAvatar() {
   const insets = useSafeAreaInsets();
   const player = usePlayerStore(selectPlayer);
   const updatePlayer = usePlayerStore(selectUpdatePlayer);
+
   const handleUpdateAvatar = (avatarId: string) => {
     impactAsync(ImpactFeedbackStyle.Light);
     updatePlayer({ avatar: avatarId });
   };
+
+  const handleContinue = () => {
+    trackEvent.track('Onboarding Avatar Selected', { avatar: player?.avatar });
+    router.push('/onboarding/choose-pseudo');
+  };
+
   return (
     <View style={styles.content}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
@@ -76,7 +84,7 @@ export function ChooseAvatar() {
       <View style={styles.buttonContainer}>
         <Button
           color="primary"
-          onPress={() => router.push('/onboarding/choose-pseudo')}
+          onPress={handleContinue}
           text="Suivant"
           customStyle={{ marginBottom: insets.bottom }}
         />

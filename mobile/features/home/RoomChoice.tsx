@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '@/constants/theme';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
+import { trackEvent } from '@/utils/analytics';
 
 export function RoomChoice() {
   const router = useRouter();
@@ -39,12 +40,18 @@ export function RoomChoice() {
       >
         <Button
           color="primary"
-          onPress={() => router.push('/create-room')}
+          onPress={() => {
+            trackEvent.track('Create Room Button Clicked');
+            router.push('/create-room');
+          }}
           text="Créer une partie"
         />
         <Button
           color="secondary"
-          onPress={() => router.push('/join-room')}
+          onPress={() => {
+            trackEvent.track('Join Room Button Clicked');
+            router.push('/join-room');
+          }}
           text="Rejoindre une partie"
         />
       </View>

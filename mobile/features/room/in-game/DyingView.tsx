@@ -17,6 +17,7 @@ import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Session } from '@/shared/types/session';
+import { trackEvent } from '@/utils/analytics';
 
 import { useKillContest } from '../hooks/useKillContest';
 
@@ -35,6 +36,7 @@ export function DyingView({ session }: DyingViewProps) {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
   const handleApproveKill = () => {
+    trackEvent.track('Death Confirmed');
     updatePlayer.mutate(
       { id: session.id, status: 'KILLED' },
       { onError: handleError, onSuccess: () => setShowConfirmModal(false) },
@@ -50,6 +52,7 @@ export function DyingView({ session }: DyingViewProps) {
   };
 
   const handleContestKill = () => {
+    trackEvent.track('Kill Contested');
     killContest.mutate(session.id, { onError: handleError });
   };
 

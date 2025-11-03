@@ -17,6 +17,7 @@ import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
 import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
+import { trackEvent } from '@/utils/analytics';
 
 import { useCreatePlayer } from './hooks/useCreatePlayer';
 import {
@@ -34,21 +35,19 @@ export function ChoosePseudo() {
   const createPlayer = useCreatePlayer();
   const { handleError } = useErrorHandler();
 
+  const handleContinue = () => {
+    trackEvent.track('Onboarding Pseudo Selected', { pseudo: player?.name });
+    router.push('/onboarding/profile-ready');
+  };
+
   const handleCreatePlayer = async () => {
     const token = await Notifications.getExpoPushTokenAsync();
 
     if (!player?.name || !player?.avatar) return;
 
     createPlayer.mutate(
-      {
-        name: player.name,
-        avatar: player.avatar,
-        expoPushToken: token.data,
-      },
-      {
-        onSuccess: () => router.push('/onboarding/profile-ready'),
-        onError: handleError,
-      },
+      { name: player.name, avatar: player.avatar, expoPushToken: token.data },
+      { onSuccess: handleContinue, onError: handleError },
     );
   };
 

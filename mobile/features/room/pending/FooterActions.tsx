@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
 import { Button } from '@/shared/components/Button';
+import { trackEvent } from '@/utils/analytics';
 
 interface FooterActionsProps {
   roomId: string;
@@ -27,6 +28,10 @@ export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
       <Button
         color="primary"
         onPress={() => {
+          trackEvent.track('Manage Missions Clicked', {
+            isGameMastered,
+            from: 'pending_room',
+          });
           router.push(`/room/${roomId}/pending/missions`);
         }}
         text={getManageMissionsButtonText()}

@@ -14,6 +14,7 @@ import { COLORS } from '@/constants/theme';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
+import { trackEvent } from '@/utils/analytics';
 
 import { useCreateRoom } from './hooks/useCreateRoom';
 
@@ -24,6 +25,9 @@ export function CreateRoom() {
   const createRoom = useCreateRoom();
 
   const handleCreateRoom = () => {
+    trackEvent.track('Room Created', {
+      gameMode: isGameMastered ? 'game_master' : 'free_for_all',
+    });
     createRoom.mutate(
       { isGameMastered },
       {
@@ -50,7 +54,12 @@ export function CreateRoom() {
                 styles.modeCard,
                 isGameMastered && styles.modeCardSelected,
               ]}
-              onPress={() => setIsGameMastered(true)}
+              onPress={() => {
+                trackEvent.track('Game Mode Selected', {
+                  mode: 'game_master',
+                });
+                setIsGameMastered(true);
+              }}
             >
               <Image
                 source={require('./images/game-master.png')}
@@ -98,7 +107,12 @@ export function CreateRoom() {
                 styles.modeCard,
                 !isGameMastered && styles.modeCardSelected,
               ]}
-              onPress={() => setIsGameMastered(false)}
+              onPress={() => {
+                trackEvent.track('Game Mode Selected', {
+                  mode: 'free_for_all',
+                });
+                setIsGameMastered(false);
+              }}
             >
               <Image
                 source={require('./images/free-for-all.png')}

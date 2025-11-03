@@ -25,6 +25,7 @@ import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { tokenManager } from '@/shared/utils/tokenManager';
+import { trackEvent } from '@/utils/analytics';
 
 export function HomeSettings() {
   const router = useRouter();
@@ -41,6 +42,7 @@ export function HomeSettings() {
 
   const handleUpdateName = () => {
     if (playerName.trim() && playerName !== session.data?.name) {
+      trackEvent.track('Player Name Updated', { from: 'home_settings' });
       updatePlayer.mutate(
         { id: session.data?.id, name: playerName.trim() },
         { onError: handleError },
@@ -50,6 +52,10 @@ export function HomeSettings() {
 
   const handleUpdateAvatar = (avatarId: string) => {
     if (avatarId !== session.data?.avatar) {
+      trackEvent.track('Player Avatar Updated', {
+        from: 'home_settings',
+        avatar: avatarId,
+      });
       setSelectedAvatar(avatarId);
       updatePlayer.mutate(
         { id: session.data?.id, avatar: avatarId },
@@ -59,6 +65,7 @@ export function HomeSettings() {
   };
 
   const handleLeaveRoom = async () => {
+    trackEvent.track('Profile Deleted', { from: 'home_settings' });
     // Clear both access token and refresh token
     await tokenManager.clearTokens();
     queryClient.setQueriesData({ queryKey: ['session'] }, null);
@@ -146,7 +153,10 @@ export function HomeSettings() {
         <Button
           color="secondary"
           text="Revoir le tutoriel"
-          onPress={() => router.push('/onboarding/how-to-play')}
+          onPress={() => {
+            trackEvent.track('Tutorial Reopened', { from: 'home_settings' });
+            router.push('/onboarding/how-to-play');
+          }}
           IconComponent={RulesIcon}
           customStyle={[
             styles.tutorialButtonContainer,

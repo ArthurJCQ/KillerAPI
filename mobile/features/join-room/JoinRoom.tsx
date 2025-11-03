@@ -16,6 +16,7 @@ import { Input } from '@/shared/components/Input';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
+import { trackEvent } from '@/utils/analytics';
 
 export function JoinRoom() {
   const [roomCode, setRoomCode] = useState('');
@@ -25,6 +26,7 @@ export function JoinRoom() {
   const { data: session } = useGetSession();
 
   const handleRoomName = () => {
+    trackEvent.track('Room Joined', { roomCode });
     updatePlayer.mutate(
       { id: session?.id, room: roomCode },
       {

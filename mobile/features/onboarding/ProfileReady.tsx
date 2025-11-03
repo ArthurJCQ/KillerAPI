@@ -12,6 +12,7 @@ import {
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
+import { trackEvent } from '@/utils/analytics';
 
 export function ProfileReady() {
   const player = usePlayerStore(selectPlayer);
@@ -40,7 +41,10 @@ export function ProfileReady() {
         <View style={[styles.buttonContainer, { marginBottom: insets.bottom }]}>
           <Button
             color="primary"
-            onPress={() => router.push('/')}
+            onPress={() => {
+              trackEvent.track('Profile Ready Confirmed');
+              router.push('/');
+            }}
             text="C'est parti !"
           />
         </View>

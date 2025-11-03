@@ -17,6 +17,7 @@ import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Mission } from '@/shared/types/mission';
 import { type TargetPlayer } from '@/shared/types/player';
+import { trackEvent } from '@/utils/analytics';
 
 import { useSwitchMission } from '../hooks/useSwitchMission';
 
@@ -49,6 +50,9 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
   const handleConfirmSwitch = () => {
     if (!session.data?.id) return;
 
+    trackEvent.track('Mission Switched', {
+      oldMission: mission.content,
+    });
     switchMission.mutate(session.data.id, {
       onError: handleError,
       onSuccess: () => {

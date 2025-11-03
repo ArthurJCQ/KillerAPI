@@ -18,6 +18,7 @@ import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { TutorialCard } from '@/shared/components/TutorialCard';
 import { useGetSession } from '@/shared/hooks/useGetSession';
+import { trackEvent } from '@/utils/analytics';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -98,12 +99,23 @@ export function HowToPlay() {
         animated: true,
       });
     } else {
+      trackEvent.track('Onboarding Completed');
       // If user is logged in, go back to home instead of continuing onboarding
       if (isLoggedIn) {
         router.back();
       } else {
         router.push('/onboarding/choose-avatar');
       }
+    }
+  };
+
+  const handleClose = () => {
+    trackEvent.track('Onboarding Closed');
+
+    if (isLoggedIn) {
+      router.back();
+    } else {
+      router.push('/onboarding/choose-avatar');
     }
   };
 
@@ -126,17 +138,10 @@ export function HowToPlay() {
         title="Comment jouer ?"
         showBackButton
         onBackPress={goToPrevious}
-        rightAction={
-          !isLoggedIn
-            ? {
-                icon: CloseIcon,
-                onPress: () => router.push('/onboarding/choose-avatar'),
-              }
-            : {
-                icon: CloseIcon,
-                onPress: () => router.back(),
-              }
-        }
+        rightAction={{
+          icon: CloseIcon,
+          onPress: handleClose,
+        }}
       />
 
       <View style={styles.view}>

@@ -19,6 +19,7 @@ import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
+import { trackEvent } from '@/utils/analytics';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
@@ -48,6 +49,10 @@ export function Missions() {
       return Alert.alert('Erreur', 'Veuillez saisir le contenu de la mission');
     }
 
+    trackEvent.track('Mission Created', {
+      from: 'pending_room',
+      isGameMastered: room?.isGameMastered,
+    });
     createMission.mutate(
       { content: newMissionContent.trim() },
       {
@@ -58,6 +63,7 @@ export function Missions() {
   };
 
   const handleDeleteMission = (missionId: number) => {
+    trackEvent.track('Mission Deleted', { from: 'pending_room' });
     setDeletingMissionId(missionId);
 
     deleteMission.mutate(missionId, {
@@ -207,7 +213,12 @@ export function Missions() {
       <Button
         color="secondary"
         text="Revoir le tutoriel"
-        onPress={() => router.push('/onboarding/how-to-play')}
+        onPress={() => {
+          trackEvent.track('Tutorial Reopened', {
+            from: 'pending_missions',
+          });
+          router.push('/onboarding/how-to-play');
+        }}
         IconComponent={RulesIcon}
         customStyle={[
           styles.tutorialButtonContainer,

@@ -4,6 +4,7 @@ import { COLORS } from '@/constants/theme';
 import { Button } from '@/shared/components/Button';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
+import { trackEvent } from '@/utils/analytics';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 
@@ -26,6 +27,11 @@ export function GameStatus({ roomId }: GameStatusProps) {
         "Seul l'administrateur peut lancer la partie.",
       );
     }
+    trackEvent.track('Game Started', {
+      isGameMastered: room.data?.isGameMastered,
+      playerCount: room.data?.players.length,
+      missionCount: room.data?.missions.length,
+    });
     startRoom.mutate(roomId, { onError: handleError });
   };
 

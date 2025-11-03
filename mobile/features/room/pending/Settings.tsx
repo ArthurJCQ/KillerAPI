@@ -22,6 +22,7 @@ import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { type Player } from '@/shared/types/player';
+import { trackEvent } from '@/utils/analytics';
 
 import { useGetRoom } from '../hooks/useGetRoom';
 import { useKickPlayer } from '../hooks/useKickPlayer';
@@ -45,6 +46,9 @@ export function PendingRoomSettings() {
 
   const handleUpdateName = () => {
     if (playerName.trim() && playerName !== session.data?.name) {
+      trackEvent.track('Player Name Updated', {
+        from: 'pending_room_settings',
+      });
       updatePlayer.mutate(
         { id: session.data?.id, name: playerName.trim() },
         { onError: handleError },
@@ -54,6 +58,10 @@ export function PendingRoomSettings() {
 
   const handleUpdateAvatar = (avatarId: string) => {
     if (avatarId !== session.data?.avatar) {
+      trackEvent.track('Player Avatar Updated', {
+        from: 'pending_room_settings',
+        avatar: avatarId,
+      });
       setSelectedAvatar(avatarId);
       updatePlayer.mutate(
         { id: session.data?.id, avatar: avatarId },
@@ -63,6 +71,7 @@ export function PendingRoomSettings() {
   };
 
   const handleLeaveRoom = () => {
+    trackEvent.track('Room Left', { from: 'pending_room_settings' });
     leaveRoom.mutate(session.data?.id, { onError: handleError });
   };
 
@@ -102,6 +111,9 @@ export function PendingRoomSettings() {
           text: 'Exclure',
           style: 'destructive',
           onPress: () => {
+            trackEvent.track('Player Kicked', {
+              from: 'pending_room_settings',
+            });
             kickPlayer.mutate(playerId, { onError: handleError });
           },
         },
