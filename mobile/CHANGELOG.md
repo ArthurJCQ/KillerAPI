@@ -1,3 +1,9 @@
+## [2.7.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.6.0...killerparty-mobile@v2.7.0) (2025-11-03)
+
+### Features
+
+* integrate Mixpanel for analytics tracking ([f6e87be](https://github.com/miskoune/killerparty/commit/f6e87be9c9a831286f551a6967c0a9e0c481a451))
+
 ## [2.6.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.5.0...killerparty-mobile@v2.6.0) (2025-11-02)
 
 ### Features
