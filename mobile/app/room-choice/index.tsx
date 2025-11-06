@@ -1,5 +1,5 @@
-import { RoomChoice } from '@/features/home/RoomChoice';
+import { StartParty } from '@/features/home/start-party';
 
 export default function RoomChoiceScreen() {
-  return <RoomChoice />;
+  return <StartParty />;
 }

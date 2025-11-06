@@ -9,7 +9,7 @@ import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { trackEvent } from '@/utils/analytics';
 
-export function RoomChoice() {
+export function StartParty() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
@@ -28,7 +28,7 @@ export function RoomChoice() {
         <View style={styles.content}>
           <View style={styles.header}>
             <Image
-              source={require('./images/room-choice.png')}
+              source={require('../assets/images/room-choice.png')}
               style={styles.image}
             />
             <Text style={styles.subtitle}>{t('room_choice.subtitle')}</Text>

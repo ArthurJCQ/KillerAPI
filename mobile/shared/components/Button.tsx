@@ -14,7 +14,7 @@ import {
 interface Props {
   onPress: () => void | Promise<void>;
   color: 'primary' | 'secondary' | 'destructive';
-  text: string;
+  text?: string;
   disabled?: boolean;
   customStyle?: StyleProp<ViewStyle>;
   isLoading?: boolean;
@@ -125,23 +125,12 @@ export function Button({
   const isSmall = size === 'small';
 
   return (
-    <Animated.View
-      style={[
-        styles.container,
-        {
-          transform: [{ scale: scaleAnim }],
-        },
-        customStyle,
-      ]}
-    >
+    <Animated.View style={[{ transform: [{ scale: scaleAnim }] }, customStyle]}>
       <Animated.View
         style={[
           styles.shadowContainer,
           isSmall && styles.shadowContainerSmall,
-          {
-            shadowOpacity,
-            shadowRadius,
-          },
+          { shadowOpacity, shadowRadius },
         ]}
       >
         <LinearGradient
@@ -172,9 +161,11 @@ export function Button({
                 />
               )}
               {isLoading && <ActivityIndicator size={8} color="#ffffff" />}
-              <Text style={[styles.text, isSmall && styles.textSmall]}>
-                {text}
-              </Text>
+              {text && (
+                <Text style={[styles.text, isSmall && styles.textSmall]}>
+                  {text}
+                </Text>
+              )}
             </Animated.View>
           </Pressable>
         </LinearGradient>
@@ -184,9 +175,6 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-  },
   shadowContainer: {
     borderRadius: 12,
     shadowColor: '#000000',

@@ -1,0 +1,70 @@
+import { useTranslation } from '@miskoune/translate';
+import { useRouter } from 'expo-router';
+import { StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { COLORS } from '@/constants/theme';
+import { Button } from '@/shared/components/Button';
+import { useGetSession } from '@/shared/hooks/useGetSession';
+import { trackEvent } from '@/utils/analytics';
+
+export function Footer() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const session = useGetSession();
+  const { t } = useTranslation();
+
+  const handleStart = () => {
+    trackEvent.track('Onboarding Started');
+    router.push('/onboarding/how-to-play');
+  };
+
+  return (
+    <View style={[styles.actions, { marginBottom: insets.bottom + 10 }]}>
+      {session?.data?.name ? (
+        <>
+          <View style={styles.welcomeCard}>
+            <View>
+              <Text style={styles.welcomeText}>{t('home.greeting')}</Text>
+              <Text style={styles.welcomeName}>{session.data.name}</Text>
+            </View>
+          </View>
+          <Button
+            color="primary"
+            onPress={() => {
+              trackEvent.track('Start Game Button Clicked');
+              router.push('/room-choice');
+            }}
+            text={t('home.start_game')}
+          />
+        </>
+      ) : (
+        <Button color="primary" onPress={handleStart} text={t('home.start')} />
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  actions: {
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 0,
+    gap: 15,
+  },
+  welcomeCard: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  welcomeText: {
+    fontSize: 22,
+    fontWeight: '400',
+    color: COLORS.textSecondaryColor,
+    marginLeft: 2,
+  },
+  welcomeName: {
+    fontSize: 38,
+    fontWeight: '700',
+    color: COLORS.textPrimaryColor,
+  },
+});
