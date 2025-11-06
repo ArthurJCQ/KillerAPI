@@ -1,3 +1,9 @@
+## [2.8.1](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.0...killerparty-mobile@v2.8.1) (2025-11-06)
+
+### Bug Fixes
+
+* switch language when user launches app ([#1184](https://github.com/miskoune/killerparty/issues/1184)) ([c7f8fe3](https://github.com/miskoune/killerparty/commit/c7f8fe3a6ba712699f920decbcbcd5a06320963a))
+
 ## [2.8.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.7.0...killerparty-mobile@v2.8.0) (2025-11-06)
 
 ### Features
