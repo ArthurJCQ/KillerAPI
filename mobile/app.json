@@ -2,7 +2,7 @@
   "expo": {
     "name": "Killerparty",
     "slug": "killerparty",
-    "version": "2.7.0",
+    "version": "2.8.0",
     "orientation": "portrait",
     "icon": "./images/logo.png",
     "scheme": "killerparty",
@@ -46,8 +46,14 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": ["en", "fr"],
-            "android": ["en", "fr"]
+            "ios": [
+              "en",
+              "fr"
+            ],
+            "android": [
+              "en",
+              "fr"
+            ]
           }
         }
       ]

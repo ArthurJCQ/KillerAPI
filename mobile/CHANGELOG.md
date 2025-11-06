@@ -1,3 +1,9 @@
+## [2.8.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.7.0...killerparty-mobile@v2.8.0) (2025-11-06)
+
+### Features
+
+* add internationalization support (i18n) for mobile app ([#1183](https://github.com/miskoune/killerparty/issues/1183)) ([7364287](https://github.com/miskoune/killerparty/commit/7364287d8b3afcced8d811a7038e535140ef2738))
+
 ## [2.7.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.6.0...killerparty-mobile@v2.7.0) (2025-11-03)
 
 ### Features
