@@ -1,12 +1,10 @@
-import { type ErrorCode } from '@/shared/types/errors';
-
 interface RequestErrorParams {
-  errorCode: ErrorCode;
+  errorCode: string;
   message: string;
 }
 
 export class RequestError extends Error {
-  readonly errorCode: ErrorCode;
+  readonly errorCode: string;
 
   constructor({ errorCode, message }: RequestErrorParams) {
     super(message);

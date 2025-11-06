@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   View,
@@ -30,6 +31,7 @@ export function EndedRoom() {
   const leaveRoom = useLeaveRoom();
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
   const handleRefresh = () => {
     Promise.all([room.refetch(), session.refetch()]);
   };
@@ -37,11 +39,11 @@ export function EndedRoom() {
   const getPlayerStatusText = (status: Player['status']) => {
     switch (status) {
       case 'ALIVE':
-        return 'Vivant';
+        return t('ended_room.status.alive');
       case 'KILLED':
-        return 'Éliminé';
+        return t('ended_room.status.killed');
       case 'SPECTATING':
-        return 'Spectateur';
+        return t('ended_room.status.spectator');
       default:
         return status;
     }
@@ -102,12 +104,14 @@ export function EndedRoom() {
           {/* Winner Section */}
           {room.data?.winner && (
             <View style={styles.winnerSection}>
-              <Text style={styles.winnerTitle}>🏆 Vainqueur</Text>
+              <Text style={styles.winnerTitle}>{t('ended_room.winner')}</Text>
               <View style={styles.winnerCard}>
                 <Avatar avatarId={room.data.winner.avatar} size={100} />
                 <View style={styles.winnerInfo}>
                   <Text style={styles.winnerName}>{room.data.winner.name}</Text>
-                  <Text style={styles.winnerSubtitle}>Félicitations !</Text>
+                  <Text style={styles.winnerSubtitle}>
+                    {t('ended_room.congratulations')}
+                  </Text>
                 </View>
               </View>
             </View>
@@ -115,26 +119,30 @@ export function EndedRoom() {
 
           {/* Game Summary */}
           <View style={styles.summarySection}>
-            <Text style={styles.sectionTitle}>Résumé de la partie</Text>
+            <Text style={styles.sectionTitle}>{t('ended_room.summary')}</Text>
             <View style={styles.summaryGrid}>
               <View style={styles.summaryCard}>
                 <Text style={styles.summaryNumber}>
                   {room.data?.players.length}
                 </Text>
-                <Text style={styles.summaryLabel}>Joueurs</Text>
+                <Text style={styles.summaryLabel}>
+                  {t('ended_room.players')}
+                </Text>
               </View>
               <View style={styles.summaryCard}>
                 <Text style={styles.summaryNumber}>
                   {room.data?.missions.length}
                 </Text>
-                <Text style={styles.summaryLabel}>Missions</Text>
+                <Text style={styles.summaryLabel}>
+                  {t('ended_room.missions')}
+                </Text>
               </View>
             </View>
           </View>
 
           {/* Players Final Status */}
           <View style={styles.playersSection}>
-            <Text style={styles.sectionTitle}>Classement final</Text>
+            <Text style={styles.sectionTitle}>{t('ended_room.ranking')}</Text>
             <View style={styles.playersContainer}>
               {sortedPlayers.map((player: Player, index: number) => (
                 <View key={player.id} style={styles.playerCard}>
@@ -149,7 +157,7 @@ export function EndedRoom() {
                         <Text style={styles.winnerBadge}>👑</Text>
                       )}
                       {player.id === session.data?.id && (
-                        <Text style={styles.youBadge}>Vous</Text>
+                        <Text style={styles.youBadge}>{t('common.you')}</Text>
                       )}
                     </View>
                     <Text
@@ -173,7 +181,7 @@ export function EndedRoom() {
         >
           <Button
             color="primary"
-            text="Nouvelle partie"
+            text={t('ended_room.new_game')}
             onPress={handleLeaveRoom}
             isLoading={leaveRoom.isPending}
           />

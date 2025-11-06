@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
@@ -31,6 +32,7 @@ export function InGameRoom() {
   const { handleError } = useErrorHandler();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const handleRefresh = () => {
     session.refetch();
@@ -86,7 +88,7 @@ export function InGameRoom() {
           }
         >
           <Header
-            title="Survivre ou mourir"
+            title={t('in_game.title')}
             rightAction={{
               icon: SettingsIcon,
               onPress: () => router.push(`/room/${roomId}/in-game/settings`),

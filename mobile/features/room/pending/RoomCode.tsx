@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import * as Clipboard from 'expo-clipboard';
 import { Image } from 'expo-image';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -14,27 +15,28 @@ interface RoomCodeProps {
 
 export function RoomCode({ roomCode }: RoomCodeProps) {
   const room = useGetRoom(roomCode);
+  const { t } = useTranslation();
 
   const getPlayerCount = () => {
     if (room.data?.players.length === 1) {
-      return `${room.data?.players.length} joueur`;
+      return `${room.data?.players.length} ${t('common.player')}`;
     }
 
-    return `${room.data?.players.length} joueurs`;
+    return `${room.data?.players.length} ${t('common.players')}`;
   };
 
   const getMissionCount = () => {
     if (room.data?.missions.length === 1) {
-      return `${room.data?.missions.length} mission`;
+      return `${room.data?.missions.length} ${t('common.mission')}`;
     }
-    return `${room.data?.missions.length} missions`;
+    return `${room.data?.missions.length} ${t('common.missions')}`;
   };
 
   const handleRoomCodePress = async () => {
     await Clipboard.setStringAsync(roomCode);
     Alert.alert(
-      'Code copié!',
-      `Le code "${roomCode}" a été copié dans le presse-papier.`,
+      t('pending_room.room_code.copied'),
+      t('pending_room.room_code.copied_message', { roomCode }),
     );
   };
 
@@ -52,7 +54,7 @@ export function RoomCode({ roomCode }: RoomCodeProps) {
         onPress={handleRoomCodePress}
       >
         <Text style={styles.roomCode}>
-          Le code pour rejoindre cette partie est {roomCode}.
+          {t('pending_room.room_code.info', { roomCode })}
         </Text>
       </Pressable>
       <View style={styles.statsContainer}>

@@ -1,0 +1,310 @@
+{
+  "common": {
+    "next": "Next",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "error": "Error",
+    "admin": "Admin",
+    "you": "You",
+    "player": "player",
+    "players": "players",
+    "mission": "mission",
+    "missions": "missions",
+    "unknown": "Unknown"
+  },
+  "home": {
+    "title": "KILLERPARTY",
+    "subtitle": "The assassination game between friends",
+    "greeting": "Hello,",
+    "settings": "Settings",
+    "start_game": "Start a game",
+    "start": "Start"
+  },
+  "onboarding": {
+    "choose_pseudo": {
+      "title": "Choose a username",
+      "label": "Username",
+      "next": "Next"
+    },
+    "choose_avatar": {
+      "title": "Choose an avatar",
+      "next": "Next"
+    },
+    "profile_ready": {
+      "title": "Start playing",
+      "subtitle": "Your profile is ready!",
+      "action": "Let's go!"
+    },
+    "how_to_play": {
+      "title": "How to play?",
+      "done": "Done",
+      "lets_go": "Let's go!",
+      "next": "Next",
+      "steps": {
+        "multiplayer": {
+          "title": "Multiplayer game",
+          "description": "Killerparty is a social multiplayer game. You play in real-time with your friends."
+        },
+        "target_and_mission": {
+          "title": "Target and mission",
+          "description": "At the start of a game, you'll receive another player's name and a mission. Keep this information secret!"
+        },
+        "missions": {
+          "title": "Missions",
+          "description": "Depending on the chosen game mode, missions will be created by the game master or by the players.\n They will then be randomly distributed among the players."
+        },
+        "eliminate_target": {
+          "title": "Eliminate your target",
+          "description": "To eliminate your target, you must make them complete the mission assigned to you (e.g., give a high-five...). Your target must not realize it's a mission!"
+        },
+        "elimination": {
+          "title": "Elimination",
+          "description": "Once your target has completed the mission without noticing, validate the elimination.\n You will inherit their target and mission!"
+        },
+        "be_vigilant": {
+          "title": "Stay vigilant",
+          "description": "While you're hunting, someone is hunting you too! Stay alert and be wary of suspicious behavior from your friends."
+        },
+        "victory": {
+          "title": "Victory",
+          "description": "The last player alive wins the game! Points will also be awarded to each player based on their performance."
+        }
+      }
+    }
+  },
+  "room_choice": {
+    "title": "Choose a game",
+    "subtitle": "Create a new game or join an existing one",
+    "create_room": "Create a game",
+    "join_room": "Join a game"
+  },
+  "create_room": {
+    "title": "Choose game mode",
+    "create_button": "Create game",
+    "game_master": {
+      "title": "Game Master",
+      "description": "A single player (the game master) creates all missions for all players. Ideal for coordinated and themed missions.",
+      "advantage": "✓ Perfect for large parties"
+    },
+    "free_for_all": {
+      "title": "Free For All",
+      "description": "Each player creates their own missions which are then randomly distributed among players. More autonomy and creativity for all participants.",
+      "advantage": "✓ Ideal for small groups"
+    }
+  },
+  "join_room": {
+    "title": "Join a game",
+    "code_label": "Game code",
+    "join_button": "Join game"
+  },
+  "settings": {
+    "title": "Settings",
+    "your_info": "Your information",
+    "language": "Language",
+    "language_description": "Choose the app language",
+    "edit_avatar": "Edit your avatar",
+    "update": "Update",
+    "delete_profile": "Delete my profile",
+    "review_tutorial": "Review tutorial",
+    "choose_avatar": "Choose an avatar",
+    "delete_confirm": {
+      "title": "Delete my profile",
+      "message": "Are you sure you want to delete your profile? This action is irreversible.",
+      "cancel": "Cancel",
+      "confirm": "Delete my profile"
+    }
+  },
+  "pending_room": {
+    "title": "Waiting for players",
+    "room_code": {
+      "info": "The code to join this game is {{roomCode}}.",
+      "copied": "Code copied!",
+      "copied_message": "The code \"{{roomCode}}\" has been copied to clipboard."
+    },
+    "players": {
+      "title": "Players in the game",
+      "description": "List of all players in the game",
+      "has_mission": "Has written at least one mission",
+      "no_mission": "Hasn't written a mission yet",
+      "ready": "Ready",
+      "not_ready": "Not ready"
+    },
+    "missions": {
+      "title": "Manage my missions",
+      "game_master_title": "Manage game missions",
+      "add_new": "Create a new mission",
+      "add_new_description": "New missions to add to the game.",
+      "add_button": "Add mission",
+      "count": "{{count}} mission",
+      "count_plural": "{{count}} missions",
+      "empty": "No missions in the game",
+      "error": {
+        "title": "Error",
+        "message": "Unable to load missions. Please try again.",
+        "empty_mission": "Please enter mission content"
+      },
+      "loading": "Loading missions...",
+      "not_found": {
+        "title": "Game not found",
+        "message": "This game does not exist."
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "your_info": "Your information",
+      "edit_avatar": "Edit your avatar",
+      "save": "Save",
+      "leave_game": "Leave current game",
+      "admin": "👑 Administration",
+      "player_management": "Player management",
+      "player_management_desc": "Kick unwanted players from the game.",
+      "mission_added": "Mission added",
+      "no_mission": "No mission",
+      "kicking": "Kicking...",
+      "kick": "Kick",
+      "choose_avatar": "Choose an avatar",
+      "leave_confirm": {
+        "title": "You are about to leave the game",
+        "message": "This action will remove your character from the game. If the game has already started, you won't be able to return. Are you sure?",
+        "cancel": "Cancel",
+        "confirm": "Leave game"
+      },
+      "kick_confirm": {
+        "title": "Kick player",
+        "message": "Are you sure you want to kick {{playerName}} from the game? This action is irreversible.",
+        "cancel": "Cancel",
+        "confirm": "Kick"
+      }
+    }
+  },
+  "in_game": {
+    "title": "Survive or die",
+    "mission_view": {
+      "your_target": "Your target is ",
+      "mission_label": "Mission your target must complete:",
+      "warning": "Warning! You are also someone else's target. Stay vigilant and be wary of other players!",
+      "switch_mission": {
+        "title": "Change mission",
+        "info": "You can only change mission once per target.",
+        "penalty": "By changing mission, you will only earn 5 points instead of 10 points for this elimination.",
+        "current_mission": "Current mission:",
+        "confirm": "Do you really want to change mission?",
+        "button": "Confirm",
+        "already_switched": "You have already changed mission for this target.",
+        "already_switched_message": "You can only change mission once per target."
+      }
+    },
+    "request_kill": {
+      "button": "Eliminate my target",
+      "title": "Eliminate your target",
+      "message": "By confirming, a notification will be sent to {{targetName}} who must approve their elimination.",
+      "sending": "Sending...",
+      "send": "Send notification"
+    },
+    "guess_killer": {
+      "button": "I suspect someone!",
+      "title": "Which player do you suspect?",
+      "info": "You have the possibility to suspect a player of being your killer.",
+      "warning": "If you are right, they will be eliminated. If you are wrong, you will be eliminated!",
+      "sending": "Sending...",
+      "confirm": "Confirm my choice"
+    },
+    "game_stats": {
+      "alive": "💚 Players alive ({{count}})",
+      "alive_description": "These players are still in the game trying to survive",
+      "killed": "💀 Eliminated players ({{count}})",
+      "killed_description": "These players have been eliminated and can no longer play",
+      "status": {
+        "alive": "Alive",
+        "killed": "Eliminated",
+        "spectator": "Spectator"
+      }
+    },
+    "dying_view": {
+      "title": "Elimination in progress",
+      "subtitle": "You are targeted by another player!",
+      "description": "Another player claims to have eliminated you. You must confirm or contest this elimination.",
+      "confirm_death": "Confirm my death",
+      "contest": "Contest elimination",
+      "confirm_modal": {
+        "title": "Confirm your elimination",
+        "message": "Are you sure you want to confirm your elimination? This action is irreversible and you will no longer be able to participate in this game.",
+        "confirming": "Confirming...",
+        "confirm": "Confirm"
+      }
+    },
+    "dead_view": {
+      "title": "Game over for you!",
+      "message": "You are dead.",
+      "info_title": "What to do now?",
+      "info_text": "You can stay to watch the end of the game or leave permanently",
+      "game_ended": "🎉 The game is over! Check the results.",
+      "leave_button": "Leave game"
+    },
+    "spectating_view": {
+      "title": "Spectator Mode",
+      "game_master_title": "You are the game master",
+      "game_master_description": "As game master, you can observe the game in real-time. Players don't know you're watching them.",
+      "victory_condition_title": "🏆 Victory condition",
+      "victory_condition_description": "The game ends when only one player remains alive, who will be declared the winner."
+    },
+    "settings": {
+      "title": "Settings",
+      "room_info": "Game information",
+      "room_name": "Game name:",
+      "room_code": "Game code:",
+      "status": "Status:",
+      "status_in_game": "In progress",
+      "status_pending": "Pending",
+      "players_count": "Players:",
+      "admin": "Administration",
+      "player_management": "Player management",
+      "player_management_desc": "Kick inactive players who are no longer participating in the game.",
+      "player_alive": "🟢 Alive",
+      "player_killed": "🔴 Eliminated",
+      "kicking": "Kicking...",
+      "kick": "Kick",
+      "review_tutorial": "Review tutorial",
+      "leave_game": "Leave game"
+    }
+  },
+  "ended_room": {
+    "winner": "🏆 Winner",
+    "congratulations": "Congratulations!",
+    "summary": "Game summary",
+    "players": "Players",
+    "missions": "Missions",
+    "ranking": "Final ranking",
+    "new_game": "New game",
+    "status": {
+      "alive": "Alive",
+      "killed": "Eliminated",
+      "spectator": "Spectator"
+    }
+  },
+  "error_state": {
+    "title": "Game unavailable",
+    "message": "Unable to load the game. Please try again.",
+    "action": "Create or join another game"
+  },
+  "errors": {
+    "server_error": "An error occurred while processing your request.",
+    "forbidden": "You do not have the necessary permissions to perform this action.",
+    "room_not_found": "The game you are trying to join does not exist.",
+    "expired_token": "Your session has expired.",
+    "invalid_token": "Failed to retrieve your session.",
+    "no_token": "You cannot access this page without a session.",
+    "player_name_too_short": "Your username is too short.",
+    "mission_too_short": "Mission is too short.",
+    "cannot_start_game": "You cannot start a new game because the conditions are not met.",
+    "player_name_exists": "This username is already in use.",
+    "game_already_started": "This game has already started.",
+    "not_authorized_to_create": "You are not authorized to create a game.",
+    "mission_already_switched": "You have already changed mission for this target.",
+    "player_name_too_long": "Your username is too long."
+  }
+}

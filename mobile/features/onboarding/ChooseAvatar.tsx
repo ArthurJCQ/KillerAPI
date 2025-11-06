@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
@@ -38,6 +39,7 @@ export function ChooseAvatar() {
   const insets = useSafeAreaInsets();
   const player = usePlayerStore(selectPlayer);
   const updatePlayer = usePlayerStore(selectUpdatePlayer);
+  const { t } = useTranslation();
 
   const handleUpdateAvatar = (avatarId: string) => {
     impactAsync(ImpactFeedbackStyle.Light);
@@ -52,7 +54,7 @@ export function ChooseAvatar() {
   return (
     <View style={styles.content}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Header title="Choisir un avatar" showBackButton />
+        <Header title={t('onboarding.choose_avatar.title')} showBackButton />
         <ProgressIndicator currentStep={0} totalSteps={3} />
         <View style={styles.view}>
           <View style={styles.avatarGrid}>
@@ -85,7 +87,7 @@ export function ChooseAvatar() {
         <Button
           color="primary"
           onPress={handleContinue}
-          text="Suivant"
+          text={t('onboarding.choose_avatar.next')}
           customStyle={{ marginBottom: insets.bottom }}
         />
       </View>

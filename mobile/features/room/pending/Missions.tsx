@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -40,13 +41,17 @@ export function Missions() {
   const createMission = useCreateMission();
   const deleteMission = useDeleteMission();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
   useEffect(function autoFocus() {
     textInputRef.current?.focus();
   }, []);
 
   const handleCreateMission = () => {
     if (!newMissionContent.trim()) {
-      return Alert.alert('Erreur', 'Veuillez saisir le contenu de la mission');
+      return Alert.alert(
+        t('common.error'),
+        t('pending_room.missions.error.empty_mission'),
+      );
     }
 
     trackEvent.track('Mission Created', {
@@ -77,13 +82,13 @@ export function Missions() {
     return (
       <View style={styles.container}>
         <Header
-          title="Erreur"
+          title={t('pending_room.missions.error.title')}
           showBackButton
           onBackPress={() => router.back()}
         />
         <View style={styles.errorContainer}>
           <Text style={styles.errorText}>
-            Impossible de charger les missions. Veuillez réessayer.
+            {t('pending_room.missions.error.message')}
           </Text>
         </View>
       </View>
@@ -95,13 +100,15 @@ export function Missions() {
     return (
       <View style={styles.container}>
         <Header
-          title="Chargement..."
+          title={t('common.loading')}
           showBackButton
           onBackPress={() => router.back()}
         />
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={COLORS.buttonPrimaryColor} />
-          <Text style={styles.loadingText}>Chargement des missions...</Text>
+          <Text style={styles.loadingText}>
+            {t('pending_room.missions.loading')}
+          </Text>
         </View>
       </View>
     );
@@ -112,12 +119,14 @@ export function Missions() {
     return (
       <View style={styles.container}>
         <Header
-          title="Partie introuvable"
+          title={t('pending_room.missions.not_found.title')}
           showBackButton
           onBackPress={() => router.back()}
         />
         <View style={styles.errorContainer}>
-          <Text style={styles.errorText}>Cette partie n&apos;existe pas.</Text>
+          <Text style={styles.errorText}>
+            {t('pending_room.missions.not_found.message')}
+          </Text>
         </View>
       </View>
     );
@@ -126,7 +135,7 @@ export function Missions() {
   return (
     <View style={styles.container}>
       <Header
-        title="Gérer mes missions"
+        title={t('pending_room.missions.title')}
         showBackButton
         onBackPress={() => router.back()}
       />
@@ -138,9 +147,11 @@ export function Missions() {
         <FadeInView style={styles.content}>
           {/* Create New Mission Section */}
           <View style={styles.createMissionSection}>
-            <Text style={styles.sectionTitle}>Créer une nouvelle mission</Text>
+            <Text style={styles.sectionTitle}>
+              {t('pending_room.missions.add_new')}
+            </Text>
             <Text style={styles.sectionDescription}>
-              Nouvelles missions à ajouter à la partie.
+              {t('pending_room.missions.add_new_description')}
             </Text>
 
             <View style={styles.inputContainer}>
@@ -162,7 +173,7 @@ export function Missions() {
             <Button
               color="primary"
               onPress={handleCreateMission}
-              text="Ajouter une mission"
+              text={t('pending_room.missions.add_button')}
               disabled={!newMissionContent.trim() || createMission.isPending}
               isLoading={createMission.isPending}
             />
@@ -172,14 +183,18 @@ export function Missions() {
           <View style={styles.missionsListSection}>
             <Text style={styles.sectionTitle}>
               {session?.authoredMissions?.length === 1
-                ? `${session?.authoredMissions?.length} mission`
-                : `${session?.authoredMissions?.length} missions`}
+                ? t('pending_room.missions.count', {
+                    count: session?.authoredMissions?.length,
+                  })
+                : t('pending_room.missions.count_plural', {
+                    count: session?.authoredMissions?.length,
+                  })}
             </Text>
 
             {session?.authoredMissions?.length === 0 ? (
               <View style={styles.emptyStateContainer}>
                 <Text style={styles.emptyStateText}>
-                  Aucune mission dans la partie
+                  {t('pending_room.missions.empty')}
                 </Text>
               </View>
             ) : (
@@ -212,7 +227,7 @@ export function Missions() {
       </ScrollView>
       <Button
         color="secondary"
-        text="Revoir le tutoriel"
+        text={t('settings.review_tutorial')}
         onPress={() => {
           trackEvent.track('Tutorial Reopened', {
             from: 'pending_missions',

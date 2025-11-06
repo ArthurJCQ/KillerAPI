@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   View,
@@ -14,6 +15,7 @@ import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
+import { LanguageSelector } from '@/shared/components/LanguageSelector';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
@@ -31,6 +33,7 @@ export function Settings() {
   const room = useGetRoom(roomId);
   const leaveRoom = useLeaveRoom();
   const kickPlayer = useKickPlayer();
+  const { t } = useTranslation();
 
   const handleLeaveRoom = () => {
     trackEvent.track('Room Left', { from: 'in_game_settings' });
@@ -92,7 +95,11 @@ export function Settings() {
 
   return (
     <View style={styles.container}>
-      <Header title="Paramètres" showBackButton onBackPress={handleGoBack} />
+      <Header
+        title={t('in_game.settings.title')}
+        showBackButton
+        onBackPress={handleGoBack}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -106,45 +113,24 @@ export function Settings() {
         }
       >
         <FadeInView style={styles.content}>
+          <LanguageSelector />
           {/* Room Information */}
-          <View style={styles.infoSection}>
-            <Text style={styles.sectionTitle}>Informations de la partie</Text>
-            <View style={styles.infoCard}>
-              <View style={styles.infoRow}>
-                <Text style={styles.infoLabel}>Nom de la partie :</Text>
-                <Text style={styles.infoValue}>{room.data?.name}</Text>
-              </View>
-              <View style={styles.infoRow}>
-                <Text style={styles.infoLabel}>Code de la partie :</Text>
-                <Text style={styles.infoValue}>{room.data?.id}</Text>
-              </View>
-              <View style={styles.infoRow}>
-                <Text style={styles.infoLabel}>Statut :</Text>
-                <Text style={[styles.infoValue, styles.statusValue]}>
-                  {room.data?.status === 'IN_GAME' ? 'En cours' : 'En attente'}
-                </Text>
-              </View>
-              <View style={styles.infoRow}>
-                <Text style={styles.infoLabel}>Joueurs :</Text>
-                <Text style={styles.infoValue}>
-                  {room.data?.players.length}
-                </Text>
-              </View>
-            </View>
-          </View>
 
           {/* Admin Section - Kick AFK Players */}
           {isAdmin && kickablePlayer.length > 0 && (
             <View style={styles.adminSection}>
-              <Text style={styles.sectionTitle}>Administration</Text>
+              <Text style={styles.sectionTitle}>
+                {t('in_game.settings.admin')}
+              </Text>
               <View style={styles.adminCard}>
                 <View style={styles.adminHeader}>
-                  <Text style={styles.adminTitle}>Gestion des joueurs</Text>
+                  <Text style={styles.adminTitle}>
+                    {t('in_game.settings.player_management')}
+                  </Text>
                 </View>
 
                 <Text style={styles.adminDescription}>
-                  Excluez les joueurs inactifs qui ne participent plus à la
-                  partie.
+                  {t('in_game.settings.player_management_desc')}
                 </Text>
 
                 <View style={styles.playersSection}>
@@ -155,8 +141,8 @@ export function Settings() {
                         <Text style={styles.playerName}>{player.name}</Text>
                         <Text style={styles.playerStatus}>
                           {player.status === 'ALIVE'
-                            ? '🟢 En vie'
-                            : '🔴 Éliminé'}
+                            ? t('in_game.settings.player_alive')
+                            : t('in_game.settings.player_killed')}
                         </Text>
                       </View>
                       <TouchableOpacity
@@ -165,7 +151,9 @@ export function Settings() {
                         disabled={kickPlayer.isPending}
                       >
                         <Text style={styles.kickButtonText}>
-                          {kickPlayer.isPending ? 'Exclusion...' : 'Exclure'}
+                          {kickPlayer.isPending
+                            ? t('in_game.settings.kicking')
+                            : t('in_game.settings.kick')}
                         </Text>
                       </TouchableOpacity>
                     </View>
@@ -178,7 +166,7 @@ export function Settings() {
           <View style={{ gap: 12 }}>
             <Button
               color="secondary"
-              text="Revoir le tutoriel"
+              text={t('in_game.settings.review_tutorial')}
               onPress={() => {
                 trackEvent.track('Tutorial Reopened', {
                   from: 'in_game_settings',
@@ -189,7 +177,7 @@ export function Settings() {
             />
             <Button
               color="destructive"
-              text="Quitter la partie"
+              text={t('in_game.settings.leave_game')}
               onPress={confirmLeaveRoom}
               isLoading={leaveRoom.isPending}
             />
@@ -217,45 +205,11 @@ const styles = StyleSheet.create({
     gap: 20,
   },
 
-  // Info Section
-  infoSection: {
-    marginTop: 10,
-  },
   sectionTitle: {
     fontSize: 20,
     fontWeight: '700',
     color: COLORS.textPrimaryColor,
     marginBottom: 16,
-  },
-  infoCard: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    borderRadius: 20,
-    padding: 20,
-    shadowColor: COLORS.shadowColor,
-    shadowOffset: { width: 2, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-  },
-  infoRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.inputBorderColor,
-  },
-  infoLabel: {
-    fontSize: 16,
-    color: COLORS.textSecondaryColor,
-    fontWeight: '500',
-  },
-  infoValue: {
-    fontSize: 16,
-    color: COLORS.textPrimaryColor,
-    fontWeight: '600',
-  },
-  statusValue: {
-    color: COLORS.buttonPrimaryColor,
   },
 
   // Admin Section

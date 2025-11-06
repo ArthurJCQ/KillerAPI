@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useState } from 'react';
 import {
   FlatList,
@@ -24,10 +25,11 @@ interface GuessKillerProps {
 }
 
 export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
-  const guessKiller = useGuessKiller();
+  const guess_killer = useGuessKiller();
   const { handleError } = useErrorHandler();
   const [showGuessModal, setShowGuessModal] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
+  const { t } = useTranslation();
 
   const handleShowGuessModal = () => {
     setShowGuessModal(true);
@@ -43,7 +45,7 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
     trackEvent.track('Killer Guessed', {
       guessedPlayerName: selectedPlayer.name,
     });
-    guessKiller.mutate(
+    guess_killer.mutate(
       {
         playerId: session.id,
         guessedPlayerId: selectedPlayer.id,
@@ -73,7 +75,7 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
       <Button
         color="secondary"
         onPress={handleShowGuessModal}
-        text="Je suspecte quelqu'un !"
+        text={t('in_game.guess_killer.button')}
         customStyle={[styles.bottomActions]}
       />
 
@@ -102,19 +104,16 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
               <Text style={styles.closeButtonText}>✕</Text>
             </TouchableOpacity>
 
-            <Text style={styles.modalTitle}>Quel joueur suspectez-vous ?</Text>
-
-            <Text style={styles.modalMessage}>
-              Vous avez la possibilité de{' '}
-              <Text style={styles.highlightText}>suspecter un joueur</Text> de
-              vous avoir comme <Text style={styles.highlightText}>tueur</Text>.
+            <Text style={styles.modalTitle}>
+              {t('in_game.guess_killer.title')}
             </Text>
 
             <Text style={styles.modalMessage}>
-              Si vous avez raison, il sera{' '}
-              <Text style={styles.highlightText}>éliminé</Text>. Si vous vous
-              trompez, c'est vous qui serez{' '}
-              <Text style={styles.highlightText}>éliminé</Text>!
+              {t('in_game.guess_killer.info')}
+            </Text>
+
+            <Text style={styles.modalMessage}>
+              {t('in_game.guess_killer.warning')}
             </Text>
 
             {/* Players List */}
@@ -147,16 +146,16 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
                 style={[
                   styles.modalButton,
                   styles.confirmButton,
-                  (!selectedPlayer || guessKiller.isPending) &&
+                  (!selectedPlayer || guess_killer.isPending) &&
                     styles.disabledButton,
                 ]}
                 onPress={handleConfirmGuess}
-                disabled={!selectedPlayer || guessKiller.isPending}
+                disabled={!selectedPlayer || guess_killer.isPending}
               >
                 <Text style={styles.confirmButtonText}>
-                  {guessKiller.isPending
-                    ? 'Envoi en cours...'
-                    : 'Confirmer mon choix'}
+                  {guess_killer.isPending
+                    ? t('in_game.guess_killer.sending')
+                    : t('in_game.guess_killer.confirm')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -214,13 +213,8 @@ const styles = StyleSheet.create({
   modalMessage: {
     fontSize: 16,
     color: COLORS.textPrimaryColor,
-
     marginBottom: 20,
     lineHeight: 22,
-  },
-  highlightText: {
-    color: COLORS.buttonPrimaryColor,
-    fontWeight: '700',
   },
   playersList: {
     maxHeight: 300,

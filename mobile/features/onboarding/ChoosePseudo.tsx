@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
 import { createRef } from 'react';
@@ -34,6 +35,7 @@ export function ChoosePseudo() {
   const insets = useSafeAreaInsets();
   const createPlayer = useCreatePlayer();
   const { handleError } = useErrorHandler();
+  const { t } = useTranslation();
 
   const handleContinue = () => {
     trackEvent.track('Onboarding Pseudo Selected', { pseudo: player?.name });
@@ -54,7 +56,7 @@ export function ChoosePseudo() {
   return (
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={[styles.scrollViewContent]}>
-        <Header title="Choisir un pseudo" showBackButton />
+        <Header title={t('onboarding.choose_pseudo.title')} showBackButton />
         <ProgressIndicator currentStep={1} totalSteps={3} />
         <TouchableWithoutFeedback onPress={() => inputRef.current?.blur()}>
           <View style={[styles.view]}>
@@ -64,7 +66,7 @@ export function ChoosePseudo() {
               size={220}
             />
             <Input
-              label="Pseudo"
+              label={t('onboarding.choose_pseudo.label')}
               value={player?.name ?? ''}
               setValue={(name) => updatePlayer({ name })}
               autoFocus={false}
@@ -78,7 +80,7 @@ export function ChoosePseudo() {
           disabled={!player?.name || createPlayer.isPending}
           color="primary"
           onPress={handleCreatePlayer}
-          text="Suivant"
+          text={t('onboarding.choose_pseudo.next')}
           customStyle={{ marginBottom: insets.bottom }}
           isLoading={createPlayer.isPending}
         />

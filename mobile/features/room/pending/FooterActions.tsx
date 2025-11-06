@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,13 +15,14 @@ interface FooterActionsProps {
 export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const getManageMissionsButtonText = () => {
     if (isGameMastered) {
-      return 'Gérer les missions de la partie';
+      return t('pending_room.missions.game_master_title');
     }
 
-    return 'Gérer mes missions';
+    return t('pending_room.missions.title');
   };
 
   return (

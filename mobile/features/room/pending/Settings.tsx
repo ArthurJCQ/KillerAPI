@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -18,6 +19,7 @@ import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
+import { LanguageSelector } from '@/shared/components/LanguageSelector';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
@@ -37,6 +39,7 @@ export function PendingRoomSettings() {
   const leaveRoom = useLeaveRoom();
   const updatePlayer = useUpdatePlayer();
   const kickPlayer = useKickPlayer();
+  const { t } = useTranslation();
 
   const [playerName, setPlayerName] = useState(session.data?.name || '');
   const [selectedAvatar, setSelectedAvatar] = useState(
@@ -77,15 +80,15 @@ export function PendingRoomSettings() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      'Vous êtes sur le point de quitter la partie',
-      'Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?',
+      t('pending_room.settings.leave_confirm.title'),
+      t('pending_room.settings.leave_confirm.message'),
       [
         {
-          text: 'Annuler',
+          text: t('pending_room.settings.leave_confirm.cancel'),
           style: 'cancel',
         },
         {
-          text: 'Quitter la partie',
+          text: t('pending_room.settings.leave_confirm.confirm'),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -100,15 +103,17 @@ export function PendingRoomSettings() {
 
   const handleKickPlayer = (playerId: number, playerNameToKick: string) => {
     Alert.alert(
-      'Exclure le joueur',
-      `Êtes-vous sûr de vouloir exclure ${playerNameToKick} de la partie ? Cette action est irréversible.`,
+      t('pending_room.settings.kick_confirm.title'),
+      t('pending_room.settings.kick_confirm.message', {
+        playerName: playerNameToKick,
+      }),
       [
         {
-          text: 'Annuler',
+          text: t('pending_room.settings.kick_confirm.cancel'),
           style: 'cancel',
         },
         {
-          text: 'Exclure',
+          text: t('pending_room.settings.kick_confirm.confirm'),
           style: 'destructive',
           onPress: () => {
             trackEvent.track('Player Kicked', {
@@ -133,14 +138,21 @@ export function PendingRoomSettings() {
   return (
     <>
       <View style={styles.container}>
-        <Header title="Paramètres" showBackButton onBackPress={handleClose} />
+        <Header
+          title={t('pending_room.settings.title')}
+          showBackButton
+          onBackPress={handleClose}
+        />
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollViewContent}
           showsVerticalScrollIndicator={false}
         >
           <FadeInView style={styles.content}>
-            <Text style={styles.sectionTitle}>👤 Vos informations</Text>
+            <LanguageSelector />
+            <Text style={styles.sectionTitle}>
+              {t('pending_room.settings.your_info')}
+            </Text>
             <View style={styles.playerCard}>
               <View style={styles.playerInfo}>
                 <TouchableOpacity
@@ -154,7 +166,7 @@ export function PendingRoomSettings() {
                     />
                   )}
                   <Text style={styles.editAvatarText}>
-                    Modifier votre avatar
+                    {t('pending_room.settings.edit_avatar')}
                   </Text>
                 </TouchableOpacity>
 
@@ -168,14 +180,14 @@ export function PendingRoomSettings() {
                   <View style={styles.nameEditButtons}>
                     <Button
                       color="primary"
-                      text="Sauvegarder"
+                      text={t('pending_room.settings.save')}
                       onPress={handleUpdateName}
                       isLoading={updatePlayer.isPending}
                       disabled={updatePlayer.isPending}
                     />
                     <Button
                       color="destructive"
-                      text="Quitter la partie en cours"
+                      text={t('pending_room.settings.leave_game')}
                       onPress={confirmLeaveRoom}
                       isLoading={leaveRoom.isPending}
                     />
@@ -187,15 +199,19 @@ export function PendingRoomSettings() {
             {/* Admin Section - Kick Players */}
             {isAdmin && kickablePlayer.length > 0 && (
               <View style={styles.adminSection}>
-                <Text style={styles.sectionTitle}>👑 Administration</Text>
+                <Text style={styles.sectionTitle}>
+                  {t('pending_room.settings.admin')}
+                </Text>
 
                 <View style={styles.adminCard}>
                   <View style={styles.adminHeader}>
-                    <Text style={styles.adminTitle}>Gestion des joueurs</Text>
+                    <Text style={styles.adminTitle}>
+                      {t('pending_room.settings.player_management')}
+                    </Text>
                   </View>
 
                   <Text style={styles.adminDescription}>
-                    Excluez les joueurs indésirables de la partie.
+                    {t('pending_room.settings.player_management_desc')}
                   </Text>
 
                   <View style={styles.playersSection}>
@@ -208,8 +224,8 @@ export function PendingRoomSettings() {
                           </Text>
                           <Text style={styles.playerStatus}>
                             {player.hasAtLeastOneMission
-                              ? 'Mission ajoutée'
-                              : 'Pas de mission'}
+                              ? t('pending_room.settings.mission_added')
+                              : t('pending_room.settings.no_mission')}
                           </Text>
                         </View>
                         <TouchableOpacity
@@ -220,7 +236,9 @@ export function PendingRoomSettings() {
                           disabled={kickPlayer.isPending}
                         >
                           <Text style={styles.kickButtonText}>
-                            {kickPlayer.isPending ? 'Exclusion...' : 'Exclure'}
+                            {kickPlayer.isPending
+                              ? t('pending_room.settings.kicking')
+                              : t('pending_room.settings.kick')}
                           </Text>
                         </TouchableOpacity>
                       </View>
@@ -243,7 +261,9 @@ export function PendingRoomSettings() {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Choisir un avatar</Text>
+              <Text style={styles.modalTitle}>
+                {t('pending_room.settings.choose_avatar')}
+              </Text>
               <TouchableOpacity
                 onPress={() => setShowAvatarModal(false)}
                 style={styles.modalCloseButton}

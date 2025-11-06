@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
@@ -21,6 +22,7 @@ import { Button } from '@/shared/components/Button';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
+import { LanguageSelector } from '@/shared/components/LanguageSelector';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
@@ -34,6 +36,7 @@ export function HomeSettings() {
   const { handleError } = useErrorHandler();
   const queryClient = useQueryClient();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
   const [playerName, setPlayerName] = useState(session.data?.name || '');
   const [selectedAvatar, setSelectedAvatar] = useState(
     session.data?.avatar || '',
@@ -74,15 +77,15 @@ export function HomeSettings() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      'Supprimer mon profil',
-      'Êtes-vous sûr de vouloir supprimer votre profil ? Cette action est irréversible.',
+      t('settings.delete_confirm.title'),
+      t('settings.delete_confirm.message'),
       [
         {
-          text: 'Annuler',
+          text: t('settings.delete_confirm.cancel'),
           style: 'cancel',
         },
         {
-          text: 'Supprimer mon profil',
+          text: t('settings.delete_confirm.confirm'),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -94,7 +97,7 @@ export function HomeSettings() {
     <>
       <View style={styles.container}>
         <Header
-          title="Paramètres"
+          title={t('settings.title')}
           showBackButton
           onBackPress={() => router.back()}
         />
@@ -104,7 +107,9 @@ export function HomeSettings() {
           showsVerticalScrollIndicator={false}
         >
           <FadeInView style={styles.content}>
-            <Text style={styles.sectionTitle}>Vos informations</Text>
+            <LanguageSelector />
+            {/* Player Info Section */}
+            <Text style={styles.sectionTitle}>{t('settings.your_info')}</Text>
             <View style={styles.playerCard}>
               <View style={styles.playerInfo}>
                 <TouchableOpacity
@@ -118,7 +123,7 @@ export function HomeSettings() {
                     />
                   )}
                   <Text style={styles.editAvatarText}>
-                    Modifier votre avatar
+                    {t('settings.edit_avatar')}
                   </Text>
                 </TouchableOpacity>
 
@@ -132,14 +137,14 @@ export function HomeSettings() {
                   <View style={styles.nameEditButtons}>
                     <Button
                       color="primary"
-                      text="Mettre à jour"
+                      text={t('settings.update')}
                       onPress={handleUpdateName}
                       isLoading={updatePlayer.isPending}
                       disabled={updatePlayer.isPending}
                     />
                     <Button
                       color="destructive"
-                      text="Supprimer mon profil"
+                      text={t('settings.delete_profile')}
                       onPress={confirmLeaveRoom}
                       customStyle={styles.leaveButton}
                     />
@@ -152,7 +157,7 @@ export function HomeSettings() {
 
         <Button
           color="secondary"
-          text="Revoir le tutoriel"
+          text={t('settings.review_tutorial')}
           onPress={() => {
             trackEvent.track('Tutorial Reopened', { from: 'home_settings' });
             router.push('/onboarding/how-to-play');
@@ -175,7 +180,9 @@ export function HomeSettings() {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Choisir un avatar</Text>
+              <Text style={styles.modalTitle}>
+                {t('settings.choose_avatar')}
+              </Text>
               <TouchableOpacity
                 onPress={() => setShowAvatarModal(false)}
                 style={styles.modalCloseButton}

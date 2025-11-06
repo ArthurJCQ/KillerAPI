@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import React, { useState } from 'react';
 import {
   View,
@@ -28,15 +29,16 @@ interface MissionViewProps {
 
 export function MissionView({ mission, targetPlayer }: MissionViewProps) {
   const [showSwitchModal, setShowSwitchModal] = useState(false);
-  const switchMission = useSwitchMission();
+  const switch_mission = useSwitchMission();
   const { handleError } = useErrorHandler();
   const session = useGetSession();
+  const { t } = useTranslation();
 
   const handleShowSwitchModal = () => {
     if (session.data?.missionSwitchUsed) {
       return Alert.alert(
-        'Vous avez déjà changé de mission pour cette cible.',
-        "Vous ne pouvez changer de mission qu'une seule fois par cible.",
+        t('in_game.mission_view.switch_mission.already_switched'),
+        t('in_game.mission_view.switch_mission.already_switched_message'),
         [{ text: 'OK', style: 'cancel' }],
       );
     }
@@ -53,7 +55,7 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
     trackEvent.track('Mission Switched', {
       oldMission: mission.content,
     });
-    switchMission.mutate(session.data.id, {
+    switch_mission.mutate(session.data.id, {
       onError: handleError,
       onSuccess: () => {
         setShowSwitchModal(false);
@@ -71,7 +73,9 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
             style={{ backgroundColor: 'transparent' }}
           />
           <View style={styles.targetPlayerInfo}>
-            <Text style={styles.headerSubtitle}>Votre cible est </Text>
+            <Text style={styles.headerSubtitle}>
+              {t('in_game.mission_view.your_target')}
+            </Text>
             <Text style={styles.targetPlayerName}>{targetPlayer.name}</Text>
           </View>
         </View>
@@ -79,7 +83,7 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
         {/* Mission Card */}
         <View style={styles.missionCard}>
           <Text style={styles.missionTitle}>
-            Mission que doit remplir votre cible :
+            {t('in_game.mission_view.mission_label')}
           </Text>
           <View style={styles.missionContentContainer}>
             <Text style={styles.missionContent}>{mission.content}</Text>
@@ -100,8 +104,7 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
         {/* Warning */}
         <View style={styles.warningContainer}>
           <Text style={styles.warningText}>
-            Attention ! Vous êtes aussi la cible de quelqu'un d'autre. Restez
-            vigilant et méfiez-vous des autres joueurs !
+            {t('in_game.mission_view.warning')}
           </Text>
         </View>
       </View>
@@ -131,44 +134,43 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
               <Text style={styles.closeButtonText}>✕</Text>
             </TouchableOpacity>
 
-            <Text style={styles.modalTitle}>Changer de mission</Text>
+            <Text style={styles.modalTitle}>
+              {t('in_game.mission_view.switch_mission.title')}
+            </Text>
 
             {/* Info Section */}
             <View style={styles.infoContainer}>
               <View style={styles.infoRow}>
                 <Text style={styles.infoText}>
-                  Vous ne pouvez changer de mission{' '}
-                  <Text style={styles.infoHighlight}>qu'une seule fois</Text>{' '}
-                  par cible.
+                  {t('in_game.mission_view.switch_mission.info')}
                 </Text>
               </View>
 
               <View style={styles.infoRow}>
                 <Text style={styles.infoText}>
-                  En changeant de mission, vous ne gagnerez plus que{' '}
-                  <Text style={styles.infoHighlight}>5 points</Text> au lieu de{' '}
-                  <Text style={styles.infoHighlight}>10 points</Text> pour cette
-                  elimination.
+                  {t('in_game.mission_view.switch_mission.penalty')}
                 </Text>
               </View>
             </View>
 
             {/* Current Mission Display */}
-            <View style={styles.currentMissionContainer}>
-              <Text style={styles.currentMissionLabel}>Mission actuelle :</Text>
-              <Text style={styles.currentMissionText}>{mission.content}</Text>
+            <View style={styles.current_missionContainer}>
+              <Text style={styles.current_missionLabel}>
+                {t('in_game.mission_view.switch_mission.current_mission')}
+              </Text>
+              <Text style={styles.current_missionText}>{mission.content}</Text>
             </View>
 
             <Text style={styles.modalMessage}>
-              Voulez-vous vraiment changer de mission ?
+              {t('in_game.mission_view.switch_mission.confirm')}
             </Text>
 
             <View style={styles.modalButtons}>
               <Button
-                text="Confirmer"
+                text={t('in_game.mission_view.switch_mission.button')}
                 onPress={handleConfirmSwitch}
                 color="secondary"
-                isLoading={switchMission.isPending}
+                isLoading={switch_mission.isPending}
               />
             </View>
           </TouchableOpacity>
@@ -325,24 +327,20 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimaryColor,
     lineHeight: 20,
   },
-  infoHighlight: {
-    fontWeight: '700',
-    color: COLORS.buttonPrimaryColor,
-  },
-  currentMissionContainer: {
+  current_missionContainer: {
     backgroundColor: COLORS.secondaryBackgroundColor,
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
   },
-  currentMissionLabel: {
+  current_missionLabel: {
     fontSize: 12,
     fontWeight: '600',
     color: COLORS.textSecondaryColor,
     marginBottom: 8,
     textTransform: 'uppercase',
   },
-  currentMissionText: {
+  current_missionText: {
     fontSize: 14,
     color: COLORS.textPrimaryColor,
     lineHeight: 20,

@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import {
@@ -22,6 +23,7 @@ export function Home() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const session = useGetSession();
+  const { t } = useTranslation();
 
   if (session.isPending) {
     return <LoadingState />;
@@ -53,10 +55,8 @@ export function Home() {
           {/* Main Content */}
           <View style={styles.mainContent}>
             <View style={styles.header}>
-              <Text style={styles.title}>KILLERPARTY</Text>
-              <Text style={styles.subtitle}>
-                Le jeu d'assassinat entre amis
-              </Text>
+              <Text style={styles.title}>{t('home.title')}</Text>
+              <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
               <Image
                 source={require('./images/home.png')}
                 style={styles.image}
@@ -69,7 +69,7 @@ export function Home() {
           <>
             <View style={styles.welcomeCard}>
               <View>
-                <Text style={styles.welcomeText}>Bonjour,</Text>
+                <Text style={styles.welcomeText}>{t('home.greeting')}</Text>
                 <Text style={styles.welcomeName}>{session.data.name}</Text>
               </View>
 
@@ -81,7 +81,7 @@ export function Home() {
                   });
                   router.push('/settings');
                 }}
-                text="Paramètres"
+                text={t('home.settings')}
                 IconComponent={SettingsIcon}
                 size="small"
                 customStyle={{ width: 'auto' }}
@@ -100,11 +100,15 @@ export function Home() {
                   trackEvent.track('Start Game Button Clicked');
                   router.push('/room-choice');
                 }}
-                text="Commencer une partie"
+                text={t('home.start_game')}
               />
             </>
           ) : (
-            <Button color="primary" onPress={handleStart} text="Commencer" />
+            <Button
+              color="primary"
+              onPress={handleStart}
+              text={t('home.start')}
+            />
           )}
         </View>
       </ScrollView>

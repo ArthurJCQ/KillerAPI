@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { View, StyleSheet, ScrollView, Text } from 'react-native';
@@ -19,6 +20,7 @@ export function ProfileReady() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const playerAvatar = AVATARS.find((avatar) => avatar.id === player?.avatar);
+  const { t } = useTranslation();
 
   return (
     <View style={styles.content}>
@@ -26,7 +28,7 @@ export function ProfileReady() {
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
       >
-        <Header title="Commencer à jouer" />
+        <Header title={t('onboarding.profile_ready.title')} />
         <ProgressIndicator currentStep={2} totalSteps={3} />
         <View style={styles.view}>
           <View style={styles.playerInfoContainer}>
@@ -34,7 +36,9 @@ export function ProfileReady() {
               <Image source={playerAvatar.source} style={styles.avatar} />
             )}
             <Text style={styles.playerName}>{player?.name}</Text>
-            <Text style={styles.playerSubtitle}>Votre profil est prêt !</Text>
+            <Text style={styles.playerSubtitle}>
+              {t('onboarding.profile_ready.subtitle')}
+            </Text>
           </View>
         </View>
 
@@ -45,7 +49,7 @@ export function ProfileReady() {
               trackEvent.track('Profile Ready Confirmed');
               router.push('/');
             }}
-            text="C'est parti !"
+            text={t('onboarding.profile_ready.action')}
           />
         </View>
       </ScrollView>

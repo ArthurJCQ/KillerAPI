@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
@@ -23,6 +24,7 @@ export function SpectatingView() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const session = useGetSession();
   const room = useGetRoom(roomId);
+  const { t } = useTranslation();
 
   const handleRefresh = () => {
     session.refetch();
@@ -44,7 +46,7 @@ export function SpectatingView() {
           }
         >
           <Header
-            title="Mode Spectateur"
+            title={t('in_game.spectating_view.title')}
             rightAction={{
               icon: SettingsIcon,
               onPress: () => router.push(`/room/${roomId}/in-game/settings`),
@@ -56,22 +58,21 @@ export function SpectatingView() {
               source={require('./images/admin.png')}
               style={styles.image}
             />
-            <Text style={styles.gameMasterTitle}>
-              Vous êtes le maître du jeu
+            <Text style={styles.game_master_title}>
+              {t('in_game.spectating_view.game_master_title')}
             </Text>
-            <Text style={styles.gameMasterDescription}>
-              En tant que maître de jeu, vous pouvez observer le déroulement de
-              la partie en temps réel. Les joueurs ne savent pas que vous les
-              observez.
+            <Text style={styles.game_master_description}>
+              {t('in_game.spectating_view.game_master_description')}
             </Text>
           </View>
 
           {/* End Game Condition */}
           <View style={styles.endGameCard}>
-            <Text style={styles.endGameTitle}>🏆 Condition de victoire</Text>
+            <Text style={styles.endGameTitle}>
+              {t('in_game.spectating_view.victory_condition_title')}
+            </Text>
             <Text style={styles.endGameDescription}>
-              La partie se termine quand il ne reste qu'un seul joueur vivant,
-              qui sera déclaré vainqueur.
+              {t('in_game.spectating_view.victory_condition_description')}
             </Text>
           </View>
 
@@ -110,14 +111,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     margin: 20,
   },
-  gameMasterTitle: {
+  game_master_title: {
     fontSize: 18,
     fontWeight: '700',
     color: COLORS.textPrimaryColor,
     marginBottom: 8,
     textAlign: 'center',
   },
-  gameMasterDescription: {
+  game_master_description: {
     fontSize: 14,
     color: COLORS.textSecondaryColor,
     lineHeight: 20,

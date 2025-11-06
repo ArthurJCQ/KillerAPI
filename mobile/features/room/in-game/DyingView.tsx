@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useState } from 'react';
 import {
   Image,
@@ -34,6 +35,7 @@ export function DyingView({ session }: DyingViewProps) {
   const updatePlayer = useUpdatePlayer();
   const killContest = useKillContest();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const { t } = useTranslation();
 
   const handleApproveKill = () => {
     trackEvent.track('Death Confirmed');
@@ -69,7 +71,7 @@ export function DyingView({ session }: DyingViewProps) {
             />
           }
         >
-          <Header title="Élimination en cours" />
+          <Header title={t('in_game.dying_view.title')} />
 
           <View style={styles.mainContent}>
             <Image
@@ -77,13 +79,10 @@ export function DyingView({ session }: DyingViewProps) {
               style={styles.image}
             />
 
-            <Text style={styles.title}>
-              Vous êtes visé par un autre joueur !
-            </Text>
+            <Text style={styles.title}>{t('in_game.dying_view.subtitle')}</Text>
 
             <Text style={styles.description}>
-              Un autre joueur prétend vous avoir éliminé. Vous devez confirmer
-              ou contester cette élimination.
+              {t('in_game.dying_view.description')}
             </Text>
           </View>
         </ScrollView>
@@ -92,12 +91,12 @@ export function DyingView({ session }: DyingViewProps) {
           <Button
             color="primary"
             onPress={handleShowConfirmModal}
-            text="Confirmer ma mort"
+            text={t('in_game.dying_view.confirm_death')}
           />
           <Button
             color="secondary"
             onPress={handleContestKill}
-            text="Contester l'élimination"
+            text={t('in_game.dying_view.contest')}
             disabled={killContest.isPending}
           />
         </View>
@@ -105,9 +104,13 @@ export function DyingView({ session }: DyingViewProps) {
 
       <ConfirmationModal
         visible={showConfirmModal}
-        title="Confirmer votre élimination"
-        message="Êtes-vous sûr de vouloir confirmer votre élimination ? Cette action est irréversible et vous ne pourrez plus participer à cette partie."
-        confirmText={updatePlayer.isPending ? 'Confirmation...' : 'Confirmer'}
+        title={t('in_game.dying_view.confirm_modal.title')}
+        message={t('in_game.dying_view.confirm_modal.message')}
+        confirmText={
+          updatePlayer.isPending
+            ? t('in_game.dying_view.confirm_modal.confirming')
+            : t('in_game.dying_view.confirm_modal.confirm')
+        }
         isLoading={updatePlayer.isPending}
         onConfirm={handleApproveKill}
         onCancel={handleCancelConfirm}

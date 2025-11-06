@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 
@@ -24,6 +25,7 @@ export function PendingRoom() {
   const room = useGetRoom(roomId);
   const { handleError } = useErrorHandler();
   const leaveRoom = useLeaveRoom();
+  const { t } = useTranslation();
 
   const handleRefresh = () => {
     Promise.all([room.refetch(), session.refetch()]);
@@ -68,7 +70,7 @@ export function PendingRoom() {
         }
       >
         <Header
-          title="En attente des joueurs"
+          title={t('pending_room.title')}
           rightAction={{
             icon: SettingsIcon,
             onPress: () => router.push(`/room/${roomId}/pending/settings`),

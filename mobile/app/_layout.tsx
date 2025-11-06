@@ -6,6 +6,7 @@ import { AppState } from 'react-native';
 
 import { Providers } from '@/shared/utils/providers';
 import { registerForPushNotificationsAsync } from '@/utils/notifications';
+import { init18n } from '@/utils/translate';
 
 import App from './app';
 
@@ -21,6 +22,8 @@ Notifications.setNotificationHandler({
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+init18n();
 
 export default function RootLayout() {
   useEffect(() => {

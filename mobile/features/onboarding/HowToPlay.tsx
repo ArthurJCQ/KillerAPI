@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useState, useRef } from 'react';
@@ -22,51 +23,6 @@ import { trackEvent } from '@/utils/analytics';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
-const tutorialSteps = [
-  {
-    title: 'Jeu multi-joueurs',
-    description:
-      'Killerparty est un jeu social multi-joueurs. Vous jouez une partie en temps réel avec vos amis.',
-    image: require('./images/how-to-play.png'),
-  },
-  {
-    title: 'Cible et mission',
-    description:
-      "Au début d'une partie, vous recevrez le nom d'un autre joueur ainsi qu'une mission. Gardez ces informations secrètes !",
-    image: require('./images/target.png'),
-  },
-  {
-    title: 'Les missions',
-    description:
-      'Selon le mode de jeu choisi, les missions seront créées par le maître de jeu ou par les joueurs.\n Elles seront ensuite distribuées aléatoirement entre les joueurs.',
-    image: require('./images/missions.png'),
-  },
-  {
-    title: 'Eliminer votre cible',
-    description:
-      "Pour éliminer votre cible, vous devez lui faire accomplir la mission qui vous a été assignée (ex : faire un high-five...). Votre cible ne doit pas se rendre compte que c'est une mission !",
-    image: require('./images/mission.png'),
-  },
-  {
-    title: 'Élimination',
-    description:
-      "Une fois que votre cible a accompli la mission sans s'en apercevoir, validez l'élimination.\n Vous hériterez de sa cible et de sa mission !",
-    image: require('./images/elimination.png'),
-  },
-  {
-    title: 'Soyez vigilant',
-    description:
-      "Pendant que vous chassez, quelqu'un vous chasse aussi ! Restez attentif et méfiez-vous des comportements suspects de vos amis.",
-    image: require('./images/counter-elimination.png'),
-  },
-  {
-    title: 'La victoire',
-    description:
-      'Le dernier joueur en vie remporte la partie ! Un nombre de point sera également attribué à chaque joueur en fonction de sa performance.',
-    image: require('./images/winner.png'),
-  },
-];
-
 export function HowToPlay() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -74,6 +30,49 @@ export function HowToPlay() {
   const flatListRef = useRef<FlatList>(null);
   const session = useGetSession();
   const isLoggedIn = !!session?.data?.name;
+  const { t } = useTranslation();
+
+  const tutorialSteps = [
+    {
+      title: t('onboarding.how_to_play.steps.multiplayer.title'),
+      description: t('onboarding.how_to_play.steps.multiplayer.description'),
+      image: require('./images/how-to-play.png'),
+    },
+    {
+      title: t('onboarding.how_to_play.steps.target_and_mission.title'),
+      description: t(
+        'onboarding.how_to_play.steps.target_and_mission.description',
+      ),
+      image: require('./images/target.png'),
+    },
+    {
+      title: t('onboarding.how_to_play.steps.missions.title'),
+      description: t('onboarding.how_to_play.steps.missions.description'),
+      image: require('./images/missions.png'),
+    },
+    {
+      title: t('onboarding.how_to_play.steps.eliminate_target.title'),
+      description: t(
+        'onboarding.how_to_play.steps.eliminate_target.description',
+      ),
+      image: require('./images/mission.png'),
+    },
+    {
+      title: t('onboarding.how_to_play.steps.elimination.title'),
+      description: t('onboarding.how_to_play.steps.elimination.description'),
+      image: require('./images/elimination.png'),
+    },
+    {
+      title: t('onboarding.how_to_play.steps.be_vigilant.title'),
+      description: t('onboarding.how_to_play.steps.be_vigilant.description'),
+      image: require('./images/counter-elimination.png'),
+    },
+    {
+      title: t('onboarding.how_to_play.steps.victory.title'),
+      description: t('onboarding.how_to_play.steps.victory.description'),
+      image: require('./images/winner.png'),
+    },
+  ];
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const offsetX = event.nativeEvent.contentOffset.x;
@@ -135,7 +134,7 @@ export function HowToPlay() {
   return (
     <View style={styles.content}>
       <Header
-        title="Comment jouer ?"
+        title={t('onboarding.how_to_play.title')}
         showBackButton
         onBackPress={goToPrevious}
         rightAction={{
@@ -193,9 +192,9 @@ export function HowToPlay() {
           text={
             currentIndex === tutorialSteps.length - 1
               ? isLoggedIn
-                ? 'Terminé'
-                : "C'est parti !"
-              : 'Suivant'
+                ? t('onboarding.how_to_play.done')
+                : t('onboarding.how_to_play.lets_go')
+              : t('onboarding.how_to_play.next')
           }
         />
       </View>

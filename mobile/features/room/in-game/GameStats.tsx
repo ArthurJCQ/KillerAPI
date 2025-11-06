@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
 
@@ -10,6 +11,7 @@ import { useGetRoom } from '../hooks/useGetRoom';
 export function GameStats() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const room = useGetRoom(roomId);
+  const { t } = useTranslation();
 
   const getPlayersAlive = () => {
     return (
@@ -52,11 +54,11 @@ export function GameStats() {
   const getPlayerStatusText = (status: string) => {
     switch (status) {
       case 'ALIVE':
-        return 'Vivant';
+        return t('in_game.game_stats.status.alive');
       case 'KILLED':
-        return 'Éliminé';
+        return t('in_game.game_stats.status.killed');
       case 'SPECTATING':
-        return 'Spectateur';
+        return t('in_game.game_stats.status.spectator');
       default:
         return 'Inconnu';
     }
@@ -71,10 +73,10 @@ export function GameStats() {
       {alivePlayers.length > 0 && (
         <View style={styles.playersSection}>
           <Text style={styles.sectionTitle}>
-            💚 Joueurs en vie ({alivePlayers.length})
+            {t('in_game.game_stats.alive', { count: alivePlayers.length })}
           </Text>
           <Text style={styles.sectionDescription}>
-            Ces joueurs sont encore dans la partie et tentent de survivre
+            {t('in_game.game_stats.alive_description')}
           </Text>
           <View style={styles.playersContainer}>
             {alivePlayers.map((player: Player) => (
@@ -84,7 +86,7 @@ export function GameStats() {
                   <View style={styles.playerNameContainer}>
                     <Text style={styles.playerName}>{player.name}</Text>
                     {player.id === room.data?.admin.id && (
-                      <Text style={styles.adminBadge}>Admin</Text>
+                      <Text style={styles.adminBadge}>{t('common.admin')}</Text>
                     )}
                   </View>
                   <View style={styles.playerStatusContainer}>
@@ -111,10 +113,10 @@ export function GameStats() {
       {killedPlayers.length > 0 && (
         <View style={styles.playersSection}>
           <Text style={styles.sectionTitle}>
-            💀 Joueurs éliminés ({killedPlayers.length})
+            {t('in_game.game_stats.killed', { count: killedPlayers.length })}
           </Text>
           <Text style={styles.sectionDescription}>
-            Ces joueurs ont été éliminés et ne peuvent plus jouer
+            {t('in_game.game_stats.killed_description')}
           </Text>
           <View style={styles.playersContainer}>
             {killedPlayers.map((player: Player) => (
@@ -133,7 +135,7 @@ export function GameStats() {
                       {player.name}
                     </Text>
                     {player.id === room.data?.admin.id && (
-                      <Text style={styles.adminBadge}>Admin</Text>
+                      <Text style={styles.adminBadge}>{t('common.admin')}</Text>
                     )}
                   </View>
                   <View style={styles.playerStatusContainer}>

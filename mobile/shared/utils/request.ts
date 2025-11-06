@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES } from '../../constants/errors';
+import { getErrorMessage } from '../../constants/errors';
 
 import { RequestError } from './errors';
 import { tokenManager } from './tokenManager';
@@ -58,7 +58,8 @@ export async function request<T>({
         await tokenManager.clearTokens();
 
         throw new RequestError({
-          message: ERROR_MESSAGES.EXPIRED_TOKEN || 'Votre session a expiré.',
+          message:
+            getErrorMessage('EXPIRED_TOKEN') || 'Votre session a expiré.',
           errorCode: 'EXPIRED_TOKEN',
         });
       }
@@ -67,7 +68,7 @@ export async function request<T>({
     await tokenManager.clearTokens();
 
     const errorMessage =
-      ERROR_MESSAGES[result.message] || 'Une erreur est survenue.';
+      getErrorMessage(result.message) || 'Une erreur est survenue.';
 
     throw new RequestError({
       message: errorMessage,
@@ -78,7 +79,7 @@ export async function request<T>({
   if (response.status >= 400) {
     const ERROR_KEY = result?.violations?.at(0)?.template ?? result?.detail;
     const ERROR_MESSAGE =
-      ERROR_MESSAGES[ERROR_KEY] || 'Une erreur est survenue.';
+      getErrorMessage(ERROR_KEY) || 'Une erreur est survenue.';
 
     throw new RequestError({ message: ERROR_MESSAGE, errorCode: ERROR_KEY });
   }

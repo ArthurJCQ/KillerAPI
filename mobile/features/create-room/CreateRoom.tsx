@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -19,10 +20,11 @@ import { trackEvent } from '@/utils/analytics';
 import { useCreateRoom } from './hooks/useCreateRoom';
 
 export function CreateRoom() {
-  const [isGameMastered, setIsGameMastered] = useState(true);
+  const [isGameMastered, setIsGameMastered] = useState(false);
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
   const createRoom = useCreateRoom();
+  const { t } = useTranslation();
 
   const handleCreateRoom = () => {
     trackEvent.track('Room Created', {
@@ -43,64 +45,11 @@ export function CreateRoom() {
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
       >
-        <Header title="Choisir le mode de jeu" showBackButton />
+        <Header title={t('create_room.title')} showBackButton />
 
         <View style={styles.view}>
           {/* Mode selector */}
           <View style={styles.modeSection}>
-            {/* Game master mode */}
-            <TouchableOpacity
-              style={[
-                styles.modeCard,
-                isGameMastered && styles.modeCardSelected,
-              ]}
-              onPress={() => {
-                trackEvent.track('Game Mode Selected', {
-                  mode: 'game_master',
-                });
-                setIsGameMastered(true);
-              }}
-            >
-              <Image
-                source={require('./images/game-master.png')}
-                style={styles.image}
-              />
-              <View style={styles.modeCardHeader}>
-                <View
-                  style={[
-                    styles.radioButton,
-                    isGameMastered && styles.radioButtonSelected,
-                  ]}
-                >
-                  {isGameMastered && <View style={styles.radioButtonInner} />}
-                </View>
-                <Text
-                  style={[
-                    styles.modeCardTitle,
-                    isGameMastered && styles.modeCardTitleSelected,
-                  ]}
-                >
-                  Maître de Jeu
-                </Text>
-              </View>
-              <Text
-                style={[
-                  styles.modeCardDescription,
-                  isGameMastered && styles.modeCardDescriptionSelected,
-                ]}
-              >
-                Un seul joueur (le
-                <Text style={styles.modeCardTitleSelected}> maître de jeu</Text>
-                ) crée toutes les missions pour tous les joueurs. Idéal pour des
-                missions coordonnées et thématiques.
-              </Text>
-              <View style={styles.prosList}>
-                <Text style={styles.prosItem}>
-                  ✓ Parfait pour les grandes soirées
-                </Text>
-              </View>
-            </TouchableOpacity>
-
             {/* Free for all mode */}
             <TouchableOpacity
               style={[
@@ -134,7 +83,7 @@ export function CreateRoom() {
                     !isGameMastered && styles.modeCardTitleSelected,
                   ]}
                 >
-                  Chacun pour Soi
+                  {t('create_room.free_for_all.title')}
                 </Text>
               </View>
               <Text
@@ -143,12 +92,62 @@ export function CreateRoom() {
                   !isGameMastered && styles.modeCardDescriptionSelected,
                 ]}
               >
-                Chaque joueur crée ses missions qui seront ensuite distribués
-                aléatoirement entre les joueurs. Plus d'autonomie et de
-                créativité pour tous les participants.
+                {t('create_room.free_for_all.description')}
               </Text>
               <View style={styles.prosList}>
-                <Text style={styles.prosItem}>✓ Idéal pour petits groupes</Text>
+                <Text style={styles.prosItem}>
+                  {t('create_room.free_for_all.advantage')}
+                </Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Game master mode */}
+            <TouchableOpacity
+              style={[
+                styles.modeCard,
+                isGameMastered && styles.modeCardSelected,
+              ]}
+              onPress={() => {
+                trackEvent.track('Game Mode Selected', {
+                  mode: 'game_master',
+                });
+                setIsGameMastered(true);
+              }}
+            >
+              <Image
+                source={require('./images/game-master.png')}
+                style={styles.image}
+              />
+              <View style={styles.modeCardHeader}>
+                <View
+                  style={[
+                    styles.radioButton,
+                    isGameMastered && styles.radioButtonSelected,
+                  ]}
+                >
+                  {isGameMastered && <View style={styles.radioButtonInner} />}
+                </View>
+                <Text
+                  style={[
+                    styles.modeCardTitle,
+                    isGameMastered && styles.modeCardTitleSelected,
+                  ]}
+                >
+                  {t('create_room.game_master.title')}
+                </Text>
+              </View>
+              <Text
+                style={[
+                  styles.modeCardDescription,
+                  isGameMastered && styles.modeCardDescriptionSelected,
+                ]}
+              >
+                {t('create_room.game_master.description')}
+              </Text>
+              <View style={styles.prosList}>
+                <Text style={styles.prosItem}>
+                  {t('create_room.game_master.advantage')}
+                </Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -159,7 +158,7 @@ export function CreateRoom() {
           disabled={createRoom.isPending}
           color="primary"
           onPress={handleCreateRoom}
-          text="Créer la partie"
+          text={t('create_room.create_button')}
           customStyle={{ marginBottom: insets.bottom + 10 }}
           isLoading={createRoom.isPending}
         />

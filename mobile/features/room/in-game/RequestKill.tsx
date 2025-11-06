@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -18,6 +19,7 @@ export function RequestKill({ session }: RequestKillProps) {
   const killTargetRequest = useKillTargetRequest();
   const { handleError } = useErrorHandler();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const { t } = useTranslation();
 
   const handleShowConfirmModal = () => {
     setShowConfirmModal(true);
@@ -42,7 +44,7 @@ export function RequestKill({ session }: RequestKillProps) {
       <Button
         color="primary"
         onPress={handleShowConfirmModal}
-        text="Éliminer ma cible"
+        text={t('in_game.request_kill.button')}
       />
 
       {/* Confirmation Modal */}
@@ -70,7 +72,9 @@ export function RequestKill({ session }: RequestKillProps) {
               <Text style={styles.closeButtonText}>✕</Text>
             </TouchableOpacity>
 
-            <Text style={styles.modalTitle}>Éliminer votre cible</Text>
+            <Text style={styles.modalTitle}>
+              {t('in_game.request_kill.title')}
+            </Text>
 
             {/* Target Player Info */}
             {session.target && session.assignedMission && (
@@ -86,8 +90,9 @@ export function RequestKill({ session }: RequestKillProps) {
             )}
 
             <Text style={styles.modalMessage}>
-              En confirmant, une notification sera envoyée à{' '}
-              {session.target?.name} qui devra approuver son élimination.
+              {t('in_game.request_kill.message', {
+                targetName: session.target?.name,
+              })}
             </Text>
 
             <View style={styles.modalButtons}>
@@ -102,8 +107,8 @@ export function RequestKill({ session }: RequestKillProps) {
               >
                 <Text style={styles.confirmButtonText}>
                   {killTargetRequest.isPending
-                    ? 'Envoi en cours...'
-                    : 'Envoyer la notification'}
+                    ? t('in_game.request_kill.sending')
+                    : t('in_game.request_kill.send')}
                 </Text>
               </TouchableOpacity>
             </View>

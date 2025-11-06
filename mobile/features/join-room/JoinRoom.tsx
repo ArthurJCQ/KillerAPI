@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -24,6 +25,7 @@ export function JoinRoom() {
   const insets = useSafeAreaInsets();
   const updatePlayer = useUpdatePlayer();
   const { data: session } = useGetSession();
+  const { t } = useTranslation();
 
   const handleRoomName = () => {
     trackEvent.track('Room Joined', { roomCode });
@@ -39,7 +41,7 @@ export function JoinRoom() {
   return (
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Header title="Rejoindre une partie" showBackButton />
+        <Header title={t('join_room.title')} showBackButton />
         <TouchableWithoutFeedback>
           <View style={styles.view}>
             <Image
@@ -47,7 +49,7 @@ export function JoinRoom() {
               style={styles.image}
             />
             <Input
-              label="Code de la partie"
+              label={t('join_room.code_label')}
               value={roomCode}
               setValue={(name) => setRoomCode(name)}
             />
@@ -61,7 +63,7 @@ export function JoinRoom() {
             disabled={!roomCode || updatePlayer.isPending}
             color="secondary"
             onPress={handleRoomName}
-            text="Rejoindre la partie"
+            text={t('join_room.join_button')}
             isLoading={updatePlayer.isPending}
           />
         </View>

@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import {
   StyleSheet,
@@ -24,6 +25,8 @@ export function ErrorState({
   refreshLoading,
   leaveRoomLoading,
 }: ErrorStateProps) {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
       <ScrollView
@@ -32,19 +35,17 @@ export function ErrorState({
           <RefreshControl refreshing={refreshLoading} onRefresh={refresh} />
         }
       >
-        <Header title="Partie indisponible" />
+        <Header title={t('error_state.title')} />
         <View style={styles.errorContainer}>
           <Image
             source={require('./images/room-error.png')}
             style={styles.image}
           />
-          <Text style={styles.errorText}>
-            Impossible de charger la partie. Veuillez réessayer.
-          </Text>
+          <Text style={styles.errorText}>{t('error_state.message')}</Text>
           <Button
             color="primary"
             onPress={leaveRoom}
-            text="Créer ou rejoindre une autre partie"
+            text={t('error_state.action')}
             disabled={leaveRoomLoading}
             isLoading={leaveRoomLoading}
           />

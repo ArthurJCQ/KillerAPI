@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams } from 'expo-router';
 import {
   View,
@@ -29,6 +30,7 @@ export function DeadView() {
   const session = useGetSession();
   const room = useGetRoom(roomId);
   const leaveRoom = useLeaveRoom();
+  const { t } = useTranslation();
 
   const handleLeaveRoom = () => {
     leaveRoom.mutate(session.data?.id, { onError: handleError });
@@ -66,25 +68,28 @@ export function DeadView() {
             />
           }
         >
-          <Header title="Fin de partie pour vous !" />
+          <Header title={t('in_game.dead_view.title')} />
 
           <View style={styles.mainContent}>
             <Image source={require('./images/dead.png')} style={styles.image} />
 
-            <Text style={styles.description}>Vous êtes mort.</Text>
+            <Text style={styles.description}>
+              {t('in_game.dead_view.message')}
+            </Text>
 
             <View style={styles.infoBox}>
-              <Text style={styles.infoTitle}>Que faire maintenant ?</Text>
-              <Text style={styles.infoText}>
-                Vous pouvez rester pour voir la fin de la partie ou quitter
-                définitivement cette partie
+              <Text style={styles.info_title}>
+                {t('in_game.dead_view.info_title')}
+              </Text>
+              <Text style={styles.info_text}>
+                {t('in_game.dead_view.info_text')}
               </Text>
             </View>
 
             {room.data?.status === 'ENDED' && (
-              <View style={styles.gameEndedBox}>
-                <Text style={styles.gameEndedText}>
-                  🎉 La partie est terminée ! Consultez les résultats.
+              <View style={styles.game_endedBox}>
+                <Text style={styles.game_endedText}>
+                  {t('in_game.dead_view.game_ended')}
                 </Text>
               </View>
             )}
@@ -96,7 +101,7 @@ export function DeadView() {
           <Button
             color="primary"
             onPress={confirmLeaveRoom}
-            text="Quitter la partie"
+            text={t('in_game.dead_view.leave_button')}
             isLoading={leaveRoom.isPending}
           />
         </View>
@@ -139,24 +144,24 @@ const styles = StyleSheet.create({
     padding: 20,
     borderRadius: 12,
   },
-  infoTitle: {
+  info_title: {
     fontSize: 16,
     fontWeight: 'bold',
     color: COLORS.textPrimaryColor,
     marginBottom: 12,
   },
-  infoText: {
+  info_text: {
     fontSize: 14,
     color: COLORS.textSecondaryColor,
     lineHeight: 20,
   },
-  gameEndedBox: {
+  game_endedBox: {
     backgroundColor: COLORS.buttonPrimaryColor,
     padding: 16,
     borderRadius: 12,
     marginTop: 16,
   },
-  gameEndedText: {
+  game_endedText: {
     fontSize: 16,
     fontWeight: 'bold',
     color: COLORS.buttonPrimaryTextColor,

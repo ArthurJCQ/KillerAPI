@@ -1,0 +1,310 @@
+{
+  "common": {
+    "next": "Suivant",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "save": "Sauvegarder",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "admin": "Admin",
+    "you": "Vous",
+    "player": "joueur",
+    "players": "joueurs",
+    "mission": "mission",
+    "missions": "missions",
+    "unknown": "Inconnu"
+  },
+  "home": {
+    "title": "KILLERPARTY",
+    "subtitle": "Le jeu d'assassinat entre amis",
+    "greeting": "Bonjour,",
+    "settings": "Paramètres",
+    "start_game": "Commencer une partie",
+    "start": "Commencer"
+  },
+  "onboarding": {
+    "choose_pseudo": {
+      "title": "Choisir un pseudo",
+      "label": "Pseudo",
+      "next": "Suivant"
+    },
+    "choose_avatar": {
+      "title": "Choisir un avatar",
+      "next": "Suivant"
+    },
+    "profile_ready": {
+      "title": "Commencer à jouer",
+      "subtitle": "Votre profil est prêt !",
+      "action": "C'est parti !"
+    },
+    "how_to_play": {
+      "title": "Comment jouer ?",
+      "done": "Terminé",
+      "lets_go": "C'est parti !",
+      "next": "Suivant",
+      "steps": {
+        "multiplayer": {
+          "title": "Jeu multi-joueurs",
+          "description": "Killerparty est un jeu social multi-joueurs. Vous jouez une partie en temps réel avec vos amis."
+        },
+        "target_and_mission": {
+          "title": "Cible et mission",
+          "description": "Au début d'une partie, vous recevrez le nom d'un autre joueur ainsi qu'une mission. Gardez ces informations secrètes !"
+        },
+        "missions": {
+          "title": "Les missions",
+          "description": "Selon le mode de jeu choisi, les missions seront créées par le maître de jeu ou par les joueurs.\n Elles seront ensuite distribuées aléatoirement entre les joueurs."
+        },
+        "eliminate_target": {
+          "title": "Eliminer votre cible",
+          "description": "Pour éliminer votre cible, vous devez lui faire accomplir la mission qui vous a été assignée (ex : faire un high-five...). Votre cible ne doit pas se rendre compte que c'est une mission !"
+        },
+        "elimination": {
+          "title": "Élimination",
+          "description": "Une fois que votre cible a accompli la mission sans s'en apercevoir, validez l'élimination.\n Vous hériterez de sa cible et de sa mission !"
+        },
+        "be_vigilant": {
+          "title": "Soyez vigilant",
+          "description": "Pendant que vous chassez, quelqu'un vous chasse aussi ! Restez attentif et méfiez-vous des comportements suspects de vos amis."
+        },
+        "victory": {
+          "title": "La victoire",
+          "description": "Le dernier joueur en vie remporte la partie ! Un nombre de point sera également attribué à chaque joueur en fonction de sa performance."
+        }
+      }
+    }
+  },
+  "room_choice": {
+    "title": "Choisir une partie",
+    "subtitle": "Créez une nouvelle partie ou rejoignez-en une existante",
+    "create_room": "Créer une partie",
+    "join_room": "Rejoindre une partie"
+  },
+  "create_room": {
+    "title": "Choisir le mode de jeu",
+    "create_button": "Créer la partie",
+    "game_master": {
+      "title": "Maître de Jeu",
+      "description": "Un seul joueur (le maître de jeu) crée toutes les missions pour tous les joueurs. Idéal pour des missions coordonnées et thématiques.",
+      "advantage": "✓ Parfait pour les grandes soirées"
+    },
+    "free_for_all": {
+      "title": "Chacun pour Soi",
+      "description": "Chaque joueur crée ses missions qui seront ensuite distribués aléatoirement entre les joueurs. Plus d'autonomie et de créativité pour tous les participants.",
+      "advantage": "✓ Idéal pour petits groupes"
+    }
+  },
+  "join_room": {
+    "title": "Rejoindre une partie",
+    "code_label": "Code de la partie",
+    "join_button": "Rejoindre la partie"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "your_info": "Vos informations",
+    "language": "Langue",
+    "language_description": "Choisissez la langue de l'application",
+    "edit_avatar": "Modifier votre avatar",
+    "update": "Mettre à jour",
+    "delete_profile": "Supprimer mon profil",
+    "review_tutorial": "Revoir le tutoriel",
+    "choose_avatar": "Choisir un avatar",
+    "delete_confirm": {
+      "title": "Supprimer mon profil",
+      "message": "Êtes-vous sûr de vouloir supprimer votre profil ? Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer mon profil"
+    }
+  },
+  "pending_room": {
+    "title": "En attente des joueurs",
+    "room_code": {
+      "info": "Le code pour rejoindre cette partie est {{roomCode}}.",
+      "copied": "Code copié!",
+      "copied_message": "Le code \"{{roomCode}}\" a été copié dans le presse-papier."
+    },
+    "players": {
+      "title": "Joueurs dans la partie",
+      "description": "Liste de tous les joueurs de la partie",
+      "has_mission": "À écrit au moins une mission",
+      "no_mission": "N'a pas encore écrit de mission",
+      "ready": "Prêt",
+      "not_ready": "Pas prêt"
+    },
+    "missions": {
+      "title": "Gérer mes missions",
+      "game_master_title": "Gérer les missions de la partie",
+      "add_new": "Créer une nouvelle mission",
+      "add_new_description": "Nouvelles missions à ajouter à la partie.",
+      "add_button": "Ajouter une mission",
+      "count": "{{count}} mission",
+      "count_plural": "{{count}} missions",
+      "empty": "Aucune mission dans la partie",
+      "error": {
+        "title": "Erreur",
+        "message": "Impossible de charger les missions. Veuillez réessayer.",
+        "empty_mission": "Veuillez saisir le contenu de la mission"
+      },
+      "loading": "Chargement des missions...",
+      "not_found": {
+        "title": "Partie introuvable",
+        "message": "Cette partie n'existe pas."
+      }
+    },
+    "settings": {
+      "title": "Paramètres",
+      "your_info": "Vos informations",
+      "edit_avatar": "Modifier votre avatar",
+      "save": "Sauvegarder",
+      "leave_game": "Quitter la partie en cours",
+      "admin": "👑 Administration",
+      "player_management": "Gestion des joueurs",
+      "player_management_desc": "Excluez les joueurs indésirables de la partie.",
+      "mission_added": "Mission ajoutée",
+      "no_mission": "Pas de mission",
+      "kicking": "Exclusion...",
+      "kick": "Exclure",
+      "choose_avatar": "Choisir un avatar",
+      "leave_confirm": {
+        "title": "Vous êtes sur le point de quitter la partie",
+        "message": "Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?",
+        "cancel": "Annuler",
+        "confirm": "Quitter la partie"
+      },
+      "kick_confirm": {
+        "title": "Exclure le joueur",
+        "message": "Êtes-vous sûr de vouloir exclure {{playerName}} de la partie ? Cette action est irréversible.",
+        "cancel": "Annuler",
+        "confirm": "Exclure"
+      }
+    }
+  },
+  "in_game": {
+    "title": "Survivre ou mourir",
+    "mission_view": {
+      "your_target": "Votre cible est ",
+      "mission_label": "Mission que doit remplir votre cible :",
+      "warning": "Attention ! Vous êtes aussi la cible de quelqu'un d'autre. Restez vigilant et méfiez-vous des autres joueurs !",
+      "switch_mission": {
+        "title": "Changer de mission",
+        "info": "Vous ne pouvez changer de mission qu'une seule fois par cible.",
+        "penalty": "En changeant de mission, vous ne gagnerez plus que 5 points au lieu de 10 points pour cette elimination.",
+        "current_mission": "Mission actuelle :",
+        "confirm": "Voulez-vous vraiment changer de mission ?",
+        "button": "Confirmer",
+        "already_switched": "Vous avez déjà changé de mission pour cette cible.",
+        "already_switched_message": "Vous ne pouvez changer de mission qu'une seule fois par cible."
+      }
+    },
+    "request_kill": {
+      "button": "Éliminer ma cible",
+      "title": "Éliminer votre cible",
+      "message": "En confirmant, une notification sera envoyée à {{targetName}} qui devra approuver son élimination.",
+      "sending": "Envoi en cours...",
+      "send": "Envoyer la notification"
+    },
+    "guess_killer": {
+      "button": "Je suspecte quelqu'un !",
+      "title": "Quel joueur suspectez-vous ?",
+      "info": "Vous avez la possibilité de suspecter un joueur de vous avoir comme tueur.",
+      "warning": "Si vous avez raison, il sera éliminé. Si vous vous trompez, c'est vous qui serez éliminé!",
+      "sending": "Envoi en cours...",
+      "confirm": "Confirmer mon choix"
+    },
+    "game_stats": {
+      "alive": "💚 Joueurs en vie ({{count}})",
+      "alive_description": "Ces joueurs sont encore dans la partie et tentent de survivre",
+      "killed": "💀 Joueurs éliminés ({{count}})",
+      "killed_description": "Ces joueurs ont été éliminés et ne peuvent plus jouer",
+      "status": {
+        "alive": "Vivant",
+        "killed": "Éliminé",
+        "spectator": "Spectateur"
+      }
+    },
+    "dying_view": {
+      "title": "Élimination en cours",
+      "subtitle": "Vous êtes visé par un autre joueur !",
+      "description": "Un autre joueur prétend vous avoir éliminé. Vous devez confirmer ou contester cette élimination.",
+      "confirm_death": "Confirmer ma mort",
+      "contest": "Contester l'élimination",
+      "confirm_modal": {
+        "title": "Confirmer votre élimination",
+        "message": "Êtes-vous sûr de vouloir confirmer votre élimination ? Cette action est irréversible et vous ne pourrez plus participer à cette partie.",
+        "confirming": "Confirmation...",
+        "confirm": "Confirmer"
+      }
+    },
+    "dead_view": {
+      "title": "Fin de partie pour vous !",
+      "message": "Vous êtes mort.",
+      "info_title": "Que faire maintenant ?",
+      "info_text": "Vous pouvez rester pour voir la fin de la partie ou quitter définitivement cette partie",
+      "game_ended": "🎉 La partie est terminée ! Consultez les résultats.",
+      "leave_button": "Quitter la partie"
+    },
+    "spectating_view": {
+      "title": "Mode Spectateur",
+      "game_master_title": "Vous êtes le maître du jeu",
+      "game_master_description": "En tant que maître de jeu, vous pouvez observer le déroulement de la partie en temps réel. Les joueurs ne savent pas que vous les observez.",
+      "victory_condition_title": "🏆 Condition de victoire",
+      "victory_condition_description": "La partie se termine quand il ne reste qu'un seul joueur vivant, qui sera déclaré vainqueur."
+    },
+    "settings": {
+      "title": "Paramètres",
+      "room_info": "Informations de la partie",
+      "room_name": "Nom de la partie :",
+      "room_code": "Code de la partie :",
+      "status": "Statut :",
+      "status_in_game": "En cours",
+      "status_pending": "En attente",
+      "players_count": "Joueurs :",
+      "admin": "Administration",
+      "player_management": "Gestion des joueurs",
+      "player_management_desc": "Excluez les joueurs inactifs qui ne participent plus à la partie.",
+      "player_alive": "🟢 En vie",
+      "player_killed": "🔴 Éliminé",
+      "kicking": "Exclusion...",
+      "kick": "Exclure",
+      "review_tutorial": "Revoir le tutoriel",
+      "leave_game": "Quitter la partie"
+    }
+  },
+  "ended_room": {
+    "winner": "🏆 Vainqueur",
+    "congratulations": "Félicitations !",
+    "summary": "Résumé de la partie",
+    "players": "Joueurs",
+    "missions": "Missions",
+    "ranking": "Classement final",
+    "new_game": "Nouvelle partie",
+    "status": {
+      "alive": "Vivant",
+      "killed": "Éliminé",
+      "spectator": "Spectateur"
+    }
+  },
+  "error_state": {
+    "title": "Partie indisponible",
+    "message": "Impossible de charger la partie. Veuillez réessayer.",
+    "action": "Créer ou rejoindre une autre partie"
+  },
+  "errors": {
+    "server_error": "Un problème est survenu lors du traitement de votre requête.",
+    "forbidden": "Vous n'avez pas les droits nécessaires pour effectuer cette action.",
+    "room_not_found": "La partie que vous tentez de rejoindre n'existe pas.",
+    "expired_token": "Votre session a expiré.",
+    "invalid_token": "La récupération de votre session a échoué.",
+    "no_token": "Vous ne pouvez pas accéder à cette page sans session.",
+    "player_name_too_short": "Votre nom de joueur est trop court.",
+    "mission_too_short": "Mission trop courte.",
+    "cannot_start_game": "Vous ne pouvez pas lancer une nouvelle partie car les conditions ne sont pas remplis.",
+    "player_name_exists": "Ce nom de joueur est déjà utilisé.",
+    "game_already_started": "Cette partie est déjà en cours.",
+    "not_authorized_to_create": "Vous ne pouvez pas créer une partie car vous n'êtes pas autorisé à le faire.",
+    "mission_already_switched": "Vous avez déjà changé de mission pour cette cible.",
+    "player_name_too_long": "Votre pseudo est trop long."
+  }
+}

@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -11,6 +12,7 @@ import { trackEvent } from '@/utils/analytics';
 export function RoomChoice() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
     <View style={styles.container}>
@@ -20,7 +22,7 @@ export function RoomChoice() {
       >
         <Header
           showBackButton
-          title="Choisir une partie"
+          title={t('room_choice.title')}
           onBackPress={() => router.back()}
         />
         <View style={styles.content}>
@@ -29,9 +31,7 @@ export function RoomChoice() {
               source={require('./images/room-choice.png')}
               style={styles.image}
             />
-            <Text style={styles.subtitle}>
-              Créez une nouvelle partie ou rejoignez-en une existante
-            </Text>
+            <Text style={styles.subtitle}>{t('room_choice.subtitle')}</Text>
           </View>
         </View>
       </ScrollView>
@@ -44,7 +44,7 @@ export function RoomChoice() {
             trackEvent.track('Create Room Button Clicked');
             router.push('/create-room');
           }}
-          text="Créer une partie"
+          text={t('room_choice.create_room')}
         />
         <Button
           color="secondary"
@@ -52,7 +52,7 @@ export function RoomChoice() {
             trackEvent.track('Join Room Button Clicked');
             router.push('/join-room');
           }}
-          text="Rejoindre une partie"
+          text={t('room_choice.join_room')}
         />
       </View>
     </View>

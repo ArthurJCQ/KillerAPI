@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
@@ -14,13 +15,14 @@ interface PlayersProps {
 export function Players({ roomId }: PlayersProps) {
   const room = useGetRoom(roomId);
   const session = useGetSession();
+  const { t } = useTranslation();
 
   const hasPlayersAtLeastOneMission = (hasAtLeastOneMission: boolean) => {
     if (hasAtLeastOneMission) {
-      return 'À écrit au moins une mission';
+      return t('pending_room.players.has_mission');
     }
 
-    return "N'a pas encore écrit de mission";
+    return t('pending_room.players.no_mission');
   };
 
   const isPlayerReady = (player: Player) => {
@@ -34,9 +36,9 @@ export function Players({ roomId }: PlayersProps) {
 
   return (
     <View style={styles.playersSection}>
-      <Text style={styles.sectionTitle}>Joueurs dans la partie</Text>
+      <Text style={styles.sectionTitle}>{t('pending_room.players.title')}</Text>
       <Text style={styles.sectionDescription}>
-        Liste de tous les joueurs de la partie
+        {t('pending_room.players.description')}
       </Text>
 
       <View style={styles.playersContainer}>
@@ -49,10 +51,10 @@ export function Players({ roomId }: PlayersProps) {
                 <View style={styles.playerNameContainer}>
                   <Text style={styles.playerName}>{player.name}</Text>
                   {player.id === room.data?.admin.id && (
-                    <Text style={styles.adminBadge}>Admin</Text>
+                    <Text style={styles.adminBadge}>{t('common.admin')}</Text>
                   )}
                   {player.id === session.data?.id && (
-                    <Text style={styles.youBadge}>Vous</Text>
+                    <Text style={styles.youBadge}>{t('common.you')}</Text>
                   )}
                   {!room.data?.isGameMastered && (
                     <View
@@ -79,7 +81,9 @@ export function Players({ roomId }: PlayersProps) {
                             : styles.readyTextInactive,
                         ]}
                       >
-                        {ready ? 'Prêt' : 'Pas prêt'}
+                        {ready
+                          ? t('pending_room.players.ready')
+                          : t('pending_room.players.not_ready')}
                       </Text>
                     </View>
                   )}
