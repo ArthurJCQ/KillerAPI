@@ -1,4 +1,4 @@
-import { type TranslationKey } from '@/utils/translate';
+import { type TranslationKey } from '@/locales';
 
 declare module 'i18next' {
   interface CustomTypeOptions {

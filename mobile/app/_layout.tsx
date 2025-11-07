@@ -4,9 +4,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
+import { init18n } from '@/locales';
 import { Providers } from '@/shared/utils/providers';
 import { registerForPushNotificationsAsync } from '@/utils/notifications';
-import { init18n } from '@/utils/translate';
 
 import App from './app';
 
