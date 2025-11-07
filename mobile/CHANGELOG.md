@@ -1,3 +1,9 @@
+## [2.8.3](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.2...killerparty-mobile@v2.8.3) (2025-11-07)
+
+### Bug Fixes
+
+* use english as fallback for unknown locale ([f4d0da5](https://github.com/miskoune/killerparty/commit/f4d0da5c46d5beab7e3733ca83a224d721fc9065))
+
 ## [2.8.2](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.1...killerparty-mobile@v2.8.2) (2025-11-07)
 
 ### Bug Fixes
