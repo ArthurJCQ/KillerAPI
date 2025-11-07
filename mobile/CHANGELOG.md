@@ -1,3 +1,9 @@
+## [2.8.2](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.1...killerparty-mobile@v2.8.2) (2025-11-07)
+
+### Bug Fixes
+
+* enhance internationalization for game alerts and status messages ([3eaff65](https://github.com/miskoune/killerparty/commit/3eaff65a5a4227813b673039d0eed07fdd2c02a7))
+
 ## [2.8.1](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.0...killerparty-mobile@v2.8.1) (2025-11-06)
 
 ### Bug Fixes
