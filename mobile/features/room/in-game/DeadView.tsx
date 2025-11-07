@@ -38,15 +38,15 @@ export function DeadView() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      'Vous êtes sur le point de quitter la partie',
-      'Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?',
+      t('pending_room.settings.leave_confirm_in_game.title'),
+      t('pending_room.settings.leave_confirm_in_game.message'),
       [
         {
-          text: 'Annuler',
+          text: t('pending_room.settings.leave_confirm_in_game.cancel'),
           style: 'cancel',
         },
         {
-          text: 'Quitter la partie',
+          text: t('pending_room.settings.leave_confirm_in_game.confirm'),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },

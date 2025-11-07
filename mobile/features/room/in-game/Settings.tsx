@@ -42,15 +42,15 @@ export function Settings() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      'Vous êtes sur le point de quitter la partie',
-      'Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?',
+      t('pending_room.settings.leave_confirm_in_game.title'),
+      t('pending_room.settings.leave_confirm_in_game.message'),
       [
         {
-          text: 'Annuler',
+          text: t('pending_room.settings.leave_confirm_in_game.cancel'),
           style: 'cancel',
         },
         {
-          text: 'Quitter la partie',
+          text: t('pending_room.settings.leave_confirm_in_game.confirm'),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -64,15 +64,17 @@ export function Settings() {
 
   const handleKickPlayer = (playerId: number, playerName: string) => {
     Alert.alert(
-      'Exclure le joueur',
-      `Êtes-vous sûr de vouloir exclure ${playerName} de la partie ? Cette action est irréversible.`,
+      t('pending_room.settings.kick_confirm_in_game.title'),
+      t('pending_room.settings.kick_confirm_in_game.message', {
+        playerName,
+      }),
       [
         {
-          text: 'Annuler',
+          text: t('pending_room.settings.kick_confirm_in_game.cancel'),
           style: 'cancel',
         },
         {
-          text: 'Exclure',
+          text: t('pending_room.settings.kick_confirm_in_game.confirm'),
           style: 'destructive',
           onPress: () => {
             trackEvent.track('Player Kicked', { from: 'in_game_settings' });

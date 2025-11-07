@@ -133,6 +133,18 @@
       "ready": "Prêt",
       "not_ready": "Pas prêt"
     },
+    "game_status": {
+      "title": "Conditions de lancement de partie",
+      "start_button": "Lancer la partie",
+      "cannot_start_title": "Impossible de lancer la partie",
+      "cannot_start_message": "Seul l'administrateur peut lancer la partie.",
+      "conditions": {
+        "players_free_for_all": "Trois joueurs minimum",
+        "players_game_master": "Trois joueurs minimum (sans le maître de jeu)",
+        "missions_free_for_all": "Chaque joueur a proposé une mission",
+        "missions_game_master": "Au moins autant de missions que de joueurs"
+      }
+    },
     "missions": {
       "title": "Gérer mes missions",
       "game_master_title": "Gérer les missions de la partie",
@@ -173,7 +185,19 @@
         "cancel": "Annuler",
         "confirm": "Quitter la partie"
       },
+      "leave_confirm_in_game": {
+        "title": "Vous êtes sur le point de quitter la partie",
+        "message": "Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?",
+        "cancel": "Annuler",
+        "confirm": "Quitter la partie"
+      },
       "kick_confirm": {
+        "title": "Exclure le joueur",
+        "message": "Êtes-vous sûr de vouloir exclure {{playerName}} de la partie ? Cette action est irréversible.",
+        "cancel": "Annuler",
+        "confirm": "Exclure"
+      },
+      "kick_confirm_in_game": {
         "title": "Exclure le joueur",
         "message": "Êtes-vous sûr de vouloir exclure {{playerName}} de la partie ? Cette action est irréversible.",
         "cancel": "Annuler",
@@ -305,6 +329,8 @@
     "game_already_started": "Cette partie est déjà en cours.",
     "not_authorized_to_create": "Vous ne pouvez pas créer une partie car vous n'êtes pas autorisé à le faire.",
     "mission_already_switched": "Vous avez déjà changé de mission pour cette cible.",
-    "player_name_too_long": "Votre pseudo est trop long."
+    "player_name_too_long": "Votre pseudo est trop long.",
+    "error_title": "Erreur",
+    "error_occurred": "Une erreur est survenue"
   }
 }

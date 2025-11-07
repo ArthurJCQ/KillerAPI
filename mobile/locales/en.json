@@ -133,6 +133,18 @@
       "ready": "Ready",
       "not_ready": "Not ready"
     },
+    "game_status": {
+      "title": "Game start conditions",
+      "start_button": "Start game",
+      "cannot_start_title": "Cannot start game",
+      "cannot_start_message": "Only the administrator can start the game.",
+      "conditions": {
+        "players_free_for_all": "Minimum of three players",
+        "players_game_master": "Minimum of three players (excluding the game master)",
+        "missions_free_for_all": "Each player has submitted a mission",
+        "missions_game_master": "At least as many missions as players"
+      }
+    },
     "missions": {
       "title": "Manage my missions",
       "game_master_title": "Manage game missions",
@@ -173,7 +185,19 @@
         "cancel": "Cancel",
         "confirm": "Leave game"
       },
+      "leave_confirm_in_game": {
+        "title": "You are about to leave the game",
+        "message": "This action will remove your character from the game. If the game has already started you won't be able to return. Are you sure?",
+        "cancel": "Cancel",
+        "confirm": "Leave game"
+      },
       "kick_confirm": {
+        "title": "Kick player",
+        "message": "Are you sure you want to kick {{playerName}} from the game? This action is irreversible.",
+        "cancel": "Cancel",
+        "confirm": "Kick"
+      },
+      "kick_confirm_in_game": {
         "title": "Kick player",
         "message": "Are you sure you want to kick {{playerName}} from the game? This action is irreversible.",
         "cancel": "Cancel",
@@ -305,6 +329,8 @@
     "game_already_started": "This game has already started.",
     "not_authorized_to_create": "You are not authorized to create a game.",
     "mission_already_switched": "You have already changed mission for this target.",
-    "player_name_too_long": "Your username is too long."
+    "player_name_too_long": "Your username is too long.",
+    "error_title": "Error",
+    "error_occurred": "An error occurred"
   }
 }

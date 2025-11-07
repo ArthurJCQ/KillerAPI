@@ -1,3 +1,4 @@
+import { useTranslation } from '@miskoune/translate';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
@@ -19,12 +20,13 @@ export function GameStatus({ roomId }: GameStatusProps) {
   const startRoom = useStartRoom();
   const { handleError } = useErrorHandler();
   const session = useGetSession();
+  const { t } = useTranslation();
 
   const handleStartRoom = () => {
     if (session.data?.id !== room.data?.admin.id) {
       return Alert.alert(
-        'Impossible de lancer la partie',
-        "Seul l'administrateur peut lancer la partie.",
+        t('pending_room.game_status.cannot_start_title'),
+        t('pending_room.game_status.cannot_start_message'),
       );
     }
     trackEvent.track('Game Started', {
@@ -37,17 +39,17 @@ export function GameStatus({ roomId }: GameStatusProps) {
 
   const getPlayersConditionText = () => {
     if (room.data?.isGameMastered) {
-      return 'Trois joueurs minimum (sans le maître de jeu)';
+      return t('pending_room.game_status.conditions.players_game_master');
     }
-    return 'Trois joueurs minimum';
+    return t('pending_room.game_status.conditions.players_free_for_all');
   };
 
   const getMissionsConditionText = () => {
     if (room.data?.isGameMastered) {
-      return 'Au moins autant de missions que de joueurs';
+      return t('pending_room.game_status.conditions.missions_game_master');
     }
 
-    return 'Chaque joueur a proposé une mission';
+    return t('pending_room.game_status.conditions.missions_free_for_all');
   };
 
   const roomHasEnoughMissions = () => {
@@ -62,7 +64,7 @@ export function GameStatus({ roomId }: GameStatusProps) {
     <View style={styles.gameStatusSection}>
       <View style={styles.conditionsContainer}>
         <Text style={styles.sectionTitle}>
-          Conditions de lancement de partie
+          {t('pending_room.game_status.title')}
         </Text>
         <View style={styles.conditionItem}>
           <Text style={styles.conditionText}>{getPlayersConditionText()}</Text>
@@ -90,7 +92,7 @@ export function GameStatus({ roomId }: GameStatusProps) {
         <Button
           color="secondary"
           onPress={handleStartRoom}
-          text="Lancer la partie"
+          text={t('pending_room.game_status.start_button')}
           disabled={
             !roomHasEnoughMissions() ||
             !room.data?.hasEnoughPlayers ||
