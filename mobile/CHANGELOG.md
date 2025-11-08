@@ -1,3 +1,9 @@
+## [2.9.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.5...killerparty-mobile@v2.9.0) (2025-11-08)
+
+### Features
+
+* enhance player scoring display and mission switching functionality ([ceb516f](https://github.com/miskoune/killerparty/commit/ceb516f818dfd979f88dd8a457ed7bb4eefa2db1))
+
 ## [2.8.5](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.4...killerparty-mobile@v2.8.5) (2025-11-08)
 
 ### Bug Fixes
