@@ -119,7 +119,7 @@ export function EndedRoom() {
                   <Text style={styles.winnerName}>{room.data.winner.name}</Text>
                   {room.data.winner.points !== undefined && (
                     <Text style={styles.winnerPoints}>
-                      ⭐ {room.data.winner.points} {t('ended_room.points')}
+                      {room.data.winner.points} {t('ended_room.points')}
                     </Text>
                   )}
                   <Text style={styles.winnerSubtitle}>
@@ -186,7 +186,7 @@ export function EndedRoom() {
                         <>
                           <Text style={styles.playerDetailsSeparator}>•</Text>
                           <Text style={styles.playerPoints}>
-                            ⭐ {player.points} {t('ended_room.points')}
+                            {player.points} {t('ended_room.points')}
                           </Text>
                         </>
                       )}

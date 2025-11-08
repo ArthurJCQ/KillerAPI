@@ -210,6 +210,9 @@
   },
   "in_game": {
     "title": "Survive or die",
+    "player_list": {
+      "title": "Players in game"
+    },
     "player_score": {
       "you": "You",
       "points": "points",
@@ -233,7 +236,6 @@
     "mission_view": {
       "your_target": "Your target is ",
       "mission_label": "Mission your target must complete:",
-      "warning": "Warning! You are also someone else's target. Stay vigilant and be wary of other players!",
       "switch_mission": {
         "title": "Change mission",
         "info": "You can only change mission once per target.",

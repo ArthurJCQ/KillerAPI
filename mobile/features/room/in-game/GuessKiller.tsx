@@ -10,7 +10,6 @@ import {
 } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
@@ -128,7 +127,6 @@ export function GuessKiller({ alivePlayers }: GuessKillerProps) {
                   ]}
                   onPress={() => handleSelectPlayer(item)}
                 >
-                  <Avatar avatarId={item.avatar} size={50} />
                   <Text style={styles.playerName}>{item.name}</Text>
                   {selectedPlayer?.id === item.id && (
                     <View style={styles.checkmark}>

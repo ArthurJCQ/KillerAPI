@@ -20,7 +20,7 @@ import { useGetSession } from '@/shared/hooks/useGetSession';
 
 import { useGetRoom } from '../../hooks/useGetRoom';
 import { useLeaveRoom } from '../../hooks/useLeaveRoom';
-import { GameStats } from '../GameStats';
+import { PlayerList } from '../player-list';
 import { PlayerScore } from '../PlayerScore';
 
 export function Dead() {
@@ -70,13 +70,8 @@ export function Dead() {
         >
           <Header title={t('in_game.dead_view.title')} />
 
-          <PlayerScore />
-
           <View style={styles.mainContent}>
-            <Image
-              source={require('../images/dead.png')}
-              style={styles.image}
-            />
+            <Image source={require('./images/dead.png')} style={styles.image} />
 
             <Text style={styles.description}>
               {t('in_game.dead_view.message')}
@@ -99,7 +94,9 @@ export function Dead() {
               </View>
             )}
           </View>
-          <GameStats />
+          <View style={styles.divider} />
+          <PlayerScore />
+          <PlayerList />
         </ScrollView>
 
         <View style={[styles.bottomActions, { paddingBottom: insets.bottom }]}>
@@ -147,6 +144,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.secondaryBackgroundColor,
     padding: 20,
     borderRadius: 12,
+    marginBottom: 20,
   },
   info_title: {
     fontSize: 16,
@@ -182,5 +180,10 @@ const styles = StyleSheet.create({
   image: {
     width: 200,
     height: 200,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: COLORS.inputBorderColor,
+    marginVertical: 20,
   },
 });

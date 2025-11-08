@@ -16,8 +16,8 @@ import { useLeaveRoom } from '../hooks/useLeaveRoom';
 import { ErrorState } from '../state/ErrorState';
 
 import { Actions } from './actions';
-import { GameStats } from './GameStats';
 import { MissionView } from './MissionView';
+import { PlayerList } from './player-list';
 import { Dead } from './player-status/Dead';
 import { Dying } from './player-status/Dying';
 import { Spectating } from './player-status/Spectating';
@@ -92,15 +92,14 @@ export function InGameRoom() {
               onPress: () => router.push(`/room/${roomId}/in-game/settings`),
             }}
           />
-
-          <PlayerScore />
-
           <MissionView
             roomId={roomId}
             mission={session.data.assignedMission}
             targetPlayer={session.data.target}
           />
-          <GameStats />
+          <View style={styles.divider} />
+          <PlayerScore />
+          <PlayerList blurred={true} />
         </ScrollView>
         <Actions roomId={roomId} />
       </FadeInView>
@@ -121,5 +120,10 @@ const styles = StyleSheet.create({
   },
   scrollViewContent: {
     flexGrow: 1,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: COLORS.inputBorderColor,
+    marginVertical: 20,
   },
 });

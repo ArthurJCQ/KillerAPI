@@ -1,0 +1,17 @@
+export const FAKE_NAMES = [
+  'Alex',
+  'Sam',
+  'Jordan',
+  'Taylor',
+  'Morgan',
+  'Casey',
+  'Riley',
+  'Quinn',
+  'Avery',
+  'Parker',
+  'Charlie',
+  'Skylar',
+  'River',
+  'Blake',
+  'Phoenix',
+];

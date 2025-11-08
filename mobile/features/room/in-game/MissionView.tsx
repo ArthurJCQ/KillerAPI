@@ -103,13 +103,6 @@ export function MissionView({
             </TouchableOpacity>
           </View>
         </View>
-
-        {/* Warning */}
-        <View style={styles.warningContainer}>
-          <Text style={styles.warningText}>
-            {t('in_game.mission_view.warning')}
-          </Text>
-        </View>
       </View>
 
       {/* Switch Mission Modal */}
@@ -183,7 +176,7 @@ export function MissionView({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
+    paddingHorizontal: 20,
   },
   missionContainer: {
     flex: 1,
@@ -245,28 +238,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontWeight: '400',
     textAlign: 'justify',
-  },
-
-  // Warning
-  warningContainer: {
-    backgroundColor: '#2B1D1A',
-    borderRadius: 15,
-    padding: 16,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    borderWidth: 1,
-    borderColor: '#FF6B6B',
-    shadowColor: '#FF6B6B',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-  },
-  warningText: {
-    fontSize: 13,
-    color: '#FFB3B3',
-    lineHeight: 18,
-    flex: 1,
-    fontWeight: '500',
   },
 
   // Modal Styles

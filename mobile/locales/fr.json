@@ -210,6 +210,9 @@
   },
   "in_game": {
     "title": "Survivre ou mourir",
+    "player_list": {
+      "title": "Liste des joueurs en jeu"
+    },
     "player_score": {
       "you": "Vous",
       "points": "points",
@@ -233,7 +236,6 @@
     "mission_view": {
       "your_target": "Votre cible est ",
       "mission_label": "Mission que doit remplir votre cible :",
-      "warning": "Attention ! Vous êtes aussi la cible de quelqu'un d'autre. Restez vigilant et méfiez-vous des autres joueurs !",
       "switch_mission": {
         "title": "Changer de mission",
         "info": "Vous ne pouvez changer de mission qu'une seule fois par cible.",

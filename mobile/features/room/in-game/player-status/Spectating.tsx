@@ -17,7 +17,7 @@ import { Header } from '@/shared/components/Header';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
 import { useGetRoom } from '../../hooks/useGetRoom';
-import { GameStats } from '../GameStats';
+import { PlayerList } from '../player-list';
 
 export function Spectating() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
@@ -54,7 +54,7 @@ export function Spectating() {
           {/* Game Master Info */}
           <View style={styles.gameMasterCard}>
             <Image
-              source={require('../images/admin.png')}
+              source={require('./images/admin.png')}
               style={styles.image}
             />
             <Text style={styles.game_master_title}>
@@ -75,7 +75,7 @@ export function Spectating() {
             </Text>
           </View>
 
-          <GameStats />
+          <PlayerList />
         </ScrollView>
       </FadeInView>
     </View>

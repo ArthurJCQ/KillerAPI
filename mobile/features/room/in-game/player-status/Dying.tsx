@@ -69,7 +69,7 @@ export function Dying() {
 
           <View style={styles.mainContent}>
             <Image
-              source={require('../images/dying.png')}
+              source={require('./images/dying.png')}
               style={styles.image}
             />
 
