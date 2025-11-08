@@ -25,11 +25,16 @@ import { useSwitchMission } from '../hooks/useSwitchMission';
 interface MissionViewProps {
   mission: Mission;
   targetPlayer: TargetPlayer;
+  roomId: string;
 }
 
-export function MissionView({ mission, targetPlayer }: MissionViewProps) {
+export function MissionView({
+  mission,
+  targetPlayer,
+  roomId,
+}: MissionViewProps) {
   const [showSwitchModal, setShowSwitchModal] = useState(false);
-  const switch_mission = useSwitchMission();
+  const switchMission = useSwitchMission(roomId);
   const { handleError } = useErrorHandler();
   const session = useGetSession();
   const { t } = useTranslation();
@@ -55,11 +60,9 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
     trackEvent.track('Mission Switched', {
       oldMission: mission.content,
     });
-    switch_mission.mutate(session.data.id, {
+    switchMission.mutate(session.data.id, {
       onError: handleError,
-      onSuccess: () => {
-        setShowSwitchModal(false);
-      },
+      onSuccess: () => setShowSwitchModal(false),
     });
   };
   return (
@@ -164,15 +167,12 @@ export function MissionView({ mission, targetPlayer }: MissionViewProps) {
             <Text style={styles.modalMessage}>
               {t('in_game.mission_view.switch_mission.confirm')}
             </Text>
-
-            <View style={styles.modalButtons}>
-              <Button
-                text={t('in_game.mission_view.switch_mission.button')}
-                onPress={handleConfirmSwitch}
-                color="secondary"
-                isLoading={switch_mission.isPending}
-              />
-            </View>
+            <Button
+              text={t('in_game.mission_view.switch_mission.button')}
+              onPress={handleConfirmSwitch}
+              color="secondary"
+              isLoading={switchMission.isPending}
+            />
           </TouchableOpacity>
         </TouchableOpacity>
       </Modal>
@@ -351,9 +351,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 12,
     lineHeight: 22,
-  },
-  modalButtons: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

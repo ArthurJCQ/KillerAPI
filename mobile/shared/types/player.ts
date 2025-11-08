@@ -6,6 +6,7 @@ export interface Player {
   status: PlayerStatus;
   avatar: string;
   hasAtLeastOneMission: boolean;
+  points?: number;
 }
 
 export type TargetPlayer = Pick<Player, 'id' | 'name' | 'avatar'>;

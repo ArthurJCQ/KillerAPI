@@ -21,6 +21,7 @@ import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useGetRoom } from '../../hooks/useGetRoom';
 import { useLeaveRoom } from '../../hooks/useLeaveRoom';
 import { GameStats } from '../GameStats';
+import { PlayerScore } from '../PlayerScore';
 
 export function Dead() {
   const insets = useSafeAreaInsets();
@@ -68,6 +69,8 @@ export function Dead() {
           }
         >
           <Header title={t('in_game.dead_view.title')} />
+
+          <PlayerScore />
 
           <View style={styles.mainContent}>
             <Image
@@ -129,7 +132,6 @@ const styles = StyleSheet.create({
   mainContent: {
     flex: 1,
     paddingHorizontal: 20,
-    paddingVertical: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -178,7 +180,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   image: {
-    width: 300,
-    height: 300,
+    width: 200,
+    height: 200,
   },
 });

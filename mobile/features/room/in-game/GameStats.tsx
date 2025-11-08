@@ -102,6 +102,13 @@ export function GameStats() {
                       {getPlayerStatusText(player.status)}
                     </Text>
                   </View>
+                  {player.points !== undefined && (
+                    <View style={styles.playerPointsContainer}>
+                      <Text style={styles.playerPoints}>
+                        ⭐ {player.points} {t('in_game.game_stats.points')}
+                      </Text>
+                    </View>
+                  )}
                 </View>
               </View>
             ))}
@@ -151,6 +158,15 @@ export function GameStats() {
                       {getPlayerStatusText(player.status)}
                     </Text>
                   </View>
+                  {player.points !== undefined && (
+                    <View style={styles.playerPointsContainer}>
+                      <Text
+                        style={[styles.playerPoints, styles.killedPlayerPoints]}
+                      >
+                        ⭐ {player.points} {t('in_game.game_stats.points')}
+                      </Text>
+                    </View>
+                  )}
                 </View>
               </View>
             ))}
@@ -233,5 +249,16 @@ const styles = StyleSheet.create({
   playerStatus: {
     fontSize: 14,
     fontWeight: '500',
+  },
+  playerPointsContainer: {
+    marginTop: 6,
+  },
+  playerPoints: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: COLORS.buttonPrimaryColor,
+  },
+  killedPlayerPoints: {
+    color: COLORS.textSecondaryColor,
   },
 });

@@ -1,26 +1,16 @@
 {
   "common": {
-    "next": "Suivant",
-    "confirm": "Confirmer",
-    "cancel": "Annuler",
-    "save": "Sauvegarder",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "loading": "Chargement...",
-    "error": "Erreur",
     "admin": "Admin",
     "you": "Vous",
     "player": "joueur",
     "players": "joueurs",
     "mission": "mission",
-    "missions": "missions",
-    "unknown": "Inconnu"
+    "missions": "missions"
   },
   "home": {
     "title": "KILLERPARTY",
     "subtitle": "Le jeu d'assassinat entre amis",
     "greeting": "Bonjour,",
-    "settings": "Paramètres",
     "start_game": "Commencer une partie",
     "start": "Commencer"
   },
@@ -50,16 +40,14 @@
           "description": "Killerparty est un jeu social multi-joueurs. Vous jouez une partie en temps réel avec vos amis."
         },
         "target_and_mission": {
-          "title": "Cible et mission",
-          "description": "Au début d'une partie, vous recevrez le nom d'un autre joueur ainsi qu'une mission. Gardez ces informations secrètes !"
+          "title": "Cible et mission"
         },
         "missions": {
           "title": "Les missions",
           "description": "Selon le mode de jeu choisi, les missions seront créées par le maître de jeu ou par les joueurs.\n Elles seront ensuite distribuées aléatoirement entre les joueurs."
         },
         "eliminate_target": {
-          "title": "Eliminer votre cible",
-          "description": "Pour éliminer votre cible, vous devez lui faire accomplir la mission qui vous a été assignée (ex : faire un high-five...). Votre cible ne doit pas se rendre compte que c'est une mission !"
+          "title": "Eliminer votre cible"
         },
         "elimination": {
           "title": "Élimination",
@@ -104,13 +92,11 @@
   "settings": {
     "title": "Paramètres",
     "your_info": "Vos informations",
-    "language": "Langue",
     "language_description": "Choisissez la langue de l'application",
     "edit_avatar": "Modifier votre avatar",
     "update": "Mettre à jour",
     "delete_profile": "Supprimer mon profil",
     "review_tutorial": "Revoir le tutoriel",
-    "return_to_room": "Retourner à la partie",
     "choose_avatar": "Choisir un avatar",
     "delete_confirm": {
       "title": "Supprimer mon profil",
@@ -122,9 +108,6 @@
   "pending_room": {
     "title": "En attente des joueurs",
     "room_code": {
-      "info": "Le code pour rejoindre cette partie est {{roomCode}}.",
-      "copied": "Code copié!",
-      "copied_message": "Le code \"{{roomCode}}\" a été copié dans le presse-papier.",
       "share_button": "Partager le code de la partie"
     },
     "share_code": {
@@ -148,8 +131,6 @@
     "game_status": {
       "title": "Conditions de lancement de partie",
       "start_button": "Lancer la partie",
-      "cannot_start_title": "Impossible de lancer la partie",
-      "cannot_start_message": "Seul l'administrateur peut lancer la partie.",
       "conditions": {
         "players_free_for_all": "Trois joueurs minimum",
         "players_game_master": "Trois joueurs minimum (sans le maître de jeu)",
@@ -165,17 +146,6 @@
       "add_button": "Ajouter une mission",
       "count_one": "{{count}} mission",
       "count_other": "{{count}} missions",
-      "empty": "Aucune mission dans la partie",
-      "error": {
-        "title": "Erreur",
-        "message": "Impossible de charger les missions. Veuillez réessayer.",
-        "empty_mission": "Veuillez saisir le contenu de la mission"
-      },
-      "loading": "Chargement des missions...",
-      "not_found": {
-        "title": "Partie introuvable",
-        "message": "Cette partie n'existe pas."
-      },
       "tutorial": {
         "title": "Comment créer de bonnes missions ?",
         "tip1": {
@@ -240,6 +210,26 @@
   },
   "in_game": {
     "title": "Survivre ou mourir",
+    "player_score": {
+      "you": "Vous",
+      "points": "points",
+      "how_points_work": "Comment fonctionnent les points ?"
+    },
+    "points_explanation": {
+      "title": "Système de points",
+      "sections": {
+        "basic_elimination": {
+          "title": "Élimination basique",
+          "description": "Lorsque vous éliminez avec succès votre cible en accomplissant votre mission, vous gagnez",
+          "points": " 10 points"
+        },
+        "mission_switch": {
+          "title": "Changement de mission",
+          "description": "Si vous changez de mission avant d'éliminer votre cible, vos points d'élimination seront réduits à",
+          "points": " 5 points"
+        }
+      }
+    },
     "mission_view": {
       "your_target": "Votre cible est ",
       "mission_label": "Mission que doit remplir votre cible :",
@@ -250,7 +240,7 @@
         "penalty": "En changeant de mission, vous ne gagnerez plus que 5 points au lieu de 10 points pour cette elimination.",
         "current_mission": "Mission actuelle :",
         "confirm": "Voulez-vous vraiment changer de mission ?",
-        "button": "Confirmer",
+        "button": "Changer de mission",
         "already_switched": "Vous avez déjà changé de mission pour cette cible.",
         "already_switched_message": "Vous ne pouvez changer de mission qu'une seule fois par cible."
       }
@@ -271,10 +261,11 @@
       "confirm": "Confirmer mon choix"
     },
     "game_stats": {
-      "alive": "💚 Joueurs en vie ({{count}})",
+      "alive": "Joueurs en vie ({{count}})",
       "alive_description": "Ces joueurs sont encore dans la partie et tentent de survivre",
-      "killed": "💀 Joueurs éliminés ({{count}})",
+      "killed": "Joueurs éliminés ({{count}})",
       "killed_description": "Ces joueurs ont été éliminés et ne peuvent plus jouer",
+      "points": "pts",
       "status": {
         "alive": "Vivant",
         "killed": "Éliminé",
@@ -311,13 +302,6 @@
     },
     "settings": {
       "title": "Paramètres",
-      "room_info": "Informations de la partie",
-      "room_name": "Nom de la partie :",
-      "room_code": "Code de la partie :",
-      "status": "Statut :",
-      "status_in_game": "En cours",
-      "status_pending": "En attente",
-      "players_count": "Joueurs :",
       "admin": "Administration",
       "player_management": "Gestion des joueurs",
       "player_management_desc": "Excluez les joueurs inactifs qui ne participent plus à la partie.",
@@ -336,6 +320,7 @@
     "players": "Joueurs",
     "missions": "Missions",
     "ranking": "Classement final",
+    "points": "pts",
     "new_game": "Nouvelle partie",
     "status": {
       "alive": "Vivant",

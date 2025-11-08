@@ -1,26 +1,16 @@
 {
   "common": {
-    "next": "Next",
-    "confirm": "Confirm",
-    "cancel": "Cancel",
-    "save": "Save",
-    "delete": "Delete",
-    "edit": "Edit",
-    "loading": "Loading...",
-    "error": "Error",
     "admin": "Admin",
     "you": "You",
     "player": "player",
     "players": "players",
     "mission": "mission",
-    "missions": "missions",
-    "unknown": "Unknown"
+    "missions": "missions"
   },
   "home": {
     "title": "KILLERPARTY",
     "subtitle": "The assassination game between friends",
     "greeting": "Hello,",
-    "settings": "Settings",
     "start_game": "Start a game",
     "start": "Start"
   },
@@ -50,16 +40,14 @@
           "description": "Killerparty is a social multiplayer game. You play in real-time with your friends."
         },
         "target_and_mission": {
-          "title": "Target and mission",
-          "description": "At the start of a game, you'll receive another player's name and a mission. Keep this information secret!"
+          "title": "Target and mission"
         },
         "missions": {
           "title": "Missions",
           "description": "Depending on the chosen game mode, missions will be created by the game master or by the players.\n They will then be randomly distributed among the players."
         },
         "eliminate_target": {
-          "title": "Eliminate your target",
-          "description": "To eliminate your target, you must make them complete the mission assigned to you (e.g., give a high-five...). Your target must not realize it's a mission!"
+          "title": "Eliminate your target"
         },
         "elimination": {
           "title": "Elimination",
@@ -104,13 +92,11 @@
   "settings": {
     "title": "Settings",
     "your_info": "Your information",
-    "language": "Language",
     "language_description": "Choose the app language",
     "edit_avatar": "Edit your avatar",
     "update": "Update",
     "delete_profile": "Delete my profile",
     "review_tutorial": "Review tutorial",
-    "return_to_room": "Return to room",
     "choose_avatar": "Choose an avatar",
     "delete_confirm": {
       "title": "Delete my profile",
@@ -122,9 +108,6 @@
   "pending_room": {
     "title": "Waiting for players",
     "room_code": {
-      "info": "The code to join this game is {{roomCode}}.",
-      "copied": "Code copied!",
-      "copied_message": "The code \"{{roomCode}}\" has been copied to clipboard.",
       "share_button": "Share code to let friends join"
     },
     "share_code": {
@@ -148,8 +131,6 @@
     "game_status": {
       "title": "Game start conditions",
       "start_button": "Start game",
-      "cannot_start_title": "Cannot start game",
-      "cannot_start_message": "Only the administrator can start the game.",
       "conditions": {
         "players_free_for_all": "Minimum of three players",
         "players_game_master": "Minimum of three players (excluding the game master)",
@@ -165,17 +146,6 @@
       "add_button": "Add mission",
       "count_one": "{{count}} mission",
       "count_other": "{{count}} missions",
-      "empty": "No missions in the game",
-      "error": {
-        "title": "Error",
-        "message": "Unable to load missions. Please try again.",
-        "empty_mission": "Please enter mission content"
-      },
-      "loading": "Loading missions...",
-      "not_found": {
-        "title": "Game not found",
-        "message": "This game does not exist."
-      },
       "tutorial": {
         "title": "How to create good missions?",
         "tip1": {
@@ -240,6 +210,26 @@
   },
   "in_game": {
     "title": "Survive or die",
+    "player_score": {
+      "you": "You",
+      "points": "points",
+      "how_points_work": "How do points work?"
+    },
+    "points_explanation": {
+      "title": "Points System",
+      "sections": {
+        "basic_elimination": {
+          "title": "Basic Elimination",
+          "description": "When you successfully eliminate your target by completing your mission, you earn",
+          "points": " 10 points"
+        },
+        "mission_switch": {
+          "title": "Mission Switch",
+          "description": "If you switch missions before eliminating your target, your elimination points will be reduced to",
+          "points": " 5 points"
+        }
+      }
+    },
     "mission_view": {
       "your_target": "Your target is ",
       "mission_label": "Mission your target must complete:",
@@ -250,7 +240,7 @@
         "penalty": "By changing mission, you will only earn 5 points instead of 10 points for this elimination.",
         "current_mission": "Current mission:",
         "confirm": "Do you really want to change mission?",
-        "button": "Confirm",
+        "button": "Switch mission",
         "already_switched": "You have already changed mission for this target.",
         "already_switched_message": "You can only change mission once per target."
       }
@@ -271,10 +261,11 @@
       "confirm": "Confirm my choice"
     },
     "game_stats": {
-      "alive": "💚 Players alive ({{count}})",
+      "alive": "Players alive ({{count}})",
       "alive_description": "These players are still in the game trying to survive",
-      "killed": "💀 Eliminated players ({{count}})",
+      "killed": "Eliminated players ({{count}})",
       "killed_description": "These players have been eliminated and can no longer play",
+      "points": "pts",
       "status": {
         "alive": "Alive",
         "killed": "Eliminated",
@@ -311,13 +302,6 @@
     },
     "settings": {
       "title": "Settings",
-      "room_info": "Game information",
-      "room_name": "Game name:",
-      "room_code": "Game code:",
-      "status": "Status:",
-      "status_in_game": "In progress",
-      "status_pending": "Pending",
-      "players_count": "Players:",
       "admin": "Administration",
       "player_management": "Player management",
       "player_management_desc": "Kick inactive players who are no longer participating in the game.",
@@ -336,6 +320,7 @@
     "players": "Players",
     "missions": "Missions",
     "ranking": "Final ranking",
+    "points": "pts",
     "new_game": "New game",
     "status": {
       "alive": "Alive",

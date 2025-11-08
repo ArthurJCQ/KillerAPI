@@ -21,6 +21,7 @@ import { MissionView } from './MissionView';
 import { Dead } from './player-status/Dead';
 import { Dying } from './player-status/Dying';
 import { Spectating } from './player-status/Spectating';
+import { PlayerScore } from './PlayerScore';
 
 export function InGameRoom() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
@@ -92,7 +93,10 @@ export function InGameRoom() {
             }}
           />
 
+          <PlayerScore />
+
           <MissionView
+            roomId={roomId}
             mission={session.data.assignedMission}
             targetPlayer={session.data.target}
           />

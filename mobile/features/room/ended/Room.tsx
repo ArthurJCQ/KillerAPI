@@ -83,8 +83,16 @@ export function EndedRoom() {
   }
 
   const sortedPlayers = room.data.players.sort((a, b) => {
+    // Winner always first
     if (a.id === room.data.winner?.id) return -1;
     if (b.id === room.data.winner?.id) return 1;
+
+    // Sort by points (descending)
+    const aPoints = a.points || 0;
+    const bPoints = b.points || 0;
+
+    if (aPoints !== bPoints) return bPoints - aPoints;
+
     return 0;
   });
 
@@ -109,6 +117,11 @@ export function EndedRoom() {
                 <Avatar avatarId={room.data.winner.avatar} size={100} />
                 <View style={styles.winnerInfo}>
                   <Text style={styles.winnerName}>{room.data.winner.name}</Text>
+                  {room.data.winner.points !== undefined && (
+                    <Text style={styles.winnerPoints}>
+                      ⭐ {room.data.winner.points} {t('ended_room.points')}
+                    </Text>
+                  )}
                   <Text style={styles.winnerSubtitle}>
                     {t('ended_room.congratulations')}
                   </Text>
@@ -160,14 +173,24 @@ export function EndedRoom() {
                         <Text style={styles.youBadge}>{t('common.you')}</Text>
                       )}
                     </View>
-                    <Text
-                      style={[
-                        styles.playerStatus,
-                        { color: getPlayerStatusColor(player.status) },
-                      ]}
-                    >
-                      {getPlayerStatusText(player.status)}
-                    </Text>
+                    <View style={styles.playerDetailsRow}>
+                      <Text
+                        style={[
+                          styles.playerStatus,
+                          { color: getPlayerStatusColor(player.status) },
+                        ]}
+                      >
+                        {getPlayerStatusText(player.status)}
+                      </Text>
+                      {player.points !== undefined && (
+                        <>
+                          <Text style={styles.playerDetailsSeparator}>•</Text>
+                          <Text style={styles.playerPoints}>
+                            ⭐ {player.points} {t('ended_room.points')}
+                          </Text>
+                        </>
+                      )}
+                    </View>
                   </View>
                 </View>
               ))}
@@ -239,6 +262,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: COLORS.buttonPrimaryColor,
     fontWeight: '600',
+  },
+  winnerPoints: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: COLORS.buttonPrimaryColor,
+    marginBottom: 8,
   },
 
   // Summary Section
@@ -334,6 +363,20 @@ const styles = StyleSheet.create({
   playerStatus: {
     fontSize: 14,
     fontWeight: '500',
+  },
+  playerDetailsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  playerDetailsSeparator: {
+    fontSize: 14,
+    color: COLORS.textSecondaryColor,
+  },
+  playerPoints: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: COLORS.buttonPrimaryColor,
   },
 
   // Actions Section

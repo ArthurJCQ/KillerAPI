@@ -83,9 +83,6 @@ export function RequestKill() {
                   <Text style={styles.targetName}>
                     {session.data.target.name}
                   </Text>
-                  <Text style={styles.targetLabel}>
-                    {session.data.assignedMission.content}
-                  </Text>
                 </View>
               </View>
             )}
@@ -169,7 +166,6 @@ const styles = StyleSheet.create({
   modalMessage: {
     fontSize: 16,
     color: COLORS.textPrimaryColor,
-    textAlign: 'center',
     marginBottom: 20,
     lineHeight: 22,
   },
@@ -213,10 +209,5 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.textPrimaryColor,
     marginBottom: 4,
-  },
-  targetLabel: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    fontWeight: '500',
   },
 });
