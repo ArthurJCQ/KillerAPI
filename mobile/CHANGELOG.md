@@ -1,3 +1,9 @@
+## [2.10.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.9.0...killerparty-mobile@v2.10.0) (2025-11-08)
+
+### Features
+
+* use score on players ([#1187](https://github.com/miskoune/killerparty/issues/1187)) ([29eca01](https://github.com/miskoune/killerparty/commit/29eca01d18fae598af648e8a25fa52b6065ddc54))
+
 ## [2.9.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.5...killerparty-mobile@v2.9.0) (2025-11-08)
 
 ### Features
