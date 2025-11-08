@@ -11,16 +11,15 @@ import {
 } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
+import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
-import { useGetRoom } from '../hooks/useGetRoom';
+import { useGetRoom } from '../../hooks/useGetRoom';
+import { GameStats } from '../GameStats';
 
-import { GameStats } from './GameStats';
-import SettingsIcon from './icons/settings.svg';
-
-export function SpectatingView() {
+export function Spectating() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const session = useGetSession();
   const room = useGetRoom(roomId);
@@ -55,7 +54,7 @@ export function SpectatingView() {
           {/* Game Master Info */}
           <View style={styles.gameMasterCard}>
             <Image
-              source={require('./images/admin.png')}
+              source={require('../images/admin.png')}
               style={styles.image}
             />
             <Text style={styles.game_master_title}>

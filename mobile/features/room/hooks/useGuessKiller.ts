@@ -4,7 +4,7 @@ import { PLAYER_ENDPOINT } from '@/constants/endpoints';
 import { request } from '@/shared/utils/request';
 
 interface GuessKillerPayload {
-  playerId: number;
+  playerId?: number;
   guessedPlayerId: number;
 }
 

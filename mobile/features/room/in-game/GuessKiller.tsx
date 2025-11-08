@@ -13,19 +13,19 @@ import { COLORS } from '@/constants/theme';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
+import { useGetSession } from '@/shared/hooks/useGetSession';
 import { type Player } from '@/shared/types/player';
-import { type Session } from '@/shared/types/session';
 import { trackEvent } from '@/utils/analytics';
 
 import { useGuessKiller } from '../hooks/useGuessKiller';
 
 interface GuessKillerProps {
-  session: Session;
   alivePlayers: Player[];
 }
 
-export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
-  const guess_killer = useGuessKiller();
+export function GuessKiller({ alivePlayers }: GuessKillerProps) {
+  const session = useGetSession();
+  const guessKiller = useGuessKiller();
   const { handleError } = useErrorHandler();
   const [showGuessModal, setShowGuessModal] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
@@ -45,9 +45,9 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
     trackEvent.track('Killer Guessed', {
       guessedPlayerName: selectedPlayer.name,
     });
-    guess_killer.mutate(
+    guessKiller.mutate(
       {
-        playerId: session.id,
+        playerId: session.data?.id,
         guessedPlayerId: selectedPlayer.id,
       },
       {
@@ -67,7 +67,7 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
 
   // Filter out the current player from the list
   const availablePlayers = alivePlayers.filter(
-    (player) => player.id !== session.id,
+    (player) => player.id !== session.data?.id,
   );
 
   return (
@@ -146,14 +146,14 @@ export function GuessKiller({ session, alivePlayers }: GuessKillerProps) {
                 style={[
                   styles.modalButton,
                   styles.confirmButton,
-                  (!selectedPlayer || guess_killer.isPending) &&
+                  (!selectedPlayer || guessKiller.isPending) &&
                     styles.disabledButton,
                 ]}
                 onPress={handleConfirmGuess}
-                disabled={!selectedPlayer || guess_killer.isPending}
+                disabled={!selectedPlayer || guessKiller.isPending}
               >
                 <Text style={styles.confirmButtonText}>
-                  {guess_killer.isPending
+                  {guessKiller.isPending
                     ? t('in_game.guess_killer.sending')
                     : t('in_game.guess_killer.confirm')}
                 </Text>

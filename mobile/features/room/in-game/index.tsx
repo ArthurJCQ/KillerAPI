@@ -2,9 +2,9 @@ import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
+import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { LoadingState } from '@/shared/components/LoadingState';
@@ -15,14 +15,12 @@ import { useGetRoom } from '../hooks/useGetRoom';
 import { useLeaveRoom } from '../hooks/useLeaveRoom';
 import { ErrorState } from '../state/ErrorState';
 
-import { DeadView } from './DeadView';
-import { DyingView } from './DyingView';
+import { Actions } from './actions';
 import { GameStats } from './GameStats';
-import { GuessKiller } from './GuessKiller';
-import SettingsIcon from './icons/settings.svg';
 import { MissionView } from './MissionView';
-import { RequestKill } from './RequestKill';
-import { SpectatingView } from './SpectatingView';
+import { Dead } from './player-status/Dead';
+import { Dying } from './player-status/Dying';
+import { Spectating } from './player-status/Spectating';
 
 export function InGameRoom() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
@@ -31,7 +29,6 @@ export function InGameRoom() {
   const leaveRoom = useLeaveRoom();
   const { handleError } = useErrorHandler();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
 
   const handleRefresh = () => {
@@ -58,11 +55,11 @@ export function InGameRoom() {
   }
 
   if (session.data?.status === 'SPECTATING') {
-    return <SpectatingView />;
+    return <Spectating />;
   }
 
   if (session.data?.status === 'DYING') {
-    return <DyingView session={session.data} />;
+    return <Dying />;
   }
 
   if (
@@ -70,7 +67,7 @@ export function InGameRoom() {
     !session.data?.assignedMission ||
     !session.data?.target
   ) {
-    return <DeadView />;
+    return <Dead />;
   }
 
   return (
@@ -101,25 +98,7 @@ export function InGameRoom() {
           />
           <GameStats />
         </ScrollView>
-        <View
-          style={{
-            marginBottom: insets.bottom + 10,
-            borderTopWidth: 1,
-            borderTopColor: COLORS.inputBorderColor,
-            gap: 12,
-          }}
-        >
-          <RequestKill session={session.data} />
-          {room.data?.players.filter((player) => player.status === 'ALIVE')
-            .length > 2 && (
-            <GuessKiller
-              session={session.data}
-              alivePlayers={room.data?.players.filter(
-                (player) => player.status === 'ALIVE',
-              )}
-            />
-          )}
-        </View>
+        <Actions roomId={roomId} />
       </FadeInView>
     </View>
   );

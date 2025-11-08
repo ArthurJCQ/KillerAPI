@@ -15,4 +15,5 @@ export interface Session {
   assignedMission?: Mission;
   expoPushToken?: string;
   missionSwitchUsed?: boolean;
+  points?: number;
 }

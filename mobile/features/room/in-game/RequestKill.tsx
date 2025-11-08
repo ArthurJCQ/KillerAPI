@@ -6,16 +6,13 @@ import { COLORS } from '@/constants/theme';
 import { Avatar } from '@/shared/components/Avatar';
 import { Button } from '@/shared/components/Button';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { type Session } from '@/shared/types/session';
+import { useGetSession } from '@/shared/hooks/useGetSession';
 import { trackEvent } from '@/utils/analytics';
 
 import { useKillTargetRequest } from '../hooks/useKillTargetRequest';
 
-interface RequestKillProps {
-  session: Session;
-}
-
-export function RequestKill({ session }: RequestKillProps) {
+export function RequestKill() {
+  const session = useGetSession();
   const killTargetRequest = useKillTargetRequest();
   const { handleError } = useErrorHandler();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -26,10 +23,12 @@ export function RequestKill({ session }: RequestKillProps) {
   };
 
   const handleKillPlayer = () => {
-    if (!session.target) return;
+    if (!session.data?.target) return;
 
-    trackEvent.track('Kill Request Sent', { targetName: session.target.name });
-    killTargetRequest.mutate(session.id, {
+    trackEvent.track('Kill Request Sent', {
+      targetName: session.data.target.name,
+    });
+    killTargetRequest.mutate(session.data.id, {
       onError: handleError,
       onSuccess: () => setShowConfirmModal(false),
     });
@@ -77,13 +76,15 @@ export function RequestKill({ session }: RequestKillProps) {
             </Text>
 
             {/* Target Player Info */}
-            {session.target && session.assignedMission && (
+            {session.data?.target && session.data?.assignedMission && (
               <View style={styles.targetInfo}>
-                <Avatar avatarId={session.target.avatar} size={60} />
+                <Avatar avatarId={session.data.target.avatar} size={60} />
                 <View style={styles.targetDetails}>
-                  <Text style={styles.targetName}>{session.target.name}</Text>
+                  <Text style={styles.targetName}>
+                    {session.data.target.name}
+                  </Text>
                   <Text style={styles.targetLabel}>
-                    {session.assignedMission.content}
+                    {session.data.assignedMission.content}
                   </Text>
                 </View>
               </View>
@@ -91,7 +92,7 @@ export function RequestKill({ session }: RequestKillProps) {
 
             <Text style={styles.modalMessage}>
               {t('in_game.request_kill.message', {
-                targetName: session.target?.name,
+                targetName: session.data?.target?.name,
               })}
             </Text>
 

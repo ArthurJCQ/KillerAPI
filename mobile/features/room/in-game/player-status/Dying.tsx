@@ -17,21 +17,15 @@ import { Header } from '@/shared/components/Header';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
-import { type Session } from '@/shared/types/session';
 import { trackEvent } from '@/utils/analytics';
 
-import { useKillContest } from '../hooks/useKillContest';
+import { useKillContest } from '../../hooks/useKillContest';
+import { ConfirmationModal } from '../modals/ConfirmationModal';
 
-import { ConfirmationModal } from './modals/ConfirmationModal';
-
-interface DyingViewProps {
-  session: Session;
-}
-
-export function DyingView({ session }: DyingViewProps) {
+export function Dying() {
   const insets = useSafeAreaInsets();
   const { handleError } = useErrorHandler();
-  const sessionQuery = useGetSession();
+  const session = useGetSession();
   const updatePlayer = useUpdatePlayer();
   const killContest = useKillContest();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -40,7 +34,7 @@ export function DyingView({ session }: DyingViewProps) {
   const handleApproveKill = () => {
     trackEvent.track('Death Confirmed');
     updatePlayer.mutate(
-      { id: session.id, status: 'KILLED' },
+      { id: session.data?.id, status: 'KILLED' },
       { onError: handleError, onSuccess: () => setShowConfirmModal(false) },
     );
   };
@@ -55,7 +49,7 @@ export function DyingView({ session }: DyingViewProps) {
 
   const handleContestKill = () => {
     trackEvent.track('Kill Contested');
-    killContest.mutate(session.id, { onError: handleError });
+    killContest.mutate(session.data?.id, { onError: handleError });
   };
 
   return (
@@ -66,8 +60,8 @@ export function DyingView({ session }: DyingViewProps) {
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
-              refreshing={sessionQuery.isPending}
-              onRefresh={sessionQuery.refetch}
+              refreshing={session.isPending}
+              onRefresh={session.refetch}
             />
           }
         >
@@ -75,7 +69,7 @@ export function DyingView({ session }: DyingViewProps) {
 
           <View style={styles.mainContent}>
             <Image
-              source={require('./images/dying.png')}
+              source={require('../images/dying.png')}
               style={styles.image}
             />
 

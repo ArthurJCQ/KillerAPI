@@ -18,12 +18,11 @@ import { Header } from '@/shared/components/Header';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
-import { useGetRoom } from '../hooks/useGetRoom';
-import { useLeaveRoom } from '../hooks/useLeaveRoom';
+import { useGetRoom } from '../../hooks/useGetRoom';
+import { useLeaveRoom } from '../../hooks/useLeaveRoom';
+import { GameStats } from '../GameStats';
 
-import { GameStats } from './GameStats';
-
-export function DeadView() {
+export function Dead() {
   const insets = useSafeAreaInsets();
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const { handleError } = useErrorHandler();
@@ -71,7 +70,10 @@ export function DeadView() {
           <Header title={t('in_game.dead_view.title')} />
 
           <View style={styles.mainContent}>
-            <Image source={require('./images/dead.png')} style={styles.image} />
+            <Image
+              source={require('../images/dead.png')}
+              style={styles.image}
+            />
 
             <Text style={styles.description}>
               {t('in_game.dead_view.message')}
