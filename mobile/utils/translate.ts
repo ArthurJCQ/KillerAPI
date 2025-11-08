@@ -13,15 +13,15 @@ export async function getUserLocale() {
 
   const storedLocale = await AsyncStorage.getItem(LOCALE_STORAGE_KEY);
 
+  if (storedLocale) {
+    return storedLocale;
+  }
+
   if (
     userLocale?.languageCode &&
     AVAILABLE_LOCALES.includes(userLocale.languageCode)
   ) {
     return userLocale?.languageCode;
-  }
-
-  if (storedLocale && AVAILABLE_LOCALES.includes(storedLocale)) {
-    return storedLocale;
   }
 
   return storedLocale ?? ENGLISH_LOCALE;
