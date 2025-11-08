@@ -110,6 +110,7 @@
     "update": "Update",
     "delete_profile": "Delete my profile",
     "review_tutorial": "Review tutorial",
+    "return_to_room": "Return to room",
     "choose_avatar": "Choose an avatar",
     "delete_confirm": {
       "title": "Delete my profile",
@@ -122,6 +123,17 @@
     "title": "Waiting for players",
     "room_code": {
       "info": "The code to join this game is {{roomCode}}.",
+      "copied": "Code copied!",
+      "copied_message": "The code \"{{roomCode}}\" has been copied to clipboard.",
+      "share_button": "Share code to let friends join"
+    },
+    "share_code": {
+      "title": "Invite your friends to play",
+      "qr_title": "Scan QR Code",
+      "qr_description": "Players can scan this QR Code to quickly join the game",
+      "code_title": "Or share the code",
+      "code_description": "Copy and share this code with your friends to invite them to join",
+      "copy_button": "Copy code",
       "copied": "Code copied!",
       "copied_message": "The code \"{{roomCode}}\" has been copied to clipboard."
     },
@@ -151,8 +163,8 @@
       "add_new": "Create a new mission",
       "add_new_description": "New missions to add to the game.",
       "add_button": "Add mission",
-      "count": "{{count}} mission",
-      "count_plural": "{{count}} missions",
+      "count_one": "{{count}} mission",
+      "count_other": "{{count}} missions",
       "empty": "No missions in the game",
       "error": {
         "title": "Error",
@@ -163,6 +175,27 @@
       "not_found": {
         "title": "Game not found",
         "message": "This game does not exist."
+      },
+      "tutorial": {
+        "title": "How to create good missions?",
+        "tip1": {
+          "title": "Be creative and realistic",
+          "description": "The best missions are those that can happen naturally during a conversation or activity."
+        },
+        "tip2": {
+          "title": "Keep them simple",
+          "description": "A mission that's too complex will be hard to accomplish discreetly. Favor short and subtle actions."
+        },
+        "tip3": {
+          "title": "Avoid impossible missions",
+          "description": "Don't write missions that require specific context (e.g., being in the kitchen) or that are embarrassing."
+        },
+        "examples": {
+          "title": "Examples of good missions:",
+          "example1": "Make your target say \"absolutely\"",
+          "example2": "Give your target a high-five",
+          "example3": "Make your target repeat a phrase"
+        }
       }
     },
     "settings": {

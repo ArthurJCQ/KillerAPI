@@ -1,4 +1,4 @@
-import { Missions } from '@/features/room/pending/Missions';
+import { Missions } from '@/features/room/pending/missions';
 
 export default function MissionsPage() {
   return <Missions />;

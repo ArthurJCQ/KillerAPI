@@ -14,7 +14,7 @@ import { COLORS } from '@/constants/theme';
 import BackIcon from '../assets/icons/back.svg';
 
 interface Props {
-  title: string;
+  title?: string;
   showBackButton?: boolean;
   onBackPress?: () => void;
   rightAction?: {
@@ -65,7 +65,7 @@ export function Header({
       ) : (
         <View style={styles.placeholder} />
       )}
-      <Text style={styles.title}>{title}</Text>
+      {title && <Text style={styles.title}>{title}</Text>}
       {rightAction ? (
         <Pressable
           onPress={handleRightActionPress}

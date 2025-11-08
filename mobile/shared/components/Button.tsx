@@ -13,7 +13,7 @@ import {
 
 interface Props {
   onPress: () => void | Promise<void>;
-  color: 'primary' | 'secondary' | 'destructive';
+  color: 'primary' | 'secondary' | 'destructive' | 'success';
   text?: string;
   disabled?: boolean;
   customStyle?: StyleProp<ViewStyle>;
@@ -58,6 +58,18 @@ const GRADIENT_COLORS = {
       'rgba(90, 25, 25, 0.75)',
       'rgba(80, 20, 20, 0.7)',
       'rgba(70, 15, 15, 0.65)',
+    ] as const,
+  },
+  success: {
+    normal: [
+      'rgba(20, 80, 20, 0.7)',
+      'rgba(15, 70, 15, 0.65)',
+      'rgba(10, 60, 10, 0.6)',
+    ] as const,
+    pressed: [
+      'rgba(25, 90, 25, 0.75)',
+      'rgba(20, 80, 20, 0.7)',
+      'rgba(15, 70, 15, 0.65)',
     ] as const,
   },
 } as const;

@@ -110,6 +110,7 @@
     "update": "Mettre à jour",
     "delete_profile": "Supprimer mon profil",
     "review_tutorial": "Revoir le tutoriel",
+    "return_to_room": "Retourner à la partie",
     "choose_avatar": "Choisir un avatar",
     "delete_confirm": {
       "title": "Supprimer mon profil",
@@ -123,6 +124,17 @@
     "room_code": {
       "info": "Le code pour rejoindre cette partie est {{roomCode}}.",
       "copied": "Code copié!",
+      "copied_message": "Le code \"{{roomCode}}\" a été copié dans le presse-papier.",
+      "share_button": "Partager le code de la partie"
+    },
+    "share_code": {
+      "title": "Invitez vos amis à jouer",
+      "qr_title": "Scanner le QR Code",
+      "qr_description": "Les joueurs peuvent scanner ce QR Code pour rejoindre rapidement la partie",
+      "code_title": "Ou partager le code",
+      "code_description": "Copiez et partagez ce code avec vos amis pour les inviter à rejoindre",
+      "copy_button": "Copier le code",
+      "copied": "Code copié !",
       "copied_message": "Le code \"{{roomCode}}\" a été copié dans le presse-papier."
     },
     "players": {
@@ -151,8 +163,8 @@
       "add_new": "Créer une nouvelle mission",
       "add_new_description": "Nouvelles missions à ajouter à la partie.",
       "add_button": "Ajouter une mission",
-      "count": "{{count}} mission",
-      "count_plural": "{{count}} missions",
+      "count_one": "{{count}} mission",
+      "count_other": "{{count}} missions",
       "empty": "Aucune mission dans la partie",
       "error": {
         "title": "Erreur",
@@ -163,6 +175,27 @@
       "not_found": {
         "title": "Partie introuvable",
         "message": "Cette partie n'existe pas."
+      },
+      "tutorial": {
+        "title": "Comment créer de bonnes missions ?",
+        "tip1": {
+          "title": "Soyez créatif et réaliste",
+          "description": "Les meilleures missions sont celles qui peuvent se produire naturellement dans une conversation ou une activité."
+        },
+        "tip2": {
+          "title": "Gardez-les simples",
+          "description": "Une mission trop complexe sera difficile à réaliser discrètement. Privilégiez des actions courtes et subtiles."
+        },
+        "tip3": {
+          "title": "Évitez les missions impossibles",
+          "description": "N'écrivez pas de missions qui nécessitent un contexte spécifique (ex: être dans la cuisine) ou qui sont embarrassantes."
+        },
+        "examples": {
+          "title": "Exemples de bonnes missions :",
+          "example1": "Faire dire « Tu as raison » à sa cible",
+          "example2": "Votre cible doit vous faire un bisou",
+          "example3": "Vous devez faire rire votre cible"
+        }
       }
     },
     "settings": {

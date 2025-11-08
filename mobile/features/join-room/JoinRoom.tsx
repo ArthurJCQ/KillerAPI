@@ -1,7 +1,7 @@
 import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import {
   View,
   TouchableWithoutFeedback,
@@ -20,12 +20,20 @@ import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { trackEvent } from '@/utils/analytics';
 
 export function JoinRoom() {
+  const { code } = useLocalSearchParams<{ code?: string }>();
   const [roomCode, setRoomCode] = useState('');
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
   const updatePlayer = useUpdatePlayer();
   const { data: session } = useGetSession();
   const { t } = useTranslation();
+
+  // Pre-fill room code if coming from deep link
+  useEffect(() => {
+    if (code) {
+      setRoomCode(code);
+    }
+  }, [code]);
 
   const handleRoomName = () => {
     trackEvent.track('Room Joined', { roomCode });
@@ -38,10 +46,23 @@ export function JoinRoom() {
     );
   };
 
+  const handleBackPress = () => {
+    if (code) {
+      trackEvent.track('Deep Link - Room Join - Canceled', { roomCode });
+      router.dismissTo('/');
+    } else {
+      router.back();
+    }
+  };
+
   return (
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Header title={t('join_room.title')} showBackButton />
+        <Header
+          title={t('join_room.title')}
+          showBackButton
+          onBackPress={handleBackPress}
+        />
         <TouchableWithoutFeedback>
           <View style={styles.view}>
             <Image

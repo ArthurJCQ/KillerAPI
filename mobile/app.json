@@ -22,7 +22,20 @@
         "backgroundColor": "#212328"
       },
       "package": "com.killerparty.mobile",
-      "googleServicesFile": "./google-services.json"
+      "googleServicesFile": "./google-services.json",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "killerparty",
+              "host": "join-room"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
     "plugins": [
       "expo-router",
@@ -46,14 +59,8 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": [
-              "en",
-              "fr"
-            ],
-            "android": [
-              "en",
-              "fr"
-            ]
+            "ios": ["en", "fr"],
+            "android": ["en", "fr"]
           }
         }
       ]

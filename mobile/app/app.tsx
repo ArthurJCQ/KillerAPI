@@ -7,6 +7,7 @@ import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
+import { useDeepLinks } from '@/shared/hooks/useDeepLinking';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { trackEvent } from '@/utils/analytics';
@@ -15,6 +16,8 @@ export default function App() {
   const insets = useSafeAreaInsets();
   const session = useGetSession();
   const updatePlayer = useUpdatePlayer();
+
+  useDeepLinks();
 
   useEffect(() => {
     const initTracking = async () => {

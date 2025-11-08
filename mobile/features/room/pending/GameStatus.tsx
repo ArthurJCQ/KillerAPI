@@ -1,15 +1,9 @@
 import { useTranslation } from '@miskoune/translate';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { Button } from '@/shared/components/Button';
-import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useGetSession } from '@/shared/hooks/useGetSession';
-import { trackEvent } from '@/utils/analytics';
 
 import { useGetRoom } from '../hooks/useGetRoom';
-
-import { useStartRoom } from './hooks/useStartRoom';
 
 interface GameStatusProps {
   roomId: string;
@@ -17,25 +11,7 @@ interface GameStatusProps {
 
 export function GameStatus({ roomId }: GameStatusProps) {
   const room = useGetRoom(roomId);
-  const startRoom = useStartRoom();
-  const { handleError } = useErrorHandler();
-  const session = useGetSession();
   const { t } = useTranslation();
-
-  const handleStartRoom = () => {
-    if (session.data?.id !== room.data?.admin.id) {
-      return Alert.alert(
-        t('pending_room.game_status.cannot_start_title'),
-        t('pending_room.game_status.cannot_start_message'),
-      );
-    }
-    trackEvent.track('Game Started', {
-      isGameMastered: room.data?.isGameMastered,
-      playerCount: room.data?.players.length,
-      missionCount: room.data?.missions.length,
-    });
-    startRoom.mutate(roomId, { onError: handleError });
-  };
 
   const getPlayersConditionText = () => {
     if (room.data?.isGameMastered) {
@@ -89,17 +65,6 @@ export function GameStatus({ roomId }: GameStatusProps) {
             {roomHasEnoughMissions() ? '✓' : '✗'}
           </Text>
         </View>
-        <Button
-          color="secondary"
-          onPress={handleStartRoom}
-          text={t('pending_room.game_status.start_button')}
-          disabled={
-            !roomHasEnoughMissions() ||
-            !room.data?.hasEnoughPlayers ||
-            startRoom.isPending
-          }
-          isLoading={startRoom.isPending}
-        />
       </View>
     </View>
   );
