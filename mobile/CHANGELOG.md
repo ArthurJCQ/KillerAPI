@@ -1,3 +1,5 @@
+## [2.8.4](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.3...killerparty-mobile@v2.8.4) (2025-11-08)
+
 ## [2.8.3](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.2...killerparty-mobile@v2.8.3) (2025-11-07)
 
 ### Bug Fixes
