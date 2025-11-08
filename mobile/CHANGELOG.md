@@ -1,3 +1,9 @@
+## [2.8.5](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.4...killerparty-mobile@v2.8.5) (2025-11-08)
+
+### Bug Fixes
+
+* use stored language before languageCode ([7b0e717](https://github.com/miskoune/killerparty/commit/7b0e717997b7414c75d0061f2495c768279f1fc4))
+
 ## [2.8.4](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.3...killerparty-mobile@v2.8.4) (2025-11-08)
 
 ## [2.8.3](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.8.2...killerparty-mobile@v2.8.3) (2025-11-07)
