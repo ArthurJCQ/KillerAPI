@@ -1,3 +1,9 @@
+## [2.10.1](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.0...killerparty-mobile@v2.10.1) (2025-11-11)
+
+### Bug Fixes
+
+* missing translations ([b39cd31](https://github.com/miskoune/killerparty/commit/b39cd31d37ba0930c1f8c8bb0dd720ce7cb03b8e))
+
 ## [2.10.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.9.0...killerparty-mobile@v2.10.0) (2025-11-08)
 
 ### Features
