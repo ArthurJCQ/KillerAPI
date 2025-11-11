@@ -75,6 +75,7 @@
     "build:android:prod": "eas build --profile production --platform android --local",
     "build:ios:prod": "eas build --profile production --platform ios --local",
     "build:ios:preview": "eas build --profile preview --platform ios --local",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc"
   }
 }

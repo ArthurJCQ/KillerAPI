@@ -31,6 +31,10 @@ jobs:
         working-directory: ./mobile
         run: npm ci
 
+      - name: Typecheck
+        working-directory: ./mobile
+        run: npm run typecheck
+
       - name: Semantic Release
         working-directory: ./mobile
         run: npx semantic-release
