@@ -40,14 +40,16 @@
           "description": "Killerparty is a social multiplayer game. You play in real-time with your friends."
         },
         "target_and_mission": {
-          "title": "Target and mission"
+          "title": "Target and mission",
+          "description": "Each player receives a target and a mission. The target must complete the mission without noticing."
         },
         "missions": {
           "title": "Missions",
           "description": "Depending on the chosen game mode, missions will be created by the game master or by the players.\n They will then be randomly distributed among the players."
         },
         "eliminate_target": {
-          "title": "Eliminate your target"
+          "title": "Eliminate your target",
+          "description": "To eliminate your target, you must make them complete the mission assigned to you (e.g., give a high-five...). Your target must not realize it's a mission!"
         },
         "elimination": {
           "title": "Elimination",

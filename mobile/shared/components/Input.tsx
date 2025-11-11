@@ -85,7 +85,6 @@ export function Input({
                 outputRange: [14, 12],
               }),
             },
-            isFocused && { visibility: 'hidden' },
           ]}
         >
           {label}
