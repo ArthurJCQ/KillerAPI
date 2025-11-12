@@ -1,3 +1,9 @@
+## [2.10.2](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.1...killerparty-mobile@v2.10.2) (2025-11-12)
+
+### Bug Fixes
+
+* force cache invalidation after right guess kill ([#1189](https://github.com/miskoune/killerparty/issues/1189)) ([0dbb8ca](https://github.com/miskoune/killerparty/commit/0dbb8ca8cb618cc81ffca8c6e7e07c0c9db756e4))
+
 ## [2.10.1](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.0...killerparty-mobile@v2.10.1) (2025-11-11)
 
 ### Bug Fixes
