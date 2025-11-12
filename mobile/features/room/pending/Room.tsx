@@ -27,8 +27,8 @@ export function PendingRoom() {
   const leaveRoom = useLeaveRoom();
   const { t } = useTranslation();
 
-  const handleRefresh = () => {
-    Promise.all([room.refetch(), session.refetch()]);
+  const handleRefresh = async () => {
+    await Promise.allSettled([room.refetch(), session.refetch()]);
   };
 
   const handleLeaveRoom = () => {

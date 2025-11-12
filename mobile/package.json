@@ -7,6 +7,17 @@
     "type": "git",
     "url": "https://github.com/miskoune/killerparty.git"
   },
+  "scripts": {
+    "start": "expo start --clear",
+    "build:android:dev": "eas build --profile development --platform android --local",
+    "build:android:prod": "eas build --profile production --platform android --local",
+    "build:ios:prod": "eas build --profile production --platform ios --local",
+    "build:ios:preview": "eas build --profile preview --platform ios --local",
+    "lint": "eslint",
+    "typecheck": "tsc",
+    "format:check": "prettier --check \"{**/*.js,**/*.ts,**/*.tsx}\"",
+    "format:fix": "prettier --write \"{**/*.js,**/*.ts,**/*.tsx}\""
+  },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "@miskoune/translate": "^1.1.2",
@@ -14,6 +25,7 @@
     "@tanstack/react-query": "^5.74.4",
     "expo": "~54.0.10",
     "expo-blur": "~15.0.7",
+    "expo-camera": "~17.0.9",
     "expo-clipboard": "^8.0.7",
     "expo-constants": "~18.0.9",
     "expo-device": "~8.0.9",
@@ -68,14 +80,5 @@
     "react-native-svg-transformer": "^1.5.1",
     "semantic-release": "^24.2.0",
     "typescript": "~5.9.2"
-  },
-  "scripts": {
-    "start": "expo start --clear",
-    "build:android:dev": "eas build --profile development --platform android --local",
-    "build:android:prod": "eas build --profile production --platform android --local",
-    "build:ios:prod": "eas build --profile production --platform ios --local",
-    "build:ios:preview": "eas build --profile preview --platform ios --local",
-    "lint": "eslint",
-    "typecheck": "tsc"
   }
 }

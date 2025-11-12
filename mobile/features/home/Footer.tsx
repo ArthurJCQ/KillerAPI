@@ -32,10 +32,18 @@ export function Footer() {
           <Button
             color="primary"
             onPress={() => {
-              trackEvent.track('Start Game Button Clicked');
-              router.push('/room-choice');
+              trackEvent.track('Create Room Button Clicked');
+              router.push('/create-room');
             }}
-            text={t('home.start_game')}
+            text={t('room_choice.create_room')}
+          />
+          <Button
+            color="secondary"
+            onPress={() => {
+              trackEvent.track('Join Room Button Clicked');
+              router.push('/join-room');
+            }}
+            text={t('room_choice.join_room')}
           />
         </>
       ) : (
@@ -50,7 +58,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 10,
     paddingBottom: 0,
-    gap: 15,
+    gap: 10,
   },
   welcomeCard: {
     flexDirection: 'row',

@@ -97,7 +97,6 @@ export function InGameRoom() {
             mission={session.data.assignedMission}
             targetPlayer={session.data.target}
           />
-          <View style={styles.divider} />
           <PlayerScore />
           <PlayerList blurred={true} />
         </ScrollView>
@@ -120,10 +119,5 @@ const styles = StyleSheet.create({
   },
   scrollViewContent: {
     flexGrow: 1,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: COLORS.inputBorderColor,
-    marginVertical: 20,
   },
 });

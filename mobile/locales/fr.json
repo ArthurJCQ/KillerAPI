@@ -34,6 +34,7 @@
       "done": "Terminé",
       "lets_go": "C'est parti !",
       "next": "Suivant",
+      "skip": "Passer le tutoriel",
       "steps": {
         "multiplayer": {
           "title": "Jeu multi-joueurs",
@@ -89,7 +90,18 @@
   "join_room": {
     "title": "Rejoindre une partie",
     "code_label": "Code de la partie",
-    "join_button": "Rejoindre la partie"
+    "join_button": "Rejoindre la partie",
+    "scan_qr": "Scanner un QR Code",
+    "or_enter_code": "Ou entrer le code manuellement",
+    "scanner": {
+      "title": "Scanner le QR Code",
+      "instruction": "Pointez la caméra vers le QR code",
+      "permission_denied": "Permission caméra refusée",
+      "permission_message": "Veuillez activer l'accès à la caméra dans les paramètres de votre appareil pour scanner les QR codes.",
+      "error": "Une erreur s'est produite lors du scan",
+      "open_settings": "Ouvrir les paramètres",
+      "grant_permission": "Autoriser l'accès à la caméra"
+    }
   },
   "settings": {
     "title": "Paramètres",
@@ -113,7 +125,7 @@
       "share_button": "Partager le code de la partie"
     },
     "share_code": {
-      "title": "Invitez vos amis à jouer",
+      "title": "Invitez vos amis",
       "qr_title": "Scanner le QR Code",
       "qr_description": "Les joueurs peuvent scanner ce QR Code pour rejoindre rapidement la partie",
       "code_title": "Ou partager le code",
@@ -335,7 +347,8 @@
   "error_state": {
     "title": "Partie indisponible",
     "message": "Impossible de charger la partie. Veuillez réessayer.",
-    "action": "Créer ou rejoindre une autre partie"
+    "action": "Créer ou rejoindre une autre partie",
+    "refresh": "Recharger la partie"
   },
   "errors": {
     "server_error": "Un problème est survenu lors du traitement de votre requête.",

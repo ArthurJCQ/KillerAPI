@@ -7,6 +7,7 @@ import {
   ScrollView,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
 import { Button } from '@/shared/components/Button';
@@ -26,6 +27,7 @@ export function ErrorState({
   leaveRoomLoading,
 }: ErrorStateProps) {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   return (
     <View style={styles.container}>
@@ -37,18 +39,31 @@ export function ErrorState({
       >
         <Header title={t('error_state.title')} />
         <View style={styles.errorContainer}>
-          <Image
-            source={require('./images/room-error.png')}
-            style={styles.image}
-          />
-          <Text style={styles.errorText}>{t('error_state.message')}</Text>
-          <Button
-            color="primary"
-            onPress={leaveRoom}
-            text={t('error_state.action')}
-            disabled={leaveRoomLoading}
-            isLoading={leaveRoomLoading}
-          />
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('./images/room-error.png')}
+              style={styles.image}
+            />
+            <Text style={styles.errorText}>{t('error_state.message')}</Text>
+          </View>
+          <View
+            style={[styles.buttonsContainer, { marginBottom: insets.bottom }]}
+          >
+            <Button
+              color="primary"
+              onPress={refresh}
+              text={t('error_state.refresh')}
+              disabled={refreshLoading}
+              isLoading={refreshLoading}
+            />
+            <Button
+              color="secondary"
+              onPress={leaveRoom}
+              text={t('error_state.action')}
+              disabled={leaveRoomLoading}
+              isLoading={leaveRoomLoading}
+            />
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -66,11 +81,16 @@ const styles = StyleSheet.create({
   },
   errorContainer: {
     flex: 1,
-    justifyContent: 'center',
-    padding: 20,
+    flexGrow: 1,
+
     marginHorizontal: 20,
-    gap: 20,
+    gap: 10,
     textAlign: 'center',
+  },
+  imageContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorText: {
     color: COLORS.textPrimaryColor,
@@ -81,5 +101,8 @@ const styles = StyleSheet.create({
     height: 300,
     width: 300,
     alignSelf: 'center',
+  },
+  buttonsContainer: {
+    gap: 10,
   },
 });

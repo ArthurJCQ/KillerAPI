@@ -1,12 +1,13 @@
 import { useTranslation } from '@miskoune/translate';
 import * as Clipboard from 'expo-clipboard';
 import { Image } from 'expo-image';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 
 import { JOIN_ROOM_DEEP_LINK } from '@/constants/deeplinks';
 import { COLORS } from '@/constants/theme';
+import CloseIcon from '@/shared/assets/icons/close.svg';
 import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 
@@ -30,12 +31,18 @@ export function ShareRoomCode() {
 
   return (
     <View style={styles.container}>
+      <Header
+        title={t('pending_room.share_code.title')}
+        rightAction={{
+          icon: CloseIcon,
+          onPress: () => router.back(),
+        }}
+      />
       <ScrollView
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <Header title={t('pending_room.share_code.title')} />
         <Image
           source={require('./images/share-room-code.png')}
           style={styles.image}

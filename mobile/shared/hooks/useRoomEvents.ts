@@ -5,7 +5,6 @@ import EventSource from 'react-native-sse';
 import { useGetRoom } from '@/features/room/hooks/useGetRoom';
 
 import { PLAYER_TOPIC, ROOM_TOPIC } from '../../constants/endpoints';
-import { type Room } from '../types/room';
 
 import { useGetSession } from './useGetSession';
 
@@ -17,21 +16,9 @@ export function useRoomEvents() {
   useEffect(() => {
     const roomEventSource = new EventSource(`${ROOM_TOPIC}/${roomId}`);
 
-    roomEventSource.addEventListener('message', (event) => {
+    roomEventSource.addEventListener('message', async (event) => {
       if (event.type === 'message' && event.data) {
-        const roomInfos: Room = JSON.parse(event.data);
-
-        const isPlayerInRoom = roomInfos.players.some(
-          ({ id }) => id === session.data?.id,
-        );
-
-        if (isPlayerInRoom) {
-          room.refetch().then(() => {
-            session.refetch();
-          });
-        } else {
-          session.refetch();
-        }
+        await Promise.allSettled([room.refetch(), session.refetch()]);
       }
     });
 

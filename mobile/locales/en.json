@@ -34,6 +34,7 @@
       "done": "Done",
       "lets_go": "Let's go!",
       "next": "Next",
+      "skip": "Skip tutorial",
       "steps": {
         "multiplayer": {
           "title": "Multiplayer game",
@@ -89,7 +90,18 @@
   "join_room": {
     "title": "Join a game",
     "code_label": "Game code",
-    "join_button": "Join game"
+    "join_button": "Join game",
+    "scan_qr": "Scan QR Code",
+    "or_enter_code": "Or enter code manually",
+    "scanner": {
+      "title": "Scan QR Code",
+      "instruction": "Point your camera at the QR code",
+      "permission_denied": "Camera permission denied",
+      "permission_message": "Please enable camera access in your device settings to scan QR codes.",
+      "error": "An error occurred while scanning",
+      "open_settings": "Open Settings",
+      "grant_permission": "Grant Permission"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -113,7 +125,7 @@
       "share_button": "Share code to let friends join"
     },
     "share_code": {
-      "title": "Invite your friends to play",
+      "title": "Invite your friends",
       "qr_title": "Scan QR Code",
       "qr_description": "Players can scan this QR Code to quickly join the game",
       "code_title": "Or share the code",
@@ -335,7 +347,8 @@
   "error_state": {
     "title": "Game unavailable",
     "message": "Unable to load the game. Please try again.",
-    "action": "Create or join another game"
+    "action": "Create or join another game",
+    "refresh": "Reload the game"
   },
   "errors": {
     "server_error": "An error occurred while processing your request.",

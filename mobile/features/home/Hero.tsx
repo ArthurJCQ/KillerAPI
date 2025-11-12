@@ -12,10 +12,7 @@ export function Hero() {
       <View style={styles.header}>
         <Text style={styles.title}>{t('home.title')}</Text>
         <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
-        <Image
-          source={require('./assets/images/home.png')}
-          style={styles.image}
-        />
+        <Image source={require('./images/home.png')} style={styles.image} />
       </View>
     </View>
   );

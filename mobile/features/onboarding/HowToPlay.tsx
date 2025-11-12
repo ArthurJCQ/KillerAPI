@@ -108,13 +108,18 @@ export function HowToPlay() {
     }
   };
 
+  const skipTutorial = () => {
+    trackEvent.track('Onboarding Skipped');
+    router.push('/onboarding/choose-avatar');
+  };
+
   const handleClose = () => {
     trackEvent.track('Onboarding Closed');
 
     if (isLoggedIn) {
       router.back();
     } else {
-      router.push('/onboarding/choose-avatar');
+      router.push('/');
     }
   };
 
@@ -130,6 +135,18 @@ export function HowToPlay() {
       />
     </View>
   );
+
+  const getNextButtonText = () => {
+    if (currentIndex === tutorialSteps.length - 1) {
+      if (isLoggedIn) {
+        return t('onboarding.how_to_play.done');
+      }
+
+      return t('onboarding.how_to_play.lets_go');
+    }
+
+    return t('onboarding.how_to_play.next');
+  };
 
   return (
     <View style={styles.content}>
@@ -186,17 +203,14 @@ export function HowToPlay() {
       <View
         style={[styles.buttonContainer, { marginBottom: insets.bottom + 10 }]}
       >
-        <Button
-          color="primary"
-          onPress={goToNext}
-          text={
-            currentIndex === tutorialSteps.length - 1
-              ? isLoggedIn
-                ? t('onboarding.how_to_play.done')
-                : t('onboarding.how_to_play.lets_go')
-              : t('onboarding.how_to_play.next')
-          }
-        />
+        <Button color="primary" onPress={goToNext} text={getNextButtonText()} />
+        {!isLoggedIn && (
+          <Button
+            color="secondary"
+            onPress={skipTutorial}
+            text={t('onboarding.how_to_play.skip')}
+          />
+        )}
       </View>
     </View>
   );

@@ -1,7 +1,9 @@
 import { useTranslation } from '@miskoune/translate';
+import { router } from 'expo-router';
 import { View, StyleSheet, ScrollView } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
+import CloseIcon from '@/shared/assets/icons/close.svg';
 import { FadeInView } from '@/shared/components/FadeInView';
 import { Header } from '@/shared/components/Header';
 import { useGetSession } from '@/shared/hooks/useGetSession';
@@ -21,7 +23,13 @@ export function Missions() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <Header title={t('pending_room.missions.title')} />
+        <Header
+          title={t('pending_room.missions.title')}
+          rightAction={{
+            icon: CloseIcon,
+            onPress: () => router.back(),
+          }}
+        />
         <FadeInView style={styles.content}>
           <CreateMissionSection />
           <MissionsListSection

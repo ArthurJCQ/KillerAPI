@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS } from '@/constants/theme';
 
 import { useGetRoom } from '../../hooks/useGetRoom';
-import { GuessKiller } from '../GuessKiller';
+import { GuessKiller } from '../guess-killer';
 import { RequestKill } from '../RequestKill';
 
 interface ActionsProps {
@@ -19,11 +19,13 @@ export function Actions({ roomId }: ActionsProps) {
     (player) => player.status === 'ALIVE',
   );
 
+  const shouldShowGuessKiller = alivePlayers && alivePlayers.length > 2;
+
   return (
     <View style={[styles.container, { marginBottom: insets.bottom + 10 }]}>
       <RequestKill />
-      {alivePlayers && alivePlayers.length > 2 && (
-        <GuessKiller alivePlayers={alivePlayers} />
+      {shouldShowGuessKiller && (
+        <GuessKiller alivePlayers={alivePlayers} roomId={roomId} />
       )}
     </View>
   );
