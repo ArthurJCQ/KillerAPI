@@ -21,6 +21,7 @@ interface Props {
     icon: React.ComponentType<SVGProps<SVGElement>>;
     onPress: () => void;
     loading?: boolean;
+    testID?: string;
   };
 }
 
@@ -68,6 +69,7 @@ export function Header({
       {title && <Text style={styles.title}>{title}</Text>}
       {rightAction ? (
         <Pressable
+          testID={rightAction.testID ?? 'right-action-button'}
           onPress={handleRightActionPress}
           style={({ pressed }) => [
             styles.icon,

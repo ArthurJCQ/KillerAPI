@@ -39,6 +39,7 @@ export function ChoosePseudo() {
 
   const handleContinue = () => {
     trackEvent.track('Onboarding Pseudo Selected', { pseudo: player?.name });
+    updatePlayer({ name: '' });
     router.push('/onboarding/profile-ready');
   };
 
@@ -66,6 +67,7 @@ export function ChoosePseudo() {
               size={220}
             />
             <Input
+              testID="username-input"
               label={t('onboarding.choose_pseudo.label')}
               value={player?.name ?? ''}
               setValue={(name) => updatePlayer({ name })}

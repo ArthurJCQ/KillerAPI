@@ -13,6 +13,7 @@ import {
 import { COLORS } from '@/constants/theme';
 
 interface Props {
+  testID?: string;
   value: string;
   setValue: (value: string) => void;
   label: string;
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export function Input({
+  testID,
   value,
   setValue,
   label,
@@ -60,7 +62,7 @@ export function Input({
   }, [focusAnim, isFocused, value]);
 
   return (
-    <Pressable style={[styles.content]} onPress={handleFocus}>
+    <Pressable testID={testID} style={[styles.content]} onPress={handleFocus}>
       <Animated.View
         style={[
           styles.labelContainer,

@@ -1,0 +1,27 @@
+appId: host.exp.Exponent
+tags:
+  - ios
+  - start-game
+---
+- launchApp
+- tapOn: Killerparty
+- assertVisible: Start
+- tapOn: Start
+- repeat:
+    times: 6
+    commands:
+      - tapOn: Next
+- tapOn: Let's go!
+- tapOn: Citrouille
+- tapOn: Next
+- assertVisible: Choose a username
+- tapOn:
+    id: username-input
+- inputRandomPersonName
+- tapOn: Done
+- tapOn: Next
+- tapOn: Let's go!
+- tapOn: Create a game
+- tapOn: Create game
+- assertVisible: Waiting for players
+- runFlow: subflows/cleanup-profile.yaml

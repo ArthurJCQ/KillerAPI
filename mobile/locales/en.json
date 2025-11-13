@@ -116,7 +116,7 @@
       "title": "Delete my profile",
       "message": "Are you sure you want to delete your profile? This action is irreversible.",
       "cancel": "Cancel",
-      "confirm": "Delete my profile"
+      "confirm": "Confirm"
     }
   },
   "pending_room": {

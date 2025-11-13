@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 
 interface Props {
+  testID?: string;
   onPress: () => void | Promise<void>;
   color: 'primary' | 'secondary' | 'destructive' | 'success';
   text?: string;
@@ -75,6 +76,7 @@ const GRADIENT_COLORS = {
 } as const;
 
 export function Button({
+  testID,
   onPress,
   color,
   text,
@@ -156,6 +158,7 @@ export function Button({
           ]}
         >
           <Pressable
+            testID={testID}
             style={styles.button}
             onPress={onPress}
             disabled={disabled || isLoading}
