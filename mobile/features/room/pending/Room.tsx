@@ -74,7 +74,7 @@ export function PendingRoom() {
           rightAction={{
             icon: SettingsIcon,
             onPress: () => router.push(`/room/${roomId}/pending/settings`),
-            testID: 'settings-room-button',
+            testID: 'room-settings-icon',
           }}
         />
 

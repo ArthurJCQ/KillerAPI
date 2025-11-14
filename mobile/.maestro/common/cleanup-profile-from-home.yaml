@@ -1,0 +1,16 @@
+appId: com.killerparty.mobile
+tags:
+  - ios
+  - common
+---
+- tapOn:
+    id: home-settings-icon
+- assertVisible: Paramètres
+- assertVisible: Choisissez la langue de l'application
+- assertVisible: Français
+- assertVisible: English
+- tapOn: Supprimer mon profil
+- tapOn: Confirmer
+- assertVisible: Commencer
+- assertNotVisible: Créer une partie
+- assertNotVisible: Rejoindre une partie

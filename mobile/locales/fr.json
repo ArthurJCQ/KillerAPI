@@ -116,7 +116,7 @@
       "title": "Supprimer mon profil",
       "message": "Êtes-vous sûr de vouloir supprimer votre profil ? Cette action est irréversible.",
       "cancel": "Annuler",
-      "confirm": "Supprimer mon profil"
+      "confirm": "Confirmer"
     }
   },
   "pending_room": {

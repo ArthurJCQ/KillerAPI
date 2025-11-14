@@ -14,7 +14,7 @@ export function SettingsButton() {
 
   return (
     <Button
-      testID="settings-home-button"
+      testID="home-settings-icon"
       color="secondary"
       onPress={handlePress}
       IconComponent={SettingsIcon}
