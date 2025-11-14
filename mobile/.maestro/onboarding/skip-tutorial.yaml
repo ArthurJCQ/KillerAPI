@@ -1,0 +1,20 @@
+appId: host.exp.Exponent
+tags:
+  - ios
+  - flow
+---
+- assertVisible: Killerparty
+- assertVisible: Le jeu d'assassinat entre amis
+- tapOn: Commencer
+- tapOn: Passer le tutoriel
+- assertVisible: Choisir un avatar
+- tapOn:
+    id: arrow-back-icon
+- assertVisible: Comment jouer ?
+- assertVisible: Jeu multi-joueurs
+- assertVisible: Suivant
+- assertVisible: Passer le tutoriel
+- tapOn:
+    id: close-icon
+- assertVisible: Killerparty
+- assertVisible: Commencer

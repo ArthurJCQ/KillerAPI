@@ -5,7 +5,6 @@ tags:
 ---
 - assertVisible: Killerparty
 - assertVisible: Le jeu d'assassinat entre amis
-- assertVisible: Commencer
 - tapOn: Commencer
 - repeat:
     times: 6

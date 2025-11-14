@@ -60,6 +60,7 @@ export function Header({
             pressed && styles.arrowIconPressedContainer,
           ]}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          testID="arrow-back-icon"
         >
           <BackIcon height={20} width={20} fill={COLORS.whiteColor} />
         </Pressable>

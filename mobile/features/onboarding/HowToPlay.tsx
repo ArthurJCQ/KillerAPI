@@ -157,6 +157,7 @@ export function HowToPlay() {
         rightAction={{
           icon: CloseIcon,
           onPress: handleClose,
+          testID: 'close-icon',
         }}
       />
 
