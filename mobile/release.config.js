@@ -27,29 +27,12 @@ module.exports = {
   repositoryUrl: 'https://github.com/miskoune/killerparty',
   tagFormat: 'killerparty-mobile@v${version}',
   plugins: [
-    [
-      '@semantic-release/commit-analyzer',
-      {
-        preset: 'conventionalcommits',
-        releaseRules: [
-          { type: 'chore', release: 'patch' },
-          { type: 'docs', release: 'patch' },
-          { type: 'refactor', release: 'patch' },
-          { type: 'build', release: 'patch' },
-          { type: 'ci', release: 'patch' },
-        ],
-      },
-    ],
+    ['@semantic-release/commit-analyzer', { preset: 'conventionalcommits' }],
     [
       '@semantic-release/release-notes-generator',
       { preset: 'conventionalcommits' },
     ],
-    [
-      '@semantic-release/changelog',
-      {
-        changelogFile: 'CHANGELOG.md',
-      },
-    ],
+    ['@semantic-release/changelog', { changelogFile: 'CHANGELOG.md' }],
     '@semantic-release/npm',
     syncVersionPlugin,
     [
