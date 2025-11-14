@@ -18,12 +18,10 @@ tags:
 - tapOn:
     id: username-input
 - inputText: Moussa
-- tapOn:
-    id: username-input
-- hideKeyboard
+- pressKey: Enter
 - tapOn: Suivant
 - tapOn: C'est parti !
 - assertVisible: Moussa
 - assertVisible: Créer une partie
 - assertVisible: Rejoindre une partie
-- runFlow: ../common/cleanup-profile-from-home.yaml
+- runFlow: ../common/cleanup-profile.yaml

@@ -7,8 +7,8 @@ tags:
     id: home-settings-icon
 - assertVisible: Paramètres
 - assertVisible: Choisissez la langue de l'application
-- assertVisible: Français
-- assertVisible: English
+- assertVisible: 🇫🇷 Français
+- assertVisible: 🇬🇧 English
 - tapOn: Supprimer mon profil
 - tapOn: Confirmer
 - assertVisible: Commencer
