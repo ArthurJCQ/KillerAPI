@@ -36,6 +36,7 @@ export function ShareRoomCode() {
         rightAction={{
           icon: CloseIcon,
           onPress: () => router.back(),
+          testID: 'close-share-room-code-icon',
         }}
       />
       <ScrollView
