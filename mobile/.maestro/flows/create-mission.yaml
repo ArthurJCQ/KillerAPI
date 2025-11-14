@@ -1,0 +1,28 @@
+appId: host.exp.Exponent
+tags:
+  - ios
+  - flow
+---
+- assertVisible: Killerparty
+- assertVisible: Le jeu d'assassinat entre amis
+- runFlow: ../subflows/create-player.yaml
+- tapOn: Créer une partie
+- assertVisible: Choisir le mode de jeu
+- tapOn: Créer la partie
+- assertVisible: En attente des joueurs
+- tapOn: Gérer mes missions
+- assertVisible: Créer une nouvelle mission
+- tapOn:
+    id: new-mission-input
+- inputText: Faire une gifle à la cible
+- tapOn: Ajouter une mission
+- pressKey: Enter
+- assertVisible: Faire une gifle à la cible
+- assertVisible: 1 mission
+- tapOn:
+    id: close-missions-icon
+- assertVisible: Moussa
+- assertVisible: À écrit au moins une mission
+- assertVisible: Prêt
+- runFlow: ../subflows/leave-room.yaml
+- runFlow: ../subflows/cleanup-profile.yaml

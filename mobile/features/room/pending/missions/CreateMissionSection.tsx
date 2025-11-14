@@ -46,6 +46,7 @@ export function CreateMissionSection() {
           numberOfLines={2}
           textAlignVertical="top"
           maxLength={100}
+          testID="new-mission-input"
         />
       </View>
 

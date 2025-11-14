@@ -1,5 +1,5 @@
 flows:
-  - '**'
+  - 'flows/**'
 
 excludeTags:
-  - common
+  - subflow

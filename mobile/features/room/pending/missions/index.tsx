@@ -28,6 +28,7 @@ export function Missions() {
           rightAction={{
             icon: CloseIcon,
             onPress: () => router.back(),
+            testID: 'close-missions-icon',
           }}
         />
         <FadeInView style={styles.content}>
