@@ -2,6 +2,8 @@ appId: host.exp.Exponent
 tags:
   - ios
   - flow
+onFlowStart:
+  - runScript: ../utils/create-room.mjs
 ---
 - assertVisible: Killerparty
 - assertVisible: Le jeu d'assassinat entre amis
@@ -17,14 +19,9 @@ tags:
     id: arrow-back-icon
 - tapOn:
     id: room-code-input
-- inputText: 123456
+- inputText: ${output.roomId}
 - pressKey: Enter
 - tapOn: Rejoindre la partie
-- assertVisible: Erreur
-- tapOn: OK
-- tapOn:
-    id: arrow-back-icon
-- assertVisible: Moussa
-- assertVisible: Créer une partie
-- assertVisible: Rejoindre une partie
+- assertVisible: En attente des joueurs
+- runFlow: ../subflows/leave-room.yaml
 - runFlow: ../subflows/cleanup-profile.yaml
