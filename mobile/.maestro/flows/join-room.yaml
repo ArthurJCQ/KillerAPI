@@ -1,0 +1,30 @@
+appId: host.exp.Exponent
+tags:
+  - ios
+  - flow
+---
+- assertVisible: Killerparty
+- assertVisible: Le jeu d'assassinat entre amis
+- runFlow: ../subflows/create-player.yaml
+- tapOn: Rejoindre une partie
+- assertVisible: Rejoindre une partie
+- tapOn: Scanner un QR Code
+- assertVisible: Scanner le QR Code
+- assertVisible: Permission caméra refusée
+- assertVisible: Autoriser l'accès à la caméra
+- assertVisible: Ouvrir les paramètres
+- tapOn:
+    id: arrow-back-icon
+- tapOn:
+    id: room-code-input
+- inputText: 123456
+- pressKey: Enter
+- tapOn: Rejoindre la partie
+- assertVisible: Erreur
+- tapOn: OK
+- tapOn:
+    id: arrow-back-icon
+- assertVisible: Moussa
+- assertVisible: Créer une partie
+- assertVisible: Rejoindre une partie
+- runFlow: ../subflows/cleanup-profile.yaml

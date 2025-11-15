@@ -2,14 +2,7 @@ import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import {
-  View,
-  TouchableWithoutFeedback,
-  StyleSheet,
-  ScrollView,
-  Text,
-  Modal,
-} from 'react-native';
+import { View, StyleSheet, ScrollView, Text, Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
@@ -79,35 +72,34 @@ export function JoinRoom() {
           showBackButton
           onBackPress={handleBackPress}
         />
-        <TouchableWithoutFeedback>
-          <View style={styles.view}>
-            <Image
-              source={require('./images/join-room.png')}
-              style={styles.image}
-            />
+        <View style={styles.view}>
+          <Image
+            source={require('./images/join-room.png')}
+            style={styles.image}
+          />
 
-            <Button
-              color="primary"
-              onPress={handleOpenScanner}
-              text={t('join_room.scan_qr')}
-            />
+          <Button
+            color="primary"
+            onPress={handleOpenScanner}
+            text={t('join_room.scan_qr')}
+          />
 
-            <View style={styles.divider}>
-              <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>
-                {t('join_room.or_enter_code')}
-              </Text>
-              <View style={styles.dividerLine} />
-            </View>
-
-            <Input
-              label={t('join_room.code_label')}
-              value={roomCode}
-              setValue={(name) => setRoomCode(name)}
-              autoFocus={false}
-            />
+          <View style={styles.divider}>
+            <View style={styles.dividerLine} />
+            <Text style={styles.dividerText}>
+              {t('join_room.or_enter_code')}
+            </Text>
+            <View style={styles.dividerLine} />
           </View>
-        </TouchableWithoutFeedback>
+
+          <Input
+            label={t('join_room.code_label')}
+            value={roomCode}
+            setValue={(name) => setRoomCode(name)}
+            autoFocus={false}
+            testID="room-code-input"
+          />
+        </View>
 
         <View
           style={[styles.buttonContainer, { marginBottom: insets.bottom + 10 }]}
