@@ -9,7 +9,7 @@ tags:
 - assertVisible: Choisissez la langue de l'application
 - assertVisible: 🇫🇷 Français
 - assertVisible: 🇬🇧 English
-- tapOn: Quitter la partie en cours
 - tapOn: Quitter la partie
+- tapOn: Confirmer
 - assertVisible: Créer une partie
 - assertVisible: Rejoindre une partie

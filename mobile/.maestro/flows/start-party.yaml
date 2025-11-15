@@ -18,3 +18,9 @@ onFlowStart:
 - assertVisible: En attente des joueurs
 - runFlow: ../subflows/create-mission.yaml
 - evalScript: ${output.api.startParty()}
+- assertVisible: Survivre ou mourir
+- assertVisible: Moussa
+- assertVisible: Éliminer ma cible
+- assertVisible: Je suspecte quelqu'un !
+- runFlow: ../subflows/leave-room.yaml
+- runFlow: ../subflows/cleanup-profile.yaml

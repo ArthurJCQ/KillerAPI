@@ -90,6 +90,7 @@ export function InGameRoom() {
             rightAction={{
               icon: SettingsIcon,
               onPress: () => router.push(`/room/${roomId}/in-game/settings`),
+              testID: 'room-settings-icon',
             }}
           />
           <MissionView

@@ -187,7 +187,7 @@
       "your_info": "Vos informations",
       "edit_avatar": "Modifier votre avatar",
       "save": "Sauvegarder",
-      "leave_game": "Quitter la partie en cours",
+      "leave_game": "Quitter la partie",
       "admin": "👑 Administration",
       "player_management": "Gestion des joueurs",
       "player_management_desc": "Excluez les joueurs indésirables de la partie.",
@@ -200,13 +200,13 @@
         "title": "Vous êtes sur le point de quitter la partie",
         "message": "Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?",
         "cancel": "Annuler",
-        "confirm": "Quitter la partie"
+        "confirm": "Confirmer"
       },
       "leave_confirm_in_game": {
         "title": "Vous êtes sur le point de quitter la partie",
         "message": "Cette action supprimera votre personnage de la partie. Si la partie est déjà lancée vous ne pourrez plus y revenir. En êtes-vous sûr ?",
         "cancel": "Annuler",
-        "confirm": "Quitter la partie"
+        "confirm": "Confirmer"
       },
       "kick_confirm": {
         "title": "Exclure le joueur",

@@ -78,13 +78,13 @@ async function addPlayersToRoom() {
   await createMission({ token: playerTwoToken, content: 'Mission 2' });
   await createMission({ token: playerThreeToken, content: 'Mission 3' });
 
-  console.log(roomId, playerOneToken);
   return { roomId, adminToken: playerOneToken };
 }
 
 function startParty() {
-  console.log('startParty');
-  /*   const response = http.request(`https://api.killerparty.app/room/${roomId}`, {
+  const { roomId, adminToken } = output.data;
+
+  const response = http.request(`https://api.killerparty.app/room/${roomId}`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
@@ -93,7 +93,7 @@ function startParty() {
     body: JSON.stringify({ status: 'IN_GAME' }),
   });
 
-  return json(response.body); */
+  return json(response.body);
 }
 
 output.data = await addPlayersToRoom();
