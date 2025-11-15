@@ -1,0 +1,10 @@
+appId: host.exp.Exponent
+tags:
+  - ios
+  - flow
+onFlowStart:
+  - runScript: ../utils/create-room.mjs
+---
+- assertVisible: Killerparty
+- assertVisible: Le jeu d'assassinat entre amis
+- runFlow: ../subflows/create-player.yaml

@@ -3,7 +3,7 @@ tags:
   - ios
   - flow
 onFlowStart:
-  - runScript: ../utils/create-room.mjs
+  - runScript: ../scripts/create-room.mjs
 ---
 - assertVisible: Killerparty
 - assertVisible: Le jeu d'assassinat entre amis
@@ -23,5 +23,5 @@ onFlowStart:
 - pressKey: Enter
 - tapOn: Rejoindre la partie
 - assertVisible: En attente des joueurs
-- runFlow: ../subflows/leave-room.yaml
-- runFlow: ../subflows/cleanup-profile.yaml
+#- runFlow: ../subflows/leave-room.yaml
+#- runFlow: ../subflows/cleanup-profile.yaml
