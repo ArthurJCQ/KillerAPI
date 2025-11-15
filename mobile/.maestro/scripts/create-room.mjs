@@ -39,6 +39,18 @@ async function joinRoom(room, { id, token }) {
   return json(response.body);
 }
 
+async function createMission({ token, content }) {
+  const response = http.post('https://api.killerparty.app/mission', {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ content }),
+  });
+
+  return json(response.body);
+}
+
 async function addPlayersToRoom() {
   const PLAYERS = [
     { name: 'Arthur', avatar: 'mummy' },
@@ -53,12 +65,36 @@ async function addPlayersToRoom() {
     player.token = token;
   }
 
-  const roomId = await createRoom({ token: PLAYERS.at(0).token });
+  const { token: playerOneToken } = PLAYERS.at(0);
+  const { token: playerTwoToken, id: playerTwoId } = PLAYERS.at(1);
+  const { token: playerThreeToken, id: playerThreeId } = PLAYERS.at(2);
 
-  await joinRoom(roomId, PLAYERS[1]);
-  await joinRoom(roomId, PLAYERS[2]);
+  const roomId = await createRoom({ token: playerOneToken });
 
-  return roomId;
+  await joinRoom(roomId, { id: playerTwoId, token: playerTwoToken });
+  await joinRoom(roomId, { id: playerThreeId, token: playerThreeToken });
+
+  await createMission({ token: playerOneToken, content: 'Mission 1' });
+  await createMission({ token: playerTwoToken, content: 'Mission 2' });
+  await createMission({ token: playerThreeToken, content: 'Mission 3' });
+
+  console.log(roomId, playerOneToken);
+  return { roomId, adminToken: playerOneToken };
 }
 
-output.roomId = await addPlayersToRoom();
+function startParty() {
+  console.log('startParty');
+  /*   const response = http.request(`https://api.killerparty.app/room/${roomId}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminToken}`,
+    },
+    body: JSON.stringify({ status: 'IN_GAME' }),
+  });
+
+  return json(response.body); */
+}
+
+output.data = await addPlayersToRoom();
+output.api = { startParty };

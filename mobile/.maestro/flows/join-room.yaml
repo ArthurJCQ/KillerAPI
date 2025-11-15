@@ -19,9 +19,9 @@ onFlowStart:
     id: arrow-back-icon
 - tapOn:
     id: room-code-input
-- inputText: ${output.roomId}
+- inputText: ${output.data.roomId}
 - pressKey: Enter
 - tapOn: Rejoindre la partie
 - assertVisible: En attente des joueurs
-#- runFlow: ../subflows/leave-room.yaml
-#- runFlow: ../subflows/cleanup-profile.yaml
+- runFlow: ../subflows/leave-room.yaml
+- runFlow: ../subflows/cleanup-profile.yaml

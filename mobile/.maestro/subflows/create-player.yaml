@@ -6,11 +6,7 @@ tags:
 - assertVisible: Killerparty
 - assertVisible: Le jeu d'assassinat entre amis
 - tapOn: Commencer
-- repeat:
-    times: 6
-    commands:
-      - tapOn: Suivant
-- tapOn: C'est parti !
+- tapOn: Passer le tutoriel
 - tapOn: Zombie
 - tapOn: Suivant
 - assertVisible: Choisir un pseudo
