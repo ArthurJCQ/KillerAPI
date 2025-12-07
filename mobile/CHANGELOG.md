@@ -1,3 +1,9 @@
+## [2.10.3](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.2...killerparty-mobile@v2.10.3) (2025-12-07)
+
+### Bug Fixes
+
+* remove unnecessary padding from Hero section ([fcf63d3](https://github.com/miskoune/killerparty/commit/fcf63d31a25045ed85d773cdebd3235ef6656735))
+
 ## [2.10.2](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.1...killerparty-mobile@v2.10.2) (2025-11-12)
 
 ### Bug Fixes
