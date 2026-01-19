@@ -1,3 +1,9 @@
+## [2.10.4](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.3...killerparty-mobile@v2.10.4) (2026-01-19)
+
+### Bug Fixes
+
+* update mobile workflow and user endpoints ([c0b0662](https://github.com/miskoune/killerparty/commit/c0b0662203a0f6a7705fef4674177289c72a33d8))
+
 ## [2.10.3](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.2...killerparty-mobile@v2.10.3) (2025-12-07)
 
 ### Bug Fixes

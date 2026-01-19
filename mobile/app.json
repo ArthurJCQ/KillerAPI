@@ -2,7 +2,7 @@
   "expo": {
     "name": "Killerparty",
     "slug": "killerparty",
-    "version": "2.10.3",
+    "version": "2.10.4",
     "orientation": "portrait",
     "icon": "./images/logo.png",
     "scheme": "killerparty",
@@ -37,7 +37,10 @@
               "host": "join-room"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -63,8 +66,14 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": ["en", "fr"],
-            "android": ["en", "fr"]
+            "ios": [
+              "en",
+              "fr"
+            ],
+            "android": [
+              "en",
+              "fr"
+            ]
           }
         }
       ]
