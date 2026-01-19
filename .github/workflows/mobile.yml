@@ -3,11 +3,11 @@ name: Mobile
 on:
   push:
     paths:
-      - 'mobile/**'
+      - "mobile/**"
     branches: [main]
   pull_request:
     paths:
-      - 'mobile/**'
+      - "mobile/**"
 
 jobs:
   release:
@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://npm.pkg.github.com/
-          scope: '@miskoune'
+          scope: "@miskoune"
 
       - name: Install mobile dependencies
         working-directory: ./mobile
@@ -42,6 +42,5 @@ jobs:
           npm run typecheck
 
       - name: Semantic Release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         working-directory: ./mobile
         run: npx semantic-release

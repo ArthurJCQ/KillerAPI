@@ -1,50 +1,105 @@
-# Welcome to your Expo app 👋
+# Killerparty Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile application for playing the classic "Killer" party game with friends. Built with React Native and Expo.
 
-## Get started
+## About
 
-1. Install dependencies
+Killerparty is a social deduction game where players are assigned secret missions to "eliminate" other players. Create or join a room, get your target and mission, and try to complete it without getting caught!
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- Create and join game rooms with QR codes or room codes
+- Onboarding flow with avatar and pseudo selection
+- Real-time game state updates
+- Push notifications
+- Multi-language support (English, French)
+- Dark mode support
 
-   ```bash
-    npx expo start
-   ```
+## Tech Stack
 
-In the output, you'll find options to open the app in a
+- **Framework**: [Expo](https://expo.dev) (SDK 54)
+- **Navigation**: [Expo Router](https://docs.expo.dev/router/introduction/) with file-based routing
+- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
+- **Data Fetching**: [TanStack Query](https://tanstack.com/query)
+- **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+- **Testing**: [Maestro](https://maestro.mobile.dev/) for E2E tests
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Getting Started
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Prerequisites
 
-## Get a fresh project
+- Node.js 22+
+- npm
+- iOS Simulator (macOS) or Android Emulator
 
-When you're ready, run:
+### Installation
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Development
 
-## Learn more
+Start the development server:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Then press:
+- `i` to open in iOS Simulator
+- `a` to open in Android Emulator
+- Scan the QR code with Expo Go on your device
 
-## Join the community
+### Building
 
-Join our community of developers creating universal apps.
+Build for Android:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run build:android:dev    # Development build
+npm run build:android:prod   # Production build
+```
+
+Build for iOS:
+
+```bash
+npm run build:ios:preview    # Preview build
+npm run build:ios:prod       # Production build
+```
+
+## Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm start` | Start Expo development server |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript type checking |
+| `npm run format:check` | Check code formatting with Prettier |
+| `npm run format:fix` | Fix code formatting |
+| `npm test` | Run Maestro E2E tests |
+
+## Project Structure
+
+```
+mobile/
+├── app/                    # File-based routes (Expo Router)
+│   ├── onboarding/         # User onboarding screens
+│   ├── create-room/        # Room creation flow
+│   ├── join-room/          # Join room flow
+│   ├── room/[roomId]/      # Dynamic room routes
+│   │   ├── pending/        # Waiting room screens
+│   │   ├── in-game/        # Active game screens
+│   │   └── ended/          # Game over screens
+│   └── settings/           # App settings
+├── components/             # Reusable UI components
+├── services/               # API and external services
+├── stores/                 # Zustand state stores
+├── hooks/                  # Custom React hooks
+├── helpers/                # Utility functions
+├── locales/                # i18n translation files
+└── images/                 # Static assets
+```
+
+## License
+
+Private - All rights reserved.
