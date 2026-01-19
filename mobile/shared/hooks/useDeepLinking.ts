@@ -2,14 +2,15 @@ import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 
+import { useJoinRoom } from '@/features/join-room/hooks/useJoinRoom';
 import { trackEvent } from '@/utils/analytics';
 
 import { useGetSession } from './useGetSession';
-import { useUpdatePlayer } from './useUpdatePlayer';
 
 export function useDeepLinks() {
   const { data: session } = useGetSession();
-  const updatePlayer = useUpdatePlayer();
+
+  const joinRoom = useJoinRoom();
   const hasSetupListeners = useRef(false);
 
   useEffect(() => {
@@ -50,24 +51,21 @@ export function useDeepLinks() {
 
       // If user has a session, automatically join the room
       if (session?.id) {
-        updatePlayer.mutate(
-          { id: session.id, room: roomCode },
-          {
-            onSuccess: ({ room }) => {
-              trackEvent.track('Deep Link - Room Joined - Success', {
-                roomCode,
-              });
-              router.push(`/room/${room?.id}/pending`);
-            },
-            onError: () => {
-              trackEvent.track('Deep Link - Room Join - Failed', { roomCode });
-              router.push({
-                pathname: '/join-room',
-                params: { code: roomCode },
-              });
-            },
+        joinRoom.mutate(roomCode, {
+          onSuccess: () => {
+            trackEvent.track('Deep Link - Room Joined - Success', {
+              roomCode,
+            });
+            router.push(`/room/${roomCode}/pending`);
           },
-        );
+          onError: () => {
+            trackEvent.track('Deep Link - Room Join - Failed', { roomCode });
+            router.push({
+              pathname: '/join-room',
+              params: { code: roomCode },
+            });
+          },
+        });
       } else {
         trackEvent.track('Deep Link - Room Join - No Session', { roomCode });
 

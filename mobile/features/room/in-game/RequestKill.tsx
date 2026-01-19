@@ -23,12 +23,12 @@ export function RequestKill() {
   };
 
   const handleKillPlayer = () => {
-    if (!session.data?.target) return;
+    if (!session.data?.currentPlayer?.target) return;
 
     trackEvent.track('Kill Request Sent', {
-      targetName: session.data.target.name,
+      targetName: session.data.currentPlayer?.target?.name,
     });
-    killTargetRequest.mutate(session.data.id, {
+    killTargetRequest.mutate(session.data.currentPlayer?.id, {
       onError: handleError,
       onSuccess: () => setShowConfirmModal(false),
     });
@@ -76,20 +76,24 @@ export function RequestKill() {
             </Text>
 
             {/* Target Player Info */}
-            {session.data?.target && session.data?.assignedMission && (
-              <View style={styles.targetInfo}>
-                <Avatar avatarId={session.data.target.avatar} size={60} />
-                <View style={styles.targetDetails}>
-                  <Text style={styles.targetName}>
-                    {session.data.target.name}
-                  </Text>
+            {session.data?.currentPlayer?.target &&
+              session.data?.currentPlayer?.assignedMission && (
+                <View style={styles.targetInfo}>
+                  <Avatar
+                    avatarId={session.data.currentPlayer?.target?.avatar}
+                    size={60}
+                  />
+                  <View style={styles.targetDetails}>
+                    <Text style={styles.targetName}>
+                      {session.data.currentPlayer?.target?.name}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-            )}
+              )}
 
             <Text style={styles.modalMessage}>
               {t('in_game.request_kill.message', {
-                targetName: session.data?.target?.name,
+                targetName: session.data?.currentPlayer?.target?.name,
               })}
             </Text>
 

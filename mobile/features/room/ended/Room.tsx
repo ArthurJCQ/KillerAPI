@@ -64,7 +64,7 @@ export function EndedRoom() {
 
   const handleLeaveRoom = () => {
     trackEvent.track('New Game Started', { from: 'ended_room' });
-    leaveRoom.mutate(session.data?.id, { onError: handleError });
+    leaveRoom.mutate(undefined, { onError: handleError });
   };
 
   if (room.isPending) {
@@ -169,9 +169,10 @@ export function EndedRoom() {
                       {player.id === room.data?.winner?.id && (
                         <Text style={styles.winnerBadge}>👑</Text>
                       )}
-                      {player.id === session.data?.id && (
-                        <Text style={styles.youBadge}>{t('common.you')}</Text>
-                      )}
+                      {session.data?.currentPlayer &&
+                        player.id === session.data?.currentPlayer.id && (
+                          <Text style={styles.youBadge}>{t('common.you')}</Text>
+                        )}
                     </View>
                     <View style={styles.playerDetailsRow}>
                       <Text

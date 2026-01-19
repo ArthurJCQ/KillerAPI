@@ -40,7 +40,7 @@ export function MissionView({
   const { t } = useTranslation();
 
   const handleShowSwitchModal = () => {
-    if (session.data?.missionSwitchUsed) {
+    if (session.data?.currentPlayer?.missionSwitchUsed) {
       return Alert.alert(
         t('in_game.mission_view.switch_mission.already_switched'),
         t('in_game.mission_view.switch_mission.already_switched_message'),
@@ -55,12 +55,12 @@ export function MissionView({
   };
 
   const handleConfirmSwitch = () => {
-    if (!session.data?.id) return;
+    if (!session.data?.currentPlayer?.id) return;
 
     trackEvent.track('Mission Switched', {
       oldMission: mission.content,
     });
-    switchMission.mutate(session.data.id, {
+    switchMission.mutate(session.data?.currentPlayer?.id, {
       onError: handleError,
       onSuccess: () => setShowSwitchModal(false),
     });
@@ -95,7 +95,7 @@ export function MissionView({
                 height={18}
                 width={18}
                 color={
-                  session.data?.missionSwitchUsed
+                  session.data?.currentPlayer?.missionSwitchUsed
                     ? COLORS.errorColor
                     : COLORS.buttonPrimaryColor
                 }
@@ -217,10 +217,10 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
   },
   missionTitle: {
-    fontSize: 12,
+    fontSize: 16,
     fontWeight: '500',
     color: COLORS.textSecondaryColor,
-    marginBottom: 6,
+    marginBottom: 8,
     marginLeft: 4,
   },
   missionContentContainer: {
@@ -233,10 +233,10 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   missionContent: {
-    fontSize: 14,
-    color: COLORS.textPrimaryColor,
+    fontSize: 20,
+    color: COLORS.buttonPrimaryColor,
     flex: 1,
-    fontWeight: '400',
+    fontWeight: '500',
     textAlign: 'justify',
   },
 

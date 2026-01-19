@@ -41,33 +41,37 @@ export function PendingRoomSettings() {
   const kickPlayer = useKickPlayer();
   const { t } = useTranslation();
 
-  const [playerName, setPlayerName] = useState(session.data?.name || '');
+  const [playerName, setPlayerName] = useState(
+    session.data?.currentPlayer?.name || '',
+  );
   const [selectedAvatar, setSelectedAvatar] = useState(
-    session.data?.avatar || '',
+    session.data?.currentPlayer?.avatar || '',
   );
   const [showAvatarModal, setShowAvatarModal] = useState(false);
 
+  const playerId = session.data?.currentPlayer?.id;
+
   const handleUpdateName = () => {
-    if (playerName.trim() && playerName !== session.data?.name) {
+    if (playerName.trim() && playerName !== session.data?.currentPlayer?.name) {
       trackEvent.track('Player Name Updated', {
         from: 'pending_room_settings',
       });
       updatePlayer.mutate(
-        { id: session.data?.id, name: playerName.trim() },
+        { id: playerId, name: playerName.trim() },
         { onError: handleError },
       );
     }
   };
 
   const handleUpdateAvatar = (avatarId: string) => {
-    if (avatarId !== session.data?.avatar) {
+    if (avatarId !== session.data?.currentPlayer?.avatar) {
       trackEvent.track('Player Avatar Updated', {
         from: 'pending_room_settings',
         avatar: avatarId,
       });
       setSelectedAvatar(avatarId);
       updatePlayer.mutate(
-        { id: session.data?.id, avatar: avatarId },
+        { id: playerId, avatar: avatarId },
         { onError: handleError },
       );
     }
@@ -75,7 +79,7 @@ export function PendingRoomSettings() {
 
   const handleLeaveRoom = () => {
     trackEvent.track('Room Left', { from: 'pending_room_settings' });
-    leaveRoom.mutate(session.data?.id, { onError: handleError });
+    leaveRoom.mutate(undefined, { onError: handleError });
   };
 
   const confirmLeaveRoom = () => {
@@ -97,7 +101,7 @@ export function PendingRoomSettings() {
   };
 
   const handleClose = () => {
-    setPlayerName(session.data?.name || '');
+    setPlayerName(session.data?.currentPlayer?.name || '');
     router.back();
   };
 
@@ -127,13 +131,11 @@ export function PendingRoomSettings() {
   };
 
   // Vérifier si l'utilisateur actuel est l'admin
-  const isAdmin = session.data?.id === room.data?.admin.id;
+  const isAdmin = session.data?.currentPlayer?.id === room.data?.admin.id;
 
   // Filtrer les joueurs (exclure l'admin lui-même)
   const kickablePlayer =
-    room.data?.players.filter(
-      (player: Player) => player.id !== session.data?.id,
-    ) || [];
+    room.data?.players.filter((player: Player) => player.id !== playerId) || [];
 
   return (
     <>
@@ -159,10 +161,12 @@ export function PendingRoomSettings() {
                   onPress={() => setShowAvatarModal(true)}
                   style={styles.avatarContainer}
                 >
-                  {session.data?.avatar && (
+                  {session.data?.currentPlayer?.avatar && (
                     <Avatar
                       size={100}
-                      avatarId={selectedAvatar || session.data.avatar}
+                      avatarId={
+                        selectedAvatar || session.data.currentPlayer?.avatar
+                      }
                     />
                   )}
                   <Text style={styles.editAvatarText}>

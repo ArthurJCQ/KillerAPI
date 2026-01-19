@@ -32,7 +32,7 @@ export function PendingRoom() {
   };
 
   const handleLeaveRoom = () => {
-    leaveRoom.mutate(session.data?.id, {
+    leaveRoom.mutate(undefined, {
       onError: handleError,
       onSettled: () => router.replace('/'),
     });

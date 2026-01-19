@@ -10,10 +10,9 @@ import { Button } from '@/shared/components/Button';
 import { Header } from '@/shared/components/Header';
 import { Input } from '@/shared/components/Input';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
 import { trackEvent } from '@/utils/analytics';
 
+import { useJoinRoom } from './hooks/useJoinRoom';
 import { QRCodeScanner } from './QRCodeScanner';
 
 export function JoinRoom() {
@@ -22,8 +21,7 @@ export function JoinRoom() {
   const [showScanner, setShowScanner] = useState(false);
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
-  const updatePlayer = useUpdatePlayer();
-  const { data: session } = useGetSession();
+  const joinRoom = useJoinRoom();
   const { t } = useTranslation();
 
   // Pre-fill room code if coming from deep link
@@ -35,13 +33,16 @@ export function JoinRoom() {
 
   const handleRoomName = () => {
     trackEvent.track('Room Joined', { roomCode });
-    updatePlayer.mutate(
-      { id: session?.id, room: roomCode },
-      {
-        onSuccess: ({ room }) => router.push(`/room/${room?.id}/pending`),
-        onError: handleError,
+    joinRoom.mutate(roomCode, {
+      onSuccess: () => {
+        router.push(`/room/${roomCode}/pending`);
+        trackEvent.track('Room Joined - Success', { roomCode });
       },
-    );
+      onError: (error) => {
+        trackEvent.track('Room Joined - Failed', { roomCode });
+        handleError(error);
+      },
+    });
   };
 
   const handleBackPress = () => {
@@ -105,11 +106,11 @@ export function JoinRoom() {
           style={[styles.buttonContainer, { marginBottom: insets.bottom + 10 }]}
         >
           <Button
-            disabled={!roomCode || updatePlayer.isPending}
+            disabled={!roomCode || joinRoom.isPending}
             color="secondary"
             onPress={handleRoomName}
             text={t('join_room.join_button')}
-            isLoading={updatePlayer.isPending}
+            isLoading={joinRoom.isPending}
           />
         </View>
       </ScrollView>

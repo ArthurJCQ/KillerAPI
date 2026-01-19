@@ -34,7 +34,7 @@ export function Dying() {
   const handleApproveKill = () => {
     trackEvent.track('Death Confirmed');
     updatePlayer.mutate(
-      { id: session.data?.id, status: 'KILLED' },
+      { id: session.data?.currentPlayer?.id, status: 'KILLED' },
       { onError: handleError, onSuccess: () => setShowConfirmModal(false) },
     );
   };
@@ -49,7 +49,9 @@ export function Dying() {
 
   const handleContestKill = () => {
     trackEvent.track('Kill Contested');
-    killContest.mutate(session.data?.id, { onError: handleError });
+    killContest.mutate(session.data?.currentPlayer?.id, {
+      onError: handleError,
+    });
   };
 
   return (

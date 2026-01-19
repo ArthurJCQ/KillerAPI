@@ -65,7 +65,7 @@ export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
         }}
         text={getManageMissionsButtonText()}
       />
-      {room.data?.admin.id === session.data?.id && (
+      {room.data?.admin.id === session.data?.currentPlayer?.id && (
         <Button
           color="success"
           onPress={handleStartRoom}

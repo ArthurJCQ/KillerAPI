@@ -8,7 +8,7 @@ import { SHOW_LOADING_WAIT_TIME } from '../../constants/timers';
 import { type PlayerStatus } from '../types/player';
 import { wait } from '../utils/wait';
 
-interface SessionUpdate {
+interface PlayerUpdate {
   id: number;
   room: string;
   name: string;
@@ -20,13 +20,13 @@ interface SessionUpdate {
 export function useUpdatePlayer() {
   const queryClient = useQueryClient();
 
-  const mutationFn = async (session: Partial<SessionUpdate>) => {
+  const mutationFn = async (player: Partial<PlayerUpdate>) => {
     await wait(SHOW_LOADING_WAIT_TIME);
 
     return request<Session>({
-      url: `${PLAYER_ENDPOINT}/${session.id}`,
+      url: `${PLAYER_ENDPOINT}/${player.id}`,
       method: 'PATCH',
-      requestInit: { body: JSON.stringify(session) },
+      requestInit: { body: JSON.stringify(player) },
     });
   };
 

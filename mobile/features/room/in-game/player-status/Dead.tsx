@@ -33,7 +33,7 @@ export function Dead() {
   const { t } = useTranslation();
 
   const handleLeaveRoom = () => {
-    leaveRoom.mutate(session.data?.id, { onError: handleError });
+    leaveRoom.mutate(undefined, { onError: handleError });
   };
 
   const confirmLeaveRoom = () => {

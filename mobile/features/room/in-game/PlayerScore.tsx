@@ -6,35 +6,31 @@ import { COLORS } from '@/constants/theme';
 import { Avatar } from '@/shared/components/Avatar';
 import { useGetSession } from '@/shared/hooks/useGetSession';
 
-import { useGetRoom } from '../hooks/useGetRoom';
-
 export function PlayerScore() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const session = useGetSession();
-  const room = useGetRoom(roomId);
+
   const router = useRouter();
   const { t } = useTranslation();
 
-  // Find current player in room to get points
-  const currentPlayer = room.data?.players.find(
-    (player) => player.id === session.data?.id,
-  );
-
-  if (!session.data || !currentPlayer) {
+  if (!session.data?.currentPlayer) {
     return null;
   }
 
   return (
     <View style={styles.container}>
+      <Text style={styles.playersTitle}>{t('in_game.player_score.title')}</Text>
       <View style={styles.card}>
         <Avatar avatarId={session.data.avatar} size={50} />
         <View style={styles.playerInfo}>
           <Text style={styles.playerName}>{session.data.name}</Text>
           <Text style={styles.youLabel}>{t('in_game.player_score.you')}</Text>
         </View>
-        {currentPlayer.points !== undefined && (
+        {session.data?.currentPlayer?.points !== undefined && (
           <View style={styles.pointsContainer}>
-            <Text style={styles.pointsNumber}>{currentPlayer.points}</Text>
+            <Text style={styles.pointsNumber}>
+              {session.data?.currentPlayer?.points}
+            </Text>
             <Text style={styles.pointsLabel}>
               {t('in_game.player_score.points')}
             </Text>
@@ -59,6 +55,13 @@ export function PlayerScore() {
 const styles = StyleSheet.create({
   container: {
     margin: 20,
+  },
+
+  playersTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: COLORS.textPrimaryColor,
+    marginBottom: 20,
   },
   card: {
     backgroundColor: COLORS.secondaryBackgroundColor,

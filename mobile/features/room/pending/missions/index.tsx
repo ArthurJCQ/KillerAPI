@@ -34,7 +34,7 @@ export function Missions() {
         <FadeInView style={styles.content}>
           <CreateMissionSection />
           <MissionsListSection
-            missions={session.data?.authoredMissions || []}
+            missions={session.data?.currentPlayer?.authoredMissions || []}
           />
           <MissionsTutorial />
         </FadeInView>

@@ -1,16 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 
-import { PLAYER_ENDPOINT } from '@/constants/endpoints';
+import { USER_ENDPOINT } from '@/constants/endpoints';
 import { request } from '@/shared/utils/request';
 
 export function useLeaveRoom() {
   const queryClient = useQueryClient();
   const router = useRouter();
 
-  const mutationFn = (playerId?: number) => {
+  const mutationFn = () => {
     return request<void>({
-      url: `${PLAYER_ENDPOINT}/${playerId}`,
+      url: `${USER_ENDPOINT}`,
       method: 'PATCH',
       requestInit: { body: JSON.stringify({ room: null }) },
     });
@@ -22,8 +22,5 @@ export function useLeaveRoom() {
     router.replace('/');
   };
 
-  return useMutation({
-    mutationFn,
-    onSuccess,
-  });
+  return useMutation({ mutationFn, onSuccess });
 }

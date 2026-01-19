@@ -187,8 +187,8 @@
       "your_info": "Vos informations",
       "edit_avatar": "Modifier votre avatar",
       "save": "Sauvegarder",
-      "leave_game": "Quitter la partie",
-      "admin": "👑 Administration",
+      "leave_game": "Quitter la partie en cours",
+      "admin": "Administration",
       "player_management": "Gestion des joueurs",
       "player_management_desc": "Excluez les joueurs indésirables de la partie.",
       "mission_added": "Mission ajoutée",
@@ -225,9 +225,10 @@
   "in_game": {
     "title": "Survivre ou mourir",
     "player_list": {
-      "title": "Liste des joueurs en jeu"
+      "title": "Liste des autres joueurs en jeu"
     },
     "player_score": {
+      "title": "Vos statistiques",
       "you": "Vous",
       "points": "points",
       "how_points_work": "Comment fonctionnent les points ?"

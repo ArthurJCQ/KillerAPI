@@ -37,7 +37,7 @@ export function InGameRoom() {
   };
 
   const handleLeaveRoom = () => {
-    leaveRoom.mutate(session.data?.id, { onError: handleError });
+    leaveRoom.mutate(undefined, { onError: handleError });
   };
 
   if (room.isPending) {
@@ -55,18 +55,18 @@ export function InGameRoom() {
     );
   }
 
-  if (session.data?.status === 'SPECTATING') {
+  if (session.data?.currentPlayer?.status === 'SPECTATING') {
     return <Spectating />;
   }
 
-  if (session.data?.status === 'DYING') {
+  if (session.data?.currentPlayer?.status === 'DYING') {
     return <Dying />;
   }
 
   if (
-    session.data?.status === 'KILLED' ||
-    !session.data?.assignedMission ||
-    !session.data?.target
+    session.data?.currentPlayer?.status === 'KILLED' ||
+    !session.data?.currentPlayer?.assignedMission ||
+    !session.data?.currentPlayer?.target
   ) {
     return <Dead />;
   }
@@ -95,8 +95,8 @@ export function InGameRoom() {
           />
           <MissionView
             roomId={roomId}
-            mission={session.data.assignedMission}
-            targetPlayer={session.data.target}
+            mission={session.data.currentPlayer.assignedMission}
+            targetPlayer={session.data.currentPlayer.target}
           />
           <PlayerScore />
           <PlayerList blurred={true} />

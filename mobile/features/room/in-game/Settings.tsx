@@ -37,7 +37,7 @@ export function Settings() {
 
   const handleLeaveRoom = () => {
     trackEvent.track('Room Left', { from: 'in_game_settings' });
-    leaveRoom.mutate(session.data?.id, { onError: handleError });
+    leaveRoom.mutate(undefined, { onError: handleError });
   };
 
   const confirmLeaveRoom = () => {
@@ -86,13 +86,14 @@ export function Settings() {
   };
 
   // Vérifier si l'utilisateur actuel est l'admin
-  const isAdmin = session.data?.id === room.data?.admin.id;
+  const isAdmin = session.data?.currentPlayer?.id === room.data?.admin.id;
 
   // Filtrer les joueurs (exclure l'admin lui-même)
   const kickablePlayer =
     room.data?.players.filter(
       (player: Player) =>
-        player.id !== session.data?.id && player.status === 'ALIVE',
+        player.id !== session.data?.currentPlayer?.id &&
+        player.status === 'ALIVE',
     ) || [];
 
   return (

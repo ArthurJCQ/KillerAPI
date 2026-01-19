@@ -22,7 +22,7 @@ export function PlayerList({ blurred = false }: PlayerListProps) {
 
   const players =
     room.data?.players
-      .filter((player) => player.id !== session.data?.id)
+      .filter((player) => player.id !== session.data?.currentPlayer?.id)
       .sort((a, b) => (b.points ?? 0) - (a.points ?? 0)) || [];
 
   if (!players.length) {

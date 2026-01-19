@@ -1,0 +1,23 @@
+meta {
+  name: Kick player
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{apiUrl}}/player/39
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Test3",
+    "avatar": "pumpkin"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

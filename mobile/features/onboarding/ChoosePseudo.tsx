@@ -20,7 +20,7 @@ import { ProgressIndicator } from '@/shared/components/ProgressIndicator';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { trackEvent } from '@/utils/analytics';
 
-import { useCreatePlayer } from './hooks/useCreatePlayer';
+import { useCreateUser } from './hooks/useCreateUser';
 import {
   usePlayerStore,
   selectPlayer,
@@ -33,7 +33,7 @@ export function ChoosePseudo() {
   const inputRef = createRef<TextInput>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const createPlayer = useCreatePlayer();
+  const createUser = useCreateUser();
   const { handleError } = useErrorHandler();
   const { t } = useTranslation();
 
@@ -43,12 +43,12 @@ export function ChoosePseudo() {
     router.push('/onboarding/profile-ready');
   };
 
-  const handleCreatePlayer = async () => {
+  const handleCreateUser = async () => {
     const token = await Notifications.getExpoPushTokenAsync();
 
     if (!player?.name || !player?.avatar) return;
 
-    createPlayer.mutate(
+    createUser.mutate(
       { name: player.name, avatar: player.avatar, expoPushToken: token.data },
       { onSuccess: handleContinue, onError: handleError },
     );
@@ -79,12 +79,12 @@ export function ChoosePseudo() {
 
       <View style={[styles.buttonContainer]}>
         <Button
-          disabled={!player?.name || createPlayer.isPending}
+          disabled={!player?.name || createUser.isPending}
           color="primary"
-          onPress={handleCreatePlayer}
+          onPress={handleCreateUser}
           text={t('onboarding.choose_pseudo.next')}
           customStyle={{ marginBottom: insets.bottom }}
-          isLoading={createPlayer.isPending}
+          isLoading={createUser.isPending}
         />
       </View>
     </View>

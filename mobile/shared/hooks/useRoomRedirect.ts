@@ -17,14 +17,24 @@ export function useRoomRedirect() {
   const session = useGetSession();
 
   useEffect(() => {
-    if (session.data?.room?.id && session.data.room.status) {
-      const roomRoute = MAP_ROOM_STATUS_TO_ROUTE.get(session.data.room.status);
+    if (
+      session.data?.currentPlayer?.room?.id &&
+      session.data?.currentPlayer?.room?.status
+    ) {
+      const roomRoute = MAP_ROOM_STATUS_TO_ROUTE.get(
+        session.data.currentPlayer.room.status,
+      );
 
       if (!pathname.includes(roomRoute!) && !pathname.includes('onboarding')) {
         router.replace(
-          `/room/${session.data.room.id}/${roomRoute}` as RelativePathString,
+          `/room/${session.data.currentPlayer.room.id}/${roomRoute}` as RelativePathString,
         );
       }
     }
-  }, [session.data?.room?.id, session.data?.room?.status, router, pathname]);
+  }, [
+    session.data?.currentPlayer?.room?.id,
+    session.data?.currentPlayer?.room?.status,
+    router,
+    pathname,
+  ]);
 }

@@ -188,7 +188,7 @@
       "edit_avatar": "Edit your avatar",
       "save": "Save",
       "leave_game": "Leave current game",
-      "admin": "👑 Administration",
+      "admin": "Administration",
       "player_management": "Player management",
       "player_management_desc": "Kick unwanted players from the game.",
       "mission_added": "Mission added",
@@ -225,9 +225,10 @@
   "in_game": {
     "title": "Survive or die",
     "player_list": {
-      "title": "Players in game"
+      "title": "Other players in game"
     },
     "player_score": {
+      "title": "Your statistics",
       "you": "You",
       "points": "points",
       "how_points_work": "How do points work?"

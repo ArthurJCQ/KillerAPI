@@ -1,6 +1,7 @@
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export const PLAYER_ENDPOINT = `${API_URL}/player`;
+export const USER_ENDPOINT = `${API_URL}/user`;
 export const ROOM_ENDPOINT = `${API_URL}/room`;
 export const MISSION_ENDPOINT = `${API_URL}/mission`;
 export const REFRESH_TOKEN_ENDPOINT = `${API_URL}/refresh-token`;
