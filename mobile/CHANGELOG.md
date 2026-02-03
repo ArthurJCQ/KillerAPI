@@ -1,3 +1,10 @@
+## [2.10.5](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.4...killerparty-mobile@v2.10.5) (2026-02-03)
+
+### Bug Fixes
+
+* correct condition for showing footer actions in PendingRoom component ([b13d95d](https://github.com/miskoune/killerparty/commit/b13d95d5248a9b5826ce2364340e35df03fbd626))
+* update player ID references to use currentPlayer in GuessKiller and Players components ([1963044](https://github.com/miskoune/killerparty/commit/196304411ff23ed54701172916dd568d57781463))
+
 ## [2.10.4](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.3...killerparty-mobile@v2.10.4) (2026-01-19)
 
 ### Bug Fixes

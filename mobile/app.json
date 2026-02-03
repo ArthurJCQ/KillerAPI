@@ -2,7 +2,7 @@
   "expo": {
     "name": "Killerparty",
     "slug": "killerparty",
-    "version": "2.10.4",
+    "version": "2.10.5",
     "orientation": "portrait",
     "icon": "./images/logo.png",
     "scheme": "killerparty",
