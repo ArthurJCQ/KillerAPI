@@ -55,7 +55,8 @@ export function PendingRoom() {
 
   const shouldShowFooterActions =
     !room.data?.isGameMastered ||
-    (room.data?.isGameMastered && session.data?.id === room.data?.admin.id);
+    (room.data?.isGameMastered &&
+      session.data?.currentPlayer?.id === room.data?.admin.id);
 
   return (
     <View style={styles.container}>
