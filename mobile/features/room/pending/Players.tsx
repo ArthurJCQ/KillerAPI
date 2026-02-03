@@ -53,7 +53,7 @@ export function Players({ roomId }: PlayersProps) {
                   {player.id === room.data?.admin.id && (
                     <Text style={styles.adminBadge}>{t('common.admin')}</Text>
                   )}
-                  {player.id === session.data?.id && (
+                  {player.id === session.data?.currentPlayer?.id && (
                     <Text style={styles.youBadge}>{t('common.you')}</Text>
                   )}
                   {!room.data?.isGameMastered && (

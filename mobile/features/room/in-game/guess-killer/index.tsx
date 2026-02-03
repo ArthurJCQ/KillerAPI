@@ -41,7 +41,7 @@ export function GuessKiller({ alivePlayers, roomId }: GuessKillerProps) {
     });
     guessKiller.mutate(
       {
-        playerId: session.data?.id,
+        playerId: session.data?.currentPlayer?.id,
         guessedPlayerId: selectedPlayer.id,
         roomId,
       },
@@ -62,7 +62,7 @@ export function GuessKiller({ alivePlayers, roomId }: GuessKillerProps) {
 
   // Filter out the current player from the list
   const availablePlayers = alivePlayers.filter(
-    (player) => player.id !== session.data?.id,
+    (player) => player.id !== session.data?.currentPlayer?.id,
   );
 
   return (
