@@ -9,7 +9,7 @@ import { Header } from '@/shared/components/Header';
 import { LanguageSelector } from '@/shared/components/LanguageSelector';
 import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
 import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
+import { useUpdateUser } from '@/shared/hooks/useUpdateUser';
 import { trackEvent } from '@/utils/analytics';
 
 import { AvatarEditor } from './AvatarEditor';
@@ -19,7 +19,7 @@ import { TutorialButton } from './TutorialButton';
 export function HomeSettings() {
   const router = useRouter();
   const session = useGetSession();
-  const updatePlayer = useUpdatePlayer();
+  const updateUser = useUpdateUser();
   const { handleError } = useErrorHandler();
   const { t } = useTranslation();
   const [playerName, setPlayerName] = useState(session.data?.name || '');
@@ -31,8 +31,8 @@ export function HomeSettings() {
   const handleUpdateName = () => {
     if (playerName.trim() && playerName !== session.data?.name) {
       trackEvent.track('Player Name Updated', { from: 'home_settings' });
-      updatePlayer.mutate(
-        { id: session.data?.id, name: playerName.trim() },
+      updateUser.mutate(
+        { name: playerName.trim() },
         { onError: handleError },
       );
     }
@@ -45,8 +45,8 @@ export function HomeSettings() {
         avatar: avatarId,
       });
       setSelectedAvatar(avatarId);
-      updatePlayer.mutate(
-        { id: session.data?.id, avatar: avatarId },
+      updateUser.mutate(
+        { avatar: avatarId },
         { onError: handleError },
       );
     }
@@ -75,7 +75,7 @@ export function HomeSettings() {
                 onPlayerNameChange={setPlayerName}
                 onAvatarPress={() => setShowAvatarModal(true)}
                 onUpdateName={handleUpdateName}
-                isUpdating={updatePlayer.isPending}
+                isUpdating={updateUser.isPending}
               />
             )}
           </FadeInView>
