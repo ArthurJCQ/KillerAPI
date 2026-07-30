@@ -11,7 +11,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@miskoune/translate": "^1.0.1",
+    "@miskoune/translate": "^1.0.0",
     "@tailwindcss/vite": "^4.1.4",
     "clsx": "^2.1.1",
     "react": "^19.2.1",
@@ -19,12 +19,12 @@
     "react-router-dom": "^7.6.1"
   },
   "devDependencies": {
-    "@miskoune/config": "^1.1.3",
+    "@miskoune/config": "^1.1.0",
     "@types/node": "^22.14.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^4.4.0",
-    "eslint": "^9.38.0",
+    "eslint": "^10.8.0",
     "tailwind-merge": "^3.2.0",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",

@@ -31,10 +31,7 @@ export function HomeSettings() {
   const handleUpdateName = () => {
     if (playerName.trim() && playerName !== session.data?.name) {
       trackEvent.track('Player Name Updated', { from: 'home_settings' });
-      updateUser.mutate(
-        { name: playerName.trim() },
-        { onError: handleError },
-      );
+      updateUser.mutate({ name: playerName.trim() }, { onError: handleError });
     }
   };
 
@@ -45,10 +42,7 @@ export function HomeSettings() {
         avatar: avatarId,
       });
       setSelectedAvatar(avatarId);
-      updateUser.mutate(
-        { avatar: avatarId },
-        { onError: handleError },
-      );
+      updateUser.mutate({ avatar: avatarId }, { onError: handleError });
     }
   };
 

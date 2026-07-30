@@ -23,11 +23,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Configure npm for GitHub Packages
-        run: |
-          echo "@misklabs:registry=https://npm.pkg.github.com/" >> ~/.npmrc
-          echo "//npm.pkg.github.com/:_authToken=${{ secrets.PACKAGE_TOKEN }}" >> ~/.npmrc
-
       - name: Install dependencies
         run: npm ci
 
