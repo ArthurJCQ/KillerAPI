@@ -13,19 +13,19 @@ export function Footer() {
           <nav className="flex flex-col items-center md:items-start gap-3 pb-8 md:pb-0 border-b md:border-b-0 border-gray-800">
             <Link
               to="/"
-              className="text-gray-400 hover:text-purple-400 transition-colors duration-200 text-sm font-medium"
+              className="text-gray-400 hover:text-blood-light transition-colors duration-200 text-sm font-medium"
             >
               {t('home.page.title')}
             </Link>
             <Link
               to="/privacy"
-              className="text-gray-400 hover:text-purple-400 transition-colors duration-200 text-sm font-medium"
+              className="text-gray-400 hover:text-blood-light transition-colors duration-200 text-sm font-medium"
             >
               {t('privacy.policy.title')}
             </Link>
             <Link
               to="/contact"
-              className="text-gray-400 hover:text-purple-400 transition-colors duration-200 text-sm font-medium"
+              className="text-gray-400 hover:text-blood-light transition-colors duration-200 text-sm font-medium"
             >
               {t('contact.title')}
             </Link>
@@ -44,7 +44,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <strong className="text-gray-500 hover:text-purple-400 transition-colors duration-200">
+                <strong className="text-gray-500 hover:text-blood-light transition-colors duration-200">
                   @miskoune
                 </strong>
               </a>{' '}
@@ -54,7 +54,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <strong className="text-gray-500 hover:text-purple-400 transition-colors duration-200">
+                <strong className="text-gray-500 hover:text-blood-light transition-colors duration-200">
                   @astroguy
                 </strong>
               </a>

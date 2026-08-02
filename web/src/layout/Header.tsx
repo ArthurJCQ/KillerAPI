@@ -65,11 +65,11 @@ export function Header() {
           {/* Language Toggle */}
           <button
             onClick={toggleLanguage}
-            className="group relative flex items-center gap-2 px-4 py-2 bg-gray-800/50 hover:bg-gray-800 rounded-full border border-gray-700 hover:border-purple-500/50 transition-all duration-300 cursor-pointer overflow-hidden"
+            className="group relative flex items-center gap-2 px-4 py-2 bg-gray-800/50 hover:bg-gray-800 rounded-full border border-gray-700 hover:border-blood/50 transition-all duration-300 cursor-pointer overflow-hidden"
             aria-label="Toggle language"
           >
             {/* Animated background */}
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-r from-blood/10 to-red-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
             {/* Flags and labels */}
             <div className="relative flex items-center gap-2">
