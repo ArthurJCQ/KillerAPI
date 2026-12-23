@@ -83,7 +83,7 @@
     },
     "free_for_all": {
       "title": "Chacun pour Soi",
-      "description": "Chaque joueur crée ses missions qui seront ensuite distribués aléatoirement entre les joueurs. Plus d'autonomie et de créativité pour tous les participants.",
+      "description": "Chaque joueur crée ses missions qui seront ensuite distribuées aléatoirement entre les joueurs. Plus d'autonomie et de créativité pour tous les participants.",
       "advantage": "✓ Idéal pour petits groupes"
     }
   },
@@ -137,7 +137,7 @@
     "players": {
       "title": "Joueurs dans la partie",
       "description": "Liste de tous les joueurs de la partie",
-      "has_mission": "À écrit au moins une mission",
+      "has_mission": "A écrit au moins une mission",
       "no_mission": "N'a pas encore écrit de mission",
       "ready": "Prêt",
       "not_ready": "Pas prêt"
