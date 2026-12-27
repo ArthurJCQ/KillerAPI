@@ -27,7 +27,7 @@ Killerparty is a social deduction game where players are assigned secret mission
 
 ### Prerequisites
 
-- Node.js 22+
+- Node.js 26+
 - npm
 - iOS Simulator (macOS) or Android Emulator
 
