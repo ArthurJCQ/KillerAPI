@@ -1,22 +1,20 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 
 interface LoadingPermissionViewProps {
   onClose: () => void;
 }
 
 export function LoadingPermissionView({ onClose }: LoadingPermissionViewProps) {
-  const { t } = useTranslation();
-
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={onClose} style={styles.closeButton}>
           <Text style={styles.closeButtonText}>✕</Text>
         </TouchableOpacity>
-        <Text style={styles.title}>{t('join_room.scanner.title')}</Text>
+        <Text style={styles.title}>{m.join_room_scanner_title()}</Text>
       </View>
       <View style={styles.messageContainer}>
         <Text style={styles.messageText}>Loading...</Text>

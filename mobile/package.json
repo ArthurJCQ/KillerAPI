@@ -8,16 +8,17 @@
     "url": "https://github.com/miskoune/killerparty.git"
   },
   "scripts": {
-    "start": "expo start --clear",
+    "start": "npm run paraglide && expo start --clear",
     "build:android:dev": "eas build --profile development --platform android --local",
     "build:android:prod": "eas build --profile production --platform android --local",
     "build:ios:prod": "eas build --profile production --platform ios --local",
     "build:ios:preview": "eas build --profile preview --platform ios --local",
+    "paraglide": "paraglide-js compile --project ./project.inlang",
     "lint": "eslint",
     "typecheck": "tsc",
     "format:check": "prettier --check \"{**/*.js,**/*.ts,**/*.tsx}\"",
     "format:fix": "prettier --write \"{**/*.js,**/*.ts,**/*.tsx}\"",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package && npm run paraglide"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
@@ -43,11 +44,9 @@
     "expo-symbols": "~58.0.5",
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.1.0",
-    "i18next": "^25.10.10",
     "mixpanel-react-native": "^3.1.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-i18next": "^16.6.6",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-qrcode-svg": "^6.3.20",
@@ -64,6 +63,8 @@
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "@eslint/js": "^10.0.1",
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/plugin-message-format": "^4.6.4",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.0",
     "@semantic-release/exec": "^6.0.3",

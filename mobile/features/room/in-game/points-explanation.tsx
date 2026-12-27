@@ -3,33 +3,31 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { type TranslationKey } from '@/locales';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Header } from '@/shared/components/header';
 
 interface PointsSection {
-  titleKey: TranslationKey;
-  descriptionKey: TranslationKey;
-  pointsKey: TranslationKey;
+  title: () => string;
+  description: () => string;
+  points: () => string;
 }
 
 const SECTIONS: PointsSection[] = [
   {
-    titleKey: 'in_game.points_explanation.sections.basic_elimination.title',
-    descriptionKey:
-      'in_game.points_explanation.sections.basic_elimination.description',
-    pointsKey: 'in_game.points_explanation.sections.basic_elimination.points',
+    title: m.in_game_points_explanation_sections_basic_elimination_title,
+    description:
+      m.in_game_points_explanation_sections_basic_elimination_description,
+    points: m.in_game_points_explanation_sections_basic_elimination_points,
   },
   {
-    titleKey: 'in_game.points_explanation.sections.mission_switch.title',
-    descriptionKey:
-      'in_game.points_explanation.sections.mission_switch.description',
-    pointsKey: 'in_game.points_explanation.sections.mission_switch.points',
+    title: m.in_game_points_explanation_sections_mission_switch_title,
+    description:
+      m.in_game_points_explanation_sections_mission_switch_description,
+    points: m.in_game_points_explanation_sections_mission_switch_points,
   },
 ];
 
 export function PointsExplanation() {
-  const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
@@ -46,22 +44,20 @@ export function PointsExplanation() {
         showsVerticalScrollIndicator={false}
       >
         <Header
-          title={t('in_game.points_explanation.title')}
+          title={m.in_game_points_explanation_title()}
           showBackButton
           onBackPress={() => router.back()}
         />
 
         <View style={styles.content}>
           {SECTIONS.map((section) => (
-            <View key={section.titleKey} style={styles.sectionCard}>
+            <View key={section.title()} style={styles.sectionCard}>
               <View style={styles.sectionHeader}>
-                <Text style={styles.sectionTitle}>{t(section.titleKey)}</Text>
+                <Text style={styles.sectionTitle}>{section.title()}</Text>
               </View>
               <Text style={styles.sectionDescription}>
-                {t(section.descriptionKey)}
-                <Text style={styles.pointsHighlight}>
-                  {t(section.pointsKey)}
-                </Text>
+                {section.description()}
+                <Text style={styles.pointsHighlight}>{section.points()}</Text>
               </Text>
             </View>
           ))}

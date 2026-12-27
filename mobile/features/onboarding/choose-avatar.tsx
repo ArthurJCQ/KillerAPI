@@ -5,7 +5,7 @@ import { View, ScrollView, Pressable, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AVATARS } from '@/constants/avatars';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
 import { ProgressIndicator } from '@/shared/components/progress-indicator';
@@ -23,8 +23,6 @@ export function ChooseAvatar() {
   const insets = useSafeAreaInsets();
   const player = usePlayerStore(selectPlayer);
   const updatePlayer = usePlayerStore(selectUpdatePlayer);
-  const { t } = useTranslation();
-
   const handleUpdateAvatar = (avatarId: string) => {
     impactAsync(ImpactFeedbackStyle.Light);
     updatePlayer({ avatar: avatarId });
@@ -40,7 +38,7 @@ export function ChooseAvatar() {
   return (
     <View style={styles.content}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Header title={t('onboarding.choose_avatar.title')} showBackButton />
+        <Header title={m.onboarding_choose_avatar_title()} showBackButton />
         <ProgressIndicator currentStep={0} totalSteps={3} />
         <View style={styles.view}>
           <View style={styles.avatarGrid}>
@@ -73,7 +71,7 @@ export function ChooseAvatar() {
         <Button
           color="primary"
           onPress={handleContinue}
-          text={t('onboarding.choose_avatar.next')}
+          text={m.onboarding_choose_avatar_next()}
           customStyle={nextButtonStyle}
         />
       </View>

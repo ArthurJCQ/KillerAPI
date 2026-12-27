@@ -2,12 +2,11 @@ import { useNavigate } from 'react-router-dom';
 
 import { H1 } from '@/components/h1';
 import { H2 } from '@/components/h2';
-import { useTranslation } from '@/translations/translate';
+import { m } from '@/paraglide/messages';
 
 import notFoundImage from './images/404.png';
 
 export function NotFoundPage() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -33,11 +32,11 @@ export function NotFoundPage() {
 
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl space-y-6">
             <H1 className="text-5xl lg:text-6xl !font-black bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
-              {t('notfound.title')}
+              {m.notfound_title()}
             </H1>
 
             <H2 className="!text-xl lg:!text-2xl !font-medium text-gray-300 !pb-0">
-              {t('notfound.description')}
+              {m.notfound_description()}
             </H2>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
@@ -45,7 +44,7 @@ export function NotFoundPage() {
                 onClick={() => navigate('/')}
                 className="group relative px-8 py-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl font-bold text-white text-lg shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden"
               >
-                <span className="relative z-10">{t('notfound.back')}</span>
+                <span className="relative z-10">{m.notfound_back()}</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-purple-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </button>
 
@@ -53,7 +52,7 @@ export function NotFoundPage() {
                 onClick={() => navigate(-1)}
                 className="px-8 py-4 bg-gray-800 hover:bg-gray-700 rounded-xl font-bold text-white text-lg border-2 border-gray-700 hover:border-purple-500/50 transition-all duration-300 hover:scale-105 active:scale-95"
               >
-                {t('notfound.previous')}
+                {m.notfound_previous()}
               </button>
             </div>
           </div>

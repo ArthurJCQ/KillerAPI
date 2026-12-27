@@ -1,43 +1,41 @@
 import { H2 } from '@/components/h2';
-import { useTranslation } from '@/translations/translate';
+import { m } from '@/paraglide/messages';
 
 import { StepCard, type StepCardProps } from './step-card';
 
 const STEPS: StepCardProps[] = [
   {
     number: 1,
-    titleKey: 'home.how.to.play.step1.title',
-    descriptionKey: 'home.how.to.play.step1.description',
+    title: m.home_how_to_play_step1_title,
+    description: m.home_how_to_play_step1_description,
   },
   {
     number: 2,
-    titleKey: 'home.how.to.play.step2.title',
-    descriptionKey: 'home.how.to.play.step2.description',
+    title: m.home_how_to_play_step2_title,
+    description: m.home_how_to_play_step2_description,
   },
   {
     number: 3,
-    titleKey: 'home.how.to.play.step3.title',
-    descriptionKey: 'home.how.to.play.step3.description',
+    title: m.home_how_to_play_step3_title,
+    description: m.home_how_to_play_step3_description,
   },
   {
     number: 4,
-    titleKey: 'home.how.to.play.step4.title',
-    descriptionKey: 'home.how.to.play.step4.description',
+    title: m.home_how_to_play_step4_title,
+    description: m.home_how_to_play_step4_description,
   },
 ];
 
 export function HowToPlay() {
-  const { t } = useTranslation();
-
   return (
     <section id="how-to-play" className="pt-10 px-6 scroll-mt-24">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <H2 className="text-4xl md:text-5xl mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-            {t('home.how.to.play.title')}
+            {m.home_how_to_play_title()}
           </H2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            {t('home.how.to.play.subtitle')}
+            {m.home_how_to_play_subtitle()}
           </p>
         </div>
 

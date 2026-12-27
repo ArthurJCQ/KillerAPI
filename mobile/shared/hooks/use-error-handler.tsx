@@ -1,20 +1,14 @@
 import { Alert } from 'react-native';
 
-import { isTranslationKey } from '@/locales';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 
 export function useErrorHandler() {
-  const { t } = useTranslation();
-
   const handleError = (error: unknown) => {
     if (error instanceof Error) {
-      return Alert.alert(
-        t('errors.error_title'),
-        isTranslationKey(error.message) ? t(error.message) : error.message,
-      );
+      return Alert.alert(m.errors_error_title(), error.message);
     }
 
-    return Alert.alert(t('errors.error_title'), t('errors.error_occurred'));
+    return Alert.alert(m.errors_error_title(), m.errors_error_occurred());
   };
 
   return { handleError };

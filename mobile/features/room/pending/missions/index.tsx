@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { View, StyleSheet, ScrollView } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import CloseIcon from '@/shared/assets/icons/close.svg';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
@@ -14,8 +14,6 @@ import { MissionsTutorial } from './missions-tutorial';
 
 export function Missions() {
   const session = useGetSession();
-  const { t } = useTranslation();
-
   const closeAction = {
     icon: CloseIcon,
     onPress: () => router.back(),
@@ -30,7 +28,7 @@ export function Missions() {
         keyboardShouldPersistTaps="handled"
       >
         <Header
-          title={t('pending_room.missions.title')}
+          title={m.pending_room_missions_title()}
           rightAction={closeAction}
         />
         <FadeInView style={styles.content}>

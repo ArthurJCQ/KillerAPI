@@ -7,7 +7,7 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import CloseIcon from '@/shared/assets/icons/close.svg';
 import { Header } from '@/shared/components/header';
 import { useGetSession } from '@/shared/hooks/use-get-session';
@@ -29,8 +29,6 @@ export function HowToPlay() {
   const flatListRef = useRef<FlatList>(null);
   const session = useGetSession();
   const isLoggedIn = Boolean(session?.data?.name);
-  const { t } = useTranslation();
-
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const offsetX = event.nativeEvent.contentOffset.x;
     const index = Math.round(offsetX / SCREEN_WIDTH);
@@ -97,7 +95,7 @@ export function HowToPlay() {
   return (
     <View style={styles.content}>
       <Header
-        title={t('onboarding.how_to_play.title')}
+        title={m.onboarding_how_to_play_title()}
         showBackButton
         onBackPress={goToPrevious}
         rightAction={closeAction}

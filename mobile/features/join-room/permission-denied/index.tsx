@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
 
@@ -18,14 +18,13 @@ export function PermissionDenied({
   onRequestPermission,
   onOpenSettings,
 }: PermissionDeniedProps) {
-  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <ScrollView>
         <Header
-          title={t('join_room.scanner.title')}
+          title={m.join_room_scanner_title()}
           showBackButton
           onBackPress={onClose}
         />
@@ -35,23 +34,23 @@ export function PermissionDenied({
             style={styles.image}
           />
           <Text style={styles.permissionTitle}>
-            {t('join_room.scanner.permission_denied')}
+            {m.join_room_scanner_permission_denied()}
           </Text>
           <Text style={styles.permissionMessage}>
-            {t('join_room.scanner.permission_message')}
+            {m.join_room_scanner_permission_message()}
           </Text>
           <View style={styles.permissionButton}>
             <Button
               color="secondary"
               onPress={onRequestPermission}
-              text={t('join_room.scanner.grant_permission')}
+              text={m.join_room_scanner_grant_permission()}
             />
           </View>
           <View style={styles.permissionButton}>
             <Button
               color="primary"
               onPress={onOpenSettings}
-              text={t('join_room.scanner.open_settings')}
+              text={m.join_room_scanner_open_settings()}
             />
           </View>
         </View>

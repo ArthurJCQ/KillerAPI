@@ -1,6 +1,6 @@
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
 import { type Player } from '@/shared/types/player';
@@ -17,21 +17,19 @@ interface KickPlayersSectionProps {
 export function KickPlayersSection({ players }: KickPlayersSectionProps) {
   const { handleError } = useErrorHandler();
   const kickPlayer = useKickPlayer();
-  const { t } = useTranslation();
-
   const handleKickPlayer = (player: Player) => {
     Alert.alert(
-      t('pending_room.settings.kick_confirm_in_game.title'),
-      t('pending_room.settings.kick_confirm_in_game.message', {
+      m.pending_room_settings_kick_confirm_in_game_title(),
+      m.pending_room_settings_kick_confirm_in_game_message({
         playerName: player.name,
       }),
       [
         {
-          text: t('pending_room.settings.kick_confirm_in_game.cancel'),
+          text: m.pending_room_settings_kick_confirm_in_game_cancel(),
           style: 'cancel',
         },
         {
-          text: t('pending_room.settings.kick_confirm_in_game.confirm'),
+          text: m.pending_room_settings_kick_confirm_in_game_confirm(),
           style: 'destructive',
           onPress: () => {
             trackEvent.track('Player Kicked', { from: 'in_game_settings' });
@@ -44,16 +42,16 @@ export function KickPlayersSection({ players }: KickPlayersSectionProps) {
 
   return (
     <View style={styles.adminSection}>
-      <Text style={styles.sectionTitle}>{t('in_game.settings.admin')}</Text>
+      <Text style={styles.sectionTitle}>{m.in_game_settings_admin()}</Text>
       <View style={styles.adminCard}>
         <View style={styles.adminHeader}>
           <Text style={styles.adminTitle}>
-            {t('in_game.settings.player_management')}
+            {m.in_game_settings_player_management()}
           </Text>
         </View>
 
         <Text style={styles.adminDescription}>
-          {t('in_game.settings.player_management_desc')}
+          {m.in_game_settings_player_management_desc()}
         </Text>
 
         <View style={styles.playersSection}>
@@ -64,8 +62,8 @@ export function KickPlayersSection({ players }: KickPlayersSectionProps) {
                 <Text style={styles.playerName}>{player.name}</Text>
                 <Text style={styles.playerStatus}>
                   {player.status === 'ALIVE'
-                    ? t('in_game.settings.player_alive')
-                    : t('in_game.settings.player_killed')}
+                    ? m.in_game_settings_player_alive()
+                    : m.in_game_settings_player_killed()}
                 </Text>
               </View>
               <TouchableOpacity
@@ -75,8 +73,8 @@ export function KickPlayersSection({ players }: KickPlayersSectionProps) {
               >
                 <Text style={styles.kickButtonText}>
                   {kickPlayer.isPending
-                    ? t('in_game.settings.kicking')
-                    : t('in_game.settings.kick')}
+                    ? m.in_game_settings_kicking()
+                    : m.in_game_settings_kick()}
                 </Text>
               </TouchableOpacity>
             </View>

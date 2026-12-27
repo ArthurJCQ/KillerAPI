@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Text, View, Linking } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Header } from '@/shared/components/header';
 
 import { LoadingPermissionView } from './loading-permission-view';
@@ -28,7 +28,6 @@ const BARCODE_SCANNER_SETTINGS: BarcodeSettings = { barcodeTypes: ['qr'] };
 export function QRCodeScanner({ onScanned, onClose }: QRCodeScannerProps) {
   const [permission, requestPermission] = useCameraPermissions();
   const [scanned, setScanned] = useState(false);
-  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const handleBarCodeScanned = ({ data }: ScannedBarcode) => {
     if (scanned) {
@@ -71,7 +70,7 @@ export function QRCodeScanner({ onScanned, onClose }: QRCodeScannerProps) {
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <Header
-        title={t('join_room.scanner.title')}
+        title={m.join_room_scanner_title()}
         showBackButton
         onBackPress={onClose}
       />
@@ -93,7 +92,7 @@ export function QRCodeScanner({ onScanned, onClose }: QRCodeScannerProps) {
 
       <View style={styles.instructionContainer}>
         <Text style={styles.instructionText}>
-          {t('join_room.scanner.instruction')}
+          {m.join_room_scanner_instruction()}
         </Text>
       </View>
     </View>

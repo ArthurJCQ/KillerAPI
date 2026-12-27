@@ -94,7 +94,7 @@ mobile/
 ├── stores/                 # Zustand state stores
 ├── hooks/                  # Custom React hooks
 ├── helpers/                # Utility functions
-├── locales/                # i18n translation files
+├── messages/               # Translation files, compiled to paraglide/
 └── images/                 # Static assets
 ```
 

@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { useGetSession } from '@/shared/hooks/use-get-session';
 import { type Player } from '@/shared/types/player';
 
@@ -18,8 +18,6 @@ export function PlayerList({ blurred = false }: PlayerListProps) {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const room = useGetRoom(roomId);
   const session = useGetSession();
-  const { t } = useTranslation();
-
   const players =
     room.data?.players
       .filter((player) => player.id !== session.data?.currentPlayer?.id)
@@ -32,9 +30,7 @@ export function PlayerList({ blurred = false }: PlayerListProps) {
   return (
     <View style={styles.playersSection}>
       <View style={styles.playersContainer}>
-        <Text style={styles.playersTitle}>
-          {t('in_game.player_list.title')}
-        </Text>
+        <Text style={styles.playersTitle}>{m.in_game_player_list_title()}</Text>
         {players.map((player: Player) => (
           <Line key={player.id} player={player} blurred={blurred} />
         ))}

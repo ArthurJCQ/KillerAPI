@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { View, Text, TouchableOpacity, Alert } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { Button } from '@/shared/components/button';
 import { Input } from '@/shared/components/input';
@@ -29,7 +29,6 @@ export function AvatarEditor({
   onUpdateName,
   isUpdating,
 }: AvatarEditorProps) {
-  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const router = useRouter();
 
@@ -42,15 +41,15 @@ export function AvatarEditor({
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      t('settings.delete_confirm.title'),
-      t('settings.delete_confirm.message'),
+      m.settings_delete_confirm_title(),
+      m.settings_delete_confirm_message(),
       [
         {
-          text: t('settings.delete_confirm.cancel'),
+          text: m.settings_delete_confirm_cancel(),
           style: 'cancel',
         },
         {
-          text: t('settings.delete_confirm.confirm'),
+          text: m.settings_delete_confirm_confirm(),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -60,7 +59,7 @@ export function AvatarEditor({
 
   return (
     <View>
-      <Text style={styles.sectionTitle}>{t('settings.your_info')}</Text>
+      <Text style={styles.sectionTitle}>{m.settings_your_info()}</Text>
       <View style={styles.playerCard}>
         <View style={styles.playerInfo}>
           <TouchableOpacity
@@ -69,7 +68,7 @@ export function AvatarEditor({
           >
             <Avatar size={100} avatarId={avatarId} />
             <Text style={styles.editAvatarText}>
-              {t('settings.edit_avatar')}
+              {m.settings_edit_avatar()}
             </Text>
           </TouchableOpacity>
 
@@ -83,7 +82,7 @@ export function AvatarEditor({
             <View style={styles.nameEditButtons}>
               <Button
                 color="primary"
-                text={t('settings.update')}
+                text={m.settings_update()}
                 onPress={onUpdateName}
                 isLoading={isUpdating}
                 disabled={isUpdating}
@@ -91,7 +90,7 @@ export function AvatarEditor({
               />
               <Button
                 color="destructive"
-                text={t('settings.delete_profile')}
+                text={m.settings_delete_profile()}
                 onPress={confirmLeaveRoom}
                 customStyle={styles.leaveButton}
               />

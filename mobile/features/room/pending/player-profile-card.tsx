@@ -1,6 +1,6 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { Button } from '@/shared/components/button';
 import { Input } from '@/shared/components/input';
@@ -28,8 +28,6 @@ export function PlayerProfileCard({
   onLeave,
   isLeaving,
 }: PlayerProfileCardProps) {
-  const { t } = useTranslation();
-
   return (
     <View style={styles.playerCard}>
       <View style={styles.playerInfo}>
@@ -39,7 +37,7 @@ export function PlayerProfileCard({
         >
           {avatarId && <Avatar size={100} avatarId={avatarId} />}
           <Text style={styles.editAvatarText}>
-            {t('pending_room.settings.edit_avatar')}
+            {m.pending_room_settings_edit_avatar()}
           </Text>
         </TouchableOpacity>
 
@@ -53,14 +51,14 @@ export function PlayerProfileCard({
           <View style={styles.nameEditButtons}>
             <Button
               color="primary"
-              text={t('pending_room.settings.save')}
+              text={m.pending_room_settings_save()}
               onPress={onSave}
               isLoading={isSaving}
               disabled={isSaving}
             />
             <Button
               color="destructive"
-              text={t('pending_room.settings.leave_game')}
+              text={m.pending_room_settings_leave_game()}
               onPress={onLeave}
               isLoading={isLeaving}
             />

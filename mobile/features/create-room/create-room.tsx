@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
@@ -18,8 +18,6 @@ export function CreateRoom() {
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
   const createRoom = useCreateRoom();
-  const { t } = useTranslation();
-
   const handleCreateRoom = () => {
     trackEvent.track('Room Created', {
       gameMode: isGameMastered ? 'game_master' : 'free_for_all',
@@ -48,24 +46,24 @@ export function CreateRoom() {
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
       >
-        <Header title={t('create_room.title')} showBackButton />
+        <Header title={m.create_room_title()} showBackButton />
 
         <View style={styles.view}>
           <View style={styles.modeSection}>
             <ModeCard
               selected={!isGameMastered}
               image={require('./images/free-for-all.png')}
-              title={t('create_room.free_for_all.title')}
-              description={t('create_room.free_for_all.description')}
-              advantage={t('create_room.free_for_all.advantage')}
+              title={m.create_room_free_for_all_title()}
+              description={m.create_room_free_for_all_description()}
+              advantage={m.create_room_free_for_all_advantage()}
               onPress={() => selectMode(false)}
             />
             <ModeCard
               selected={isGameMastered}
               image={require('./images/game-master.png')}
-              title={t('create_room.game_master.title')}
-              description={t('create_room.game_master.description')}
-              advantage={t('create_room.game_master.advantage')}
+              title={m.create_room_game_master_title()}
+              description={m.create_room_game_master_description()}
+              advantage={m.create_room_game_master_advantage()}
               onPress={() => selectMode(true)}
             />
           </View>
@@ -76,7 +74,7 @@ export function CreateRoom() {
           disabled={createRoom.isPending}
           color="primary"
           onPress={handleCreateRoom}
-          text={t('create_room.create_button')}
+          text={m.create_room_create_button()}
           customStyle={createButtonStyle}
           isLoading={createRoom.isPending}
         />

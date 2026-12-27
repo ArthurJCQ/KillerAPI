@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
 import { LanguageSelector } from '@/shared/components/language-selector';
@@ -21,7 +21,6 @@ export function HomeSettings() {
   const session = useGetSession();
   const updateUser = useUpdateUser();
   const { handleError } = useErrorHandler();
-  const { t } = useTranslation();
   const [playerName, setPlayerName] = useState(session.data?.name || '');
   const [selectedAvatar, setSelectedAvatar] = useState(
     session.data?.avatar || '',
@@ -50,7 +49,7 @@ export function HomeSettings() {
     <>
       <View style={styles.container}>
         <Header
-          title={t('settings.title')}
+          title={m.settings_title()}
           showBackButton
           onBackPress={() => router.back()}
         />

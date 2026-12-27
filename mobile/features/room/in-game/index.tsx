@@ -3,7 +3,7 @@ import React from 'react';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
@@ -30,8 +30,6 @@ export function InGameRoom() {
   const leaveRoom = useLeaveRoom();
   const { handleError } = useErrorHandler();
   const router = useRouter();
-  const { t } = useTranslation();
-
   const handleRefresh = () => {
     session.refetch();
   };
@@ -91,7 +89,7 @@ export function InGameRoom() {
             />
           }
         >
-          <Header title={t('in_game.title')} rightAction={settingsAction} />
+          <Header title={m.in_game_title()} rightAction={settingsAction} />
           <MissionView
             roomId={roomId}
             mission={session.data.currentPlayer.assignedMission}

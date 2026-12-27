@@ -6,6 +6,8 @@
   "scripts": {
     "start": "vite serve",
     "build": "vite build",
+    "paraglide": "paraglide-js compile --project ./project.inlang",
+    "postinstall": "npm run paraglide",
     "lint": "npm run eslint && npm run typecheck",
     "eslint": "eslint . --ext .ts,.tsx",
     "typecheck": "tsc"
@@ -13,14 +15,14 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.1.4",
     "clsx": "^2.1.1",
-    "i18next": "^25.10.10",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
-    "react-i18next": "^16.6.6",
     "react-router-dom": "^7.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/plugin-message-format": "^4.6.4",
     "@stylistic/eslint-plugin": "^6.1.1",
     "@types/node": "^22.14.1",
     "@types/react": "^19.2.7",

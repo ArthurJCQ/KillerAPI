@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { useGetSession } from '@/shared/hooks/use-get-session';
 import { trackEvent } from '@/utils/analytics';
@@ -12,8 +12,6 @@ export function Footer() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const session = useGetSession();
-  const { t } = useTranslation();
-
   const handleStart = () => {
     trackEvent.track('Onboarding Started');
     router.push('/onboarding/how-to-play');
@@ -25,7 +23,7 @@ export function Footer() {
         <>
           <View style={styles.welcomeCard}>
             <View>
-              <Text style={styles.welcomeText}>{t('home.greeting')}</Text>
+              <Text style={styles.welcomeText}>{m.home_greeting()}</Text>
               <Text style={styles.welcomeName}>{session.data.name}</Text>
             </View>
           </View>
@@ -35,7 +33,7 @@ export function Footer() {
               trackEvent.track('Create Room Button Clicked');
               router.push('/create-room');
             }}
-            text={t('room_choice.create_room')}
+            text={m.room_choice_create_room()}
           />
           <Button
             color="secondary"
@@ -43,11 +41,11 @@ export function Footer() {
               trackEvent.track('Join Room Button Clicked');
               router.push('/join-room');
             }}
-            text={t('room_choice.join_room')}
+            text={m.room_choice_join_room()}
           />
         </>
       ) : (
-        <Button color="primary" onPress={handleStart} text={t('home.start')} />
+        <Button color="primary" onPress={handleStart} text={m.home_start()} />
       )}
     </View>
   );

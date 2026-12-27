@@ -1,6 +1,6 @@
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
 import { type Player } from '@/shared/types/player';
@@ -17,21 +17,19 @@ interface KickPlayersSectionProps {
 export function KickPlayersSection({ players }: KickPlayersSectionProps) {
   const { handleError } = useErrorHandler();
   const kickPlayer = useKickPlayer();
-  const { t } = useTranslation();
-
   const handleKickPlayer = (player: Player) => {
     Alert.alert(
-      t('pending_room.settings.kick_confirm.title'),
-      t('pending_room.settings.kick_confirm.message', {
+      m.pending_room_settings_kick_confirm_title(),
+      m.pending_room_settings_kick_confirm_message({
         playerName: player.name,
       }),
       [
         {
-          text: t('pending_room.settings.kick_confirm.cancel'),
+          text: m.pending_room_settings_kick_confirm_cancel(),
           style: 'cancel',
         },
         {
-          text: t('pending_room.settings.kick_confirm.confirm'),
+          text: m.pending_room_settings_kick_confirm_confirm(),
           style: 'destructive',
           onPress: () => {
             trackEvent.track('Player Kicked', {
@@ -46,19 +44,17 @@ export function KickPlayersSection({ players }: KickPlayersSectionProps) {
 
   return (
     <View style={styles.adminSection}>
-      <Text style={styles.sectionTitle}>
-        {t('pending_room.settings.admin')}
-      </Text>
+      <Text style={styles.sectionTitle}>{m.pending_room_settings_admin()}</Text>
 
       <View style={styles.adminCard}>
         <View style={styles.adminHeader}>
           <Text style={styles.adminTitle}>
-            {t('pending_room.settings.player_management')}
+            {m.pending_room_settings_player_management()}
           </Text>
         </View>
 
         <Text style={styles.adminDescription}>
-          {t('pending_room.settings.player_management_desc')}
+          {m.pending_room_settings_player_management_desc()}
         </Text>
 
         <View style={styles.playersSection}>
@@ -69,8 +65,8 @@ export function KickPlayersSection({ players }: KickPlayersSectionProps) {
                 <Text style={styles.playerNameToKick}>{player.name}</Text>
                 <Text style={styles.playerStatus}>
                   {player.hasAtLeastOneMission
-                    ? t('pending_room.settings.mission_added')
-                    : t('pending_room.settings.no_mission')}
+                    ? m.pending_room_settings_mission_added()
+                    : m.pending_room_settings_no_mission()}
                 </Text>
               </View>
               <TouchableOpacity
@@ -80,8 +76,8 @@ export function KickPlayersSection({ players }: KickPlayersSectionProps) {
               >
                 <Text style={styles.kickButtonText}>
                   {kickPlayer.isPending
-                    ? t('pending_room.settings.kicking')
-                    : t('pending_room.settings.kick')}
+                    ? m.pending_room_settings_kicking()
+                    : m.pending_room_settings_kick()}
                 </Text>
               </TouchableOpacity>
             </View>

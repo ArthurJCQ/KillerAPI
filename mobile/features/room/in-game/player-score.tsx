@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { useGetSession } from '@/shared/hooks/use-get-session';
 
@@ -11,7 +11,6 @@ export function PlayerScore() {
   const session = useGetSession();
 
   const router = useRouter();
-  const { t } = useTranslation();
 
   if (!session.data?.currentPlayer) {
     return null;
@@ -19,12 +18,12 @@ export function PlayerScore() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.playersTitle}>{t('in_game.player_score.title')}</Text>
+      <Text style={styles.playersTitle}>{m.in_game_player_score_title()}</Text>
       <View style={styles.card}>
         <Avatar avatarId={session.data.avatar} size={50} />
         <View style={styles.playerInfo}>
           <Text style={styles.playerName}>{session.data.name}</Text>
-          <Text style={styles.youLabel}>{t('in_game.player_score.you')}</Text>
+          <Text style={styles.youLabel}>{m.in_game_player_score_you()}</Text>
         </View>
         {session.data?.currentPlayer?.points !== undefined && (
           <View style={styles.pointsContainer}>
@@ -32,7 +31,7 @@ export function PlayerScore() {
               {session.data?.currentPlayer?.points}
             </Text>
             <Text style={styles.pointsLabel}>
-              {t('in_game.player_score.points')}
+              {m.in_game_player_score_points()}
             </Text>
           </View>
         )}
@@ -45,7 +44,7 @@ export function PlayerScore() {
         activeOpacity={0.7}
       >
         <Text style={styles.helpLinkText}>
-          {t('in_game.player_score.how_points_work')}
+          {m.in_game_player_score_how_points_work()}
         </Text>
       </TouchableOpacity>
     </View>

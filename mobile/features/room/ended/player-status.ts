@@ -1,11 +1,11 @@
 import { COLORS } from '@/constants/theme';
-import { type TranslationKey } from '@/locales';
+import { m } from '@/paraglide/messages';
 import { type PlayerStatus } from '@/shared/types/player';
 
-export const STATUS_TEXT_KEYS: Partial<Record<PlayerStatus, TranslationKey>> = {
-  ALIVE: 'ended_room.status.alive',
-  KILLED: 'ended_room.status.killed',
-  SPECTATING: 'ended_room.status.spectator',
+export const STATUS_TEXTS: Partial<Record<PlayerStatus, () => string>> = {
+  ALIVE: m.ended_room_status_alive,
+  KILLED: m.ended_room_status_killed,
+  SPECTATING: m.ended_room_status_spectator,
 };
 
 export const STATUS_COLORS: Record<PlayerStatus, string> = {

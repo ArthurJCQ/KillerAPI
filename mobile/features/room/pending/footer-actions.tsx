@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
 import { useGetSession } from '@/shared/hooks/use-get-session';
@@ -21,7 +21,6 @@ interface FooterActionsProps {
 export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { t } = useTranslation();
   const session = useGetSession();
   const room = useGetRoom(roomId);
   const startRoom = useStartRoom();
@@ -29,10 +28,10 @@ export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
 
   const getManageMissionsButtonText = () => {
     if (isGameMastered) {
-      return t('pending_room.missions.game_master_title');
+      return m.pending_room_missions_game_master_title();
     }
 
-    return t('pending_room.missions.title');
+    return m.pending_room_missions_title();
   };
 
   const roomHasEnoughMissions = () => {
@@ -69,7 +68,7 @@ export function FooterActions({ roomId, isGameMastered }: FooterActionsProps) {
         <Button
           color="success"
           onPress={handleStartRoom}
-          text={t('pending_room.game_status.start_button')}
+          text={m.pending_room_game_status_start_button()}
           disabled={
             !roomHasEnoughMissions() ||
             !room.data?.hasEnoughPlayers ||

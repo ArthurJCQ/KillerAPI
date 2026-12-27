@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
 import { useGetSession } from '@/shared/hooks/use-get-session';
@@ -23,8 +23,6 @@ export function GuessKiller({ alivePlayers, roomId }: GuessKillerProps) {
   const { handleError } = useErrorHandler();
   const [showGuessModal, setShowGuessModal] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState<Player | null>(null);
-  const { t } = useTranslation();
-
   const handleShowGuessModal = () => {
     setShowGuessModal(true);
   };
@@ -71,7 +69,7 @@ export function GuessKiller({ alivePlayers, roomId }: GuessKillerProps) {
       <Button
         color="secondary"
         onPress={handleShowGuessModal}
-        text={t('in_game.guess_killer.button')}
+        text={m.in_game_guess_killer_button()}
         customStyle={styles.bottomActions}
       />
 

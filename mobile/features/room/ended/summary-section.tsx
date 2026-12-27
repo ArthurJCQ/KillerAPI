@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 
 import { styles } from './room.styles';
 
@@ -13,19 +13,17 @@ export function SummarySection({
   playersCount,
   missionsCount,
 }: SummarySectionProps) {
-  const { t } = useTranslation();
-
   return (
     <View style={styles.summarySection}>
-      <Text style={styles.sectionTitle}>{t('ended_room.summary')}</Text>
+      <Text style={styles.sectionTitle}>{m.ended_room_summary()}</Text>
       <View style={styles.summaryGrid}>
         <View style={styles.summaryCard}>
           <Text style={styles.summaryNumber}>{playersCount}</Text>
-          <Text style={styles.summaryLabel}>{t('ended_room.players')}</Text>
+          <Text style={styles.summaryLabel}>{m.ended_room_players()}</Text>
         </View>
         <View style={styles.summaryCard}>
           <Text style={styles.summaryNumber}>{missionsCount}</Text>
-          <Text style={styles.summaryLabel}>{t('ended_room.missions')}</Text>
+          <Text style={styles.summaryLabel}>{m.ended_room_missions()}</Text>
         </View>
       </View>
     </View>

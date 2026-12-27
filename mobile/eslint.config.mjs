@@ -1,6 +1,7 @@
 import { eslintConfig } from './eslint/config.mjs';
 
 export default [
+  { ignores: ['paraglide/**', 'expo-env.d.ts'] },
   ...eslintConfig,
   {
     files: ['app/**', '**/*.d.ts'],

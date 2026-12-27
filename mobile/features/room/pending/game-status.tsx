@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 
 import { useGetRoom } from '../hooks/use-get-room';
 
@@ -11,21 +11,19 @@ interface GameStatusProps {
 
 export function GameStatus({ roomId }: GameStatusProps) {
   const room = useGetRoom(roomId);
-  const { t } = useTranslation();
-
   const getPlayersConditionText = () => {
     if (room.data?.isGameMastered) {
-      return t('pending_room.game_status.conditions.players_game_master');
+      return m.pending_room_game_status_conditions_players_game_master();
     }
-    return t('pending_room.game_status.conditions.players_free_for_all');
+    return m.pending_room_game_status_conditions_players_free_for_all();
   };
 
   const getMissionsConditionText = () => {
     if (room.data?.isGameMastered) {
-      return t('pending_room.game_status.conditions.missions_game_master');
+      return m.pending_room_game_status_conditions_missions_game_master();
     }
 
-    return t('pending_room.game_status.conditions.missions_free_for_all');
+    return m.pending_room_game_status_conditions_missions_free_for_all();
   };
 
   const roomHasEnoughMissions = () => {
@@ -40,7 +38,7 @@ export function GameStatus({ roomId }: GameStatusProps) {
     <View style={styles.gameStatusSection}>
       <View style={styles.conditionsContainer}>
         <Text style={styles.sectionTitle}>
-          {t('pending_room.game_status.title')}
+          {m.pending_room_game_status_title()}
         </Text>
         <View style={styles.conditionItem}>
           <Text style={styles.conditionText}>{getPlayersConditionText()}</Text>

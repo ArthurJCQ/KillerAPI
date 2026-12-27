@@ -1,16 +1,12 @@
 import { H3 } from '@/components/h3';
-import { type TranslationKey } from '@/translations';
-import { useTranslation } from '@/translations/translate';
 
 export interface StepCardProps {
   number: number;
-  titleKey: TranslationKey;
-  descriptionKey: TranslationKey;
+  title: () => string;
+  description: () => string;
 }
 
-export function StepCard({ number, titleKey, descriptionKey }: StepCardProps) {
-  const { t } = useTranslation();
-
+export function StepCard({ number, title, description }: StepCardProps) {
   return (
     <div className="relative">
       {number < 4 && (
@@ -26,8 +22,8 @@ export function StepCard({ number, titleKey, descriptionKey }: StepCardProps) {
           {number}
         </span>
 
-        <H3 className="mb-4">{t(titleKey)}</H3>
-        <p className="text-gray-400 leading-relaxed">{t(descriptionKey)}</p>
+        <H3 className="mb-4">{title()}</H3>
+        <p className="text-gray-400 leading-relaxed">{description()}</p>
       </div>
     </div>
   );

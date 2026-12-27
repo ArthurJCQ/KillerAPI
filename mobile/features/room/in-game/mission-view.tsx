@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Alert } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import SwapIcon from '@/shared/assets/icons/swap.svg';
 import { Avatar } from '@/shared/components/avatar';
 import { FadeInView } from '@/shared/components/fade-in-view';
@@ -32,13 +32,11 @@ export function MissionView({
   const switchMission = useSwitchMission(roomId);
   const { handleError } = useErrorHandler();
   const session = useGetSession();
-  const { t } = useTranslation();
-
   const handleShowSwitchModal = () => {
     if (session.data?.currentPlayer?.missionSwitchUsed) {
       return Alert.alert(
-        t('in_game.mission_view.switch_mission.already_switched'),
-        t('in_game.mission_view.switch_mission.already_switched_message'),
+        m.in_game_mission_view_switch_mission_already_switched(),
+        m.in_game_mission_view_switch_mission_already_switched_message(),
         [{ text: 'OK', style: 'cancel' }],
       );
     }
@@ -73,7 +71,7 @@ export function MissionView({
           />
           <View style={styles.targetPlayerInfo}>
             <Text style={styles.headerSubtitle}>
-              {t('in_game.mission_view.your_target')}
+              {m.in_game_mission_view_your_target()}
             </Text>
             <Text style={styles.targetPlayerName}>{targetPlayer.name}</Text>
           </View>
@@ -81,7 +79,7 @@ export function MissionView({
 
         <View style={styles.missionCard}>
           <Text style={styles.missionTitle}>
-            {t('in_game.mission_view.mission_label')}
+            {m.in_game_mission_view_mission_label()}
           </Text>
           <View style={styles.missionContentContainer}>
             <Text style={styles.missionContent}>{mission.content}</Text>

@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { View, Text, ScrollView, Alert } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
 import { LanguageSelector } from '@/shared/components/language-selector';
@@ -28,8 +28,6 @@ export function PendingRoomSettings() {
   const room = useGetRoom(roomId);
   const leaveRoom = useLeaveRoom();
   const updatePlayer = useUpdatePlayer();
-  const { t } = useTranslation();
-
   const [playerName, setPlayerName] = useState(
     session.data?.currentPlayer?.name || '',
   );
@@ -73,15 +71,15 @@ export function PendingRoomSettings() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      t('pending_room.settings.leave_confirm.title'),
-      t('pending_room.settings.leave_confirm.message'),
+      m.pending_room_settings_leave_confirm_title(),
+      m.pending_room_settings_leave_confirm_message(),
       [
         {
-          text: t('pending_room.settings.leave_confirm.cancel'),
+          text: m.pending_room_settings_leave_confirm_cancel(),
           style: 'cancel',
         },
         {
-          text: t('pending_room.settings.leave_confirm.confirm'),
+          text: m.pending_room_settings_leave_confirm_confirm(),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -103,7 +101,7 @@ export function PendingRoomSettings() {
     <>
       <View style={styles.container}>
         <Header
-          title={t('pending_room.settings.title')}
+          title={m.pending_room_settings_title()}
           showBackButton
           onBackPress={handleClose}
         />
@@ -115,7 +113,7 @@ export function PendingRoomSettings() {
           <FadeInView style={styles.content}>
             <LanguageSelector />
             <Text style={styles.sectionTitle}>
-              {t('pending_room.settings.your_info')}
+              {m.pending_room_settings_your_info()}
             </Text>
             <PlayerProfileCard
               avatarId={

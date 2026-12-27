@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Image, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
@@ -23,8 +23,6 @@ export function Dying() {
   const updatePlayer = useUpdatePlayer();
   const killContest = useKillContest();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const { t } = useTranslation();
-
   const handleApproveKill = () => {
     trackEvent.track('Death Confirmed');
     updatePlayer.mutate(
@@ -61,7 +59,7 @@ export function Dying() {
             />
           }
         >
-          <Header title={t('in_game.dying_view.title')} />
+          <Header title={m.in_game_dying_view_title()} />
 
           <View style={styles.mainContent}>
             <Image
@@ -69,10 +67,10 @@ export function Dying() {
               style={styles.image}
             />
 
-            <Text style={styles.title}>{t('in_game.dying_view.subtitle')}</Text>
+            <Text style={styles.title}>{m.in_game_dying_view_subtitle()}</Text>
 
             <Text style={styles.description}>
-              {t('in_game.dying_view.description')}
+              {m.in_game_dying_view_description()}
             </Text>
           </View>
         </ScrollView>
@@ -81,12 +79,12 @@ export function Dying() {
           <Button
             color="primary"
             onPress={handleShowConfirmModal}
-            text={t('in_game.dying_view.confirm_death')}
+            text={m.in_game_dying_view_confirm_death()}
           />
           <Button
             color="secondary"
             onPress={handleContestKill}
-            text={t('in_game.dying_view.contest')}
+            text={m.in_game_dying_view_contest()}
             disabled={killContest.isPending}
           />
         </View>
@@ -94,12 +92,12 @@ export function Dying() {
 
       <ConfirmationModal
         visible={showConfirmModal}
-        title={t('in_game.dying_view.confirm_modal.title')}
-        message={t('in_game.dying_view.confirm_modal.message')}
+        title={m.in_game_dying_view_confirm_modal_title()}
+        message={m.in_game_dying_view_confirm_modal_message()}
         confirmText={
           updatePlayer.isPending
-            ? t('in_game.dying_view.confirm_modal.confirming')
-            : t('in_game.dying_view.confirm_modal.confirm')
+            ? m.in_game_dying_view_confirm_modal_confirming()
+            : m.in_game_dying_view_confirm_modal_confirm()
         }
         isLoading={updatePlayer.isPending}
         onConfirm={handleApproveKill}

@@ -1,6 +1,6 @@
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 
 import { styles } from './mission-view.styles';
@@ -20,8 +20,6 @@ export function SwitchMissionModal({
   onCancel,
   onConfirm,
 }: SwitchMissionModalProps) {
-  const { t } = useTranslation();
-
   return (
     <Modal
       visible={visible}
@@ -44,35 +42,35 @@ export function SwitchMissionModal({
           </TouchableOpacity>
 
           <Text style={styles.modalTitle}>
-            {t('in_game.mission_view.switch_mission.title')}
+            {m.in_game_mission_view_switch_mission_title()}
           </Text>
 
           <View style={styles.infoContainer}>
             <View style={styles.infoRow}>
               <Text style={styles.infoText}>
-                {t('in_game.mission_view.switch_mission.info')}
+                {m.in_game_mission_view_switch_mission_info()}
               </Text>
             </View>
 
             <View style={styles.infoRow}>
               <Text style={styles.infoText}>
-                {t('in_game.mission_view.switch_mission.penalty')}
+                {m.in_game_mission_view_switch_mission_penalty()}
               </Text>
             </View>
           </View>
 
           <View style={styles.current_missionContainer}>
             <Text style={styles.current_missionLabel}>
-              {t('in_game.mission_view.switch_mission.current_mission')}
+              {m.in_game_mission_view_switch_mission_current_mission()}
             </Text>
             <Text style={styles.current_missionText}>{missionContent}</Text>
           </View>
 
           <Text style={styles.modalMessage}>
-            {t('in_game.mission_view.switch_mission.confirm')}
+            {m.in_game_mission_view_switch_mission_confirm()}
           </Text>
           <Button
-            text={t('in_game.mission_view.switch_mission.button')}
+            text={m.in_game_mission_view_switch_mission_button()}
             onPress={onConfirm}
             color="secondary"
             isLoading={isLoading}

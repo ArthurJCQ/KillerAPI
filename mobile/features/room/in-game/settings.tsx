@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View, ScrollView, Alert, RefreshControl } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
@@ -24,8 +24,6 @@ export function Settings() {
   const session = useGetSession();
   const room = useGetRoom(roomId);
   const leaveRoom = useLeaveRoom();
-  const { t } = useTranslation();
-
   const handleLeaveRoom = () => {
     trackEvent.track('Room Left', { from: 'in_game_settings' });
     leaveRoom.mutate(undefined, { onError: handleError });
@@ -33,15 +31,15 @@ export function Settings() {
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      t('pending_room.settings.leave_confirm_in_game.title'),
-      t('pending_room.settings.leave_confirm_in_game.message'),
+      m.pending_room_settings_leave_confirm_in_game_title(),
+      m.pending_room_settings_leave_confirm_in_game_message(),
       [
         {
-          text: t('pending_room.settings.leave_confirm_in_game.cancel'),
+          text: m.pending_room_settings_leave_confirm_in_game_cancel(),
           style: 'cancel',
         },
         {
-          text: t('pending_room.settings.leave_confirm_in_game.confirm'),
+          text: m.pending_room_settings_leave_confirm_in_game_confirm(),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -65,7 +63,7 @@ export function Settings() {
   return (
     <View style={styles.container}>
       <Header
-        title={t('in_game.settings.title')}
+        title={m.in_game_settings_title()}
         showBackButton
         onBackPress={handleGoBack}
       />
@@ -91,7 +89,7 @@ export function Settings() {
           <View style={styles.actions}>
             <Button
               color="secondary"
-              text={t('in_game.settings.review_tutorial')}
+              text={m.in_game_settings_review_tutorial()}
               onPress={() => {
                 trackEvent.track('Tutorial Reopened', {
                   from: 'in_game_settings',
@@ -102,7 +100,7 @@ export function Settings() {
             />
             <Button
               color="destructive"
-              text={t('in_game.settings.leave_game')}
+              text={m.in_game_settings_leave_game()}
               onPress={confirmLeaveRoom}
               isLoading={leaveRoom.isPending}
             />

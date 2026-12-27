@@ -18,7 +18,7 @@ This monorepo contains two applications:
 - **Vite** - Build tool for web
 - **Tailwind CSS** - Styling (web)
 - **React Query** - Data fetching & caching
-- **i18next** - Internationalization
+- **Paraglide JS** - Internationalization
 
 ## 🚀 Getting Started
 
@@ -82,7 +82,7 @@ npm run build:android
 npm run build:ios
 ```
 
-- `/mobile/translations/locales/`
+- `/mobile/messages/` and `/web/messages/` (compiled to `paraglide/` by `npm run paraglide`)
 
 ## 📱 Features
 

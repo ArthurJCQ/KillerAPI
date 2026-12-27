@@ -1,6 +1,6 @@
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { type Player } from '@/shared/types/player';
 
 import { styles } from './guess-killer-modal.styles';
@@ -25,8 +25,6 @@ export function GuessKillerModal({
   onConfirm,
   onCancel,
 }: GuessKillerModalProps) {
-  const { t } = useTranslation();
-
   return (
     <Modal
       visible={visible}
@@ -49,15 +47,15 @@ export function GuessKillerModal({
           </TouchableOpacity>
 
           <Text style={styles.modalTitle}>
-            {t('in_game.guess_killer.title')}
+            {m.in_game_guess_killer_title()}
           </Text>
 
           <Text style={styles.modalMessage}>
-            {t('in_game.guess_killer.info')}
+            {m.in_game_guess_killer_info()}
           </Text>
 
           <Text style={styles.modalMessage}>
-            {t('in_game.guess_killer.warning')}
+            {m.in_game_guess_killer_warning()}
           </Text>
 
           <PlayerList
@@ -78,8 +76,8 @@ export function GuessKillerModal({
             >
               <Text style={styles.confirmButtonText}>
                 {isPending
-                  ? t('in_game.guess_killer.sending')
-                  : t('in_game.guess_killer.confirm')}
+                  ? m.in_game_guess_killer_sending()
+                  : m.in_game_guess_killer_confirm()}
               </Text>
             </TouchableOpacity>
           </View>

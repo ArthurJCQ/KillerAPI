@@ -1,48 +1,47 @@
 import { type ImageSource } from 'expo-image';
 
-import { type TranslationKey } from '@/locales';
+import { m } from '@/paraglide/messages';
 
 export interface TutorialStep {
-  titleKey: TranslationKey;
-  descriptionKey: TranslationKey;
+  title: () => string;
+  description: () => string;
   image: ImageSource;
 }
 
 export const TUTORIAL_STEPS: TutorialStep[] = [
   {
-    titleKey: 'onboarding.how_to_play.steps.multiplayer.title',
-    descriptionKey: 'onboarding.how_to_play.steps.multiplayer.description',
+    title: m.onboarding_how_to_play_steps_multiplayer_title,
+    description: m.onboarding_how_to_play_steps_multiplayer_description,
     image: require('./images/how-to-play.png'),
   },
   {
-    titleKey: 'onboarding.how_to_play.steps.target_and_mission.title',
-    descriptionKey:
-      'onboarding.how_to_play.steps.target_and_mission.description',
+    title: m.onboarding_how_to_play_steps_target_and_mission_title,
+    description: m.onboarding_how_to_play_steps_target_and_mission_description,
     image: require('./images/target.png'),
   },
   {
-    titleKey: 'onboarding.how_to_play.steps.missions.title',
-    descriptionKey: 'onboarding.how_to_play.steps.missions.description',
+    title: m.onboarding_how_to_play_steps_missions_title,
+    description: m.onboarding_how_to_play_steps_missions_description,
     image: require('./images/missions.png'),
   },
   {
-    titleKey: 'onboarding.how_to_play.steps.eliminate_target.title',
-    descriptionKey: 'onboarding.how_to_play.steps.eliminate_target.description',
+    title: m.onboarding_how_to_play_steps_eliminate_target_title,
+    description: m.onboarding_how_to_play_steps_eliminate_target_description,
     image: require('./images/mission.png'),
   },
   {
-    titleKey: 'onboarding.how_to_play.steps.elimination.title',
-    descriptionKey: 'onboarding.how_to_play.steps.elimination.description',
+    title: m.onboarding_how_to_play_steps_elimination_title,
+    description: m.onboarding_how_to_play_steps_elimination_description,
     image: require('./images/elimination.png'),
   },
   {
-    titleKey: 'onboarding.how_to_play.steps.be_vigilant.title',
-    descriptionKey: 'onboarding.how_to_play.steps.be_vigilant.description',
+    title: m.onboarding_how_to_play_steps_be_vigilant_title,
+    description: m.onboarding_how_to_play_steps_be_vigilant_description,
     image: require('./images/counter-elimination.png'),
   },
   {
-    titleKey: 'onboarding.how_to_play.steps.victory.title',
-    descriptionKey: 'onboarding.how_to_play.steps.victory.description',
+    title: m.onboarding_how_to_play_steps_victory_title,
+    description: m.onboarding_how_to_play_steps_victory_description,
     image: require('./images/winner.png'),
   },
 ];

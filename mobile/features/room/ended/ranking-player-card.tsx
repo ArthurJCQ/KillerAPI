@@ -1,10 +1,10 @@
 import { Text, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { type Player } from '@/shared/types/player';
 
-import { STATUS_COLORS, STATUS_TEXT_KEYS } from './player-status';
+import { STATUS_COLORS, STATUS_TEXTS } from './player-status';
 import { styles } from './room.styles';
 
 interface RankingPlayerCardProps {
@@ -20,9 +20,7 @@ export function RankingPlayerCard({
   isWinner,
   isCurrentPlayer,
 }: RankingPlayerCardProps) {
-  const { t } = useTranslation();
-  const statusTextKey = STATUS_TEXT_KEYS[player.status];
-  const statusText = statusTextKey ? t(statusTextKey) : player.status;
+  const statusText = STATUS_TEXTS[player.status]?.() ?? player.status;
 
   return (
     <View style={styles.playerCard}>
@@ -35,7 +33,7 @@ export function RankingPlayerCard({
           <Text style={styles.playerName}>{player.name}</Text>
           {isWinner && <Text style={styles.winnerBadge}>👑</Text>}
           {isCurrentPlayer && (
-            <Text style={styles.youBadge}>{t('common.you')}</Text>
+            <Text style={styles.youBadge}>{m.common_you()}</Text>
           )}
         </View>
         <View style={styles.playerDetailsRow}>
@@ -51,7 +49,7 @@ export function RankingPlayerCard({
             <>
               <Text style={styles.playerDetailsSeparator}>•</Text>
               <Text style={styles.playerPoints}>
-                {player.points} {t('ended_room.points')}
+                {player.points} {m.ended_room_points()}
               </Text>
             </>
           )}

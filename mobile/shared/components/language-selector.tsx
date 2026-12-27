@@ -1,40 +1,34 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
-import { LOCALE_STORAGE_KEY } from '@/utils/translate';
+import { m } from '@/paraglide/messages';
+import { changeLocale, selectLocale, useLocaleStore } from '@/utils/locale';
 
 interface LanguageSelectorProps {
   customStyle?: object;
 }
 
 export function LanguageSelector({ customStyle }: LanguageSelectorProps) {
-  const { t, i18n } = useTranslation();
-
-  const handleChangeLanguage = async (language: 'fr' | 'en') => {
-    i18n.changeLanguage(language);
-    await AsyncStorage.setItem(LOCALE_STORAGE_KEY, language);
-  };
+  const locale = useLocaleStore(selectLocale);
 
   return (
     <View style={[styles.container, customStyle]}>
       <Text style={styles.description}>
-        {t('settings.language_description')}
+        {m.settings_language_description()}
       </Text>
       <View style={styles.languageButtons}>
         <TouchableOpacity
           style={[
             styles.languageButton,
-            i18n.language === 'fr' && styles.languageButtonActive,
+            locale === 'fr' && styles.languageButtonActive,
           ]}
-          onPress={() => handleChangeLanguage('fr')}
+          onPress={() => changeLocale('fr')}
         >
           <Text
             style={[
               styles.languageButtonText,
-              i18n.language === 'fr' && styles.languageButtonTextActive,
+              locale === 'fr' && styles.languageButtonTextActive,
             ]}
           >
             🇫🇷 Français
@@ -43,14 +37,14 @@ export function LanguageSelector({ customStyle }: LanguageSelectorProps) {
         <TouchableOpacity
           style={[
             styles.languageButton,
-            i18n.language === 'en' && styles.languageButtonActive,
+            locale === 'en' && styles.languageButtonActive,
           ]}
-          onPress={() => handleChangeLanguage('en')}
+          onPress={() => changeLocale('en')}
         >
           <Text
             style={[
               styles.languageButtonText,
-              i18n.language === 'en' && styles.languageButtonTextActive,
+              locale === 'en' && styles.languageButtonTextActive,
             ]}
           >
             🇬🇧 English

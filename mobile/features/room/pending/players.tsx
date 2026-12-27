@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { useGetSession } from '@/shared/hooks/use-get-session';
 import { type Player } from '@/shared/types/player';
@@ -16,14 +16,12 @@ interface PlayersProps {
 export function Players({ roomId }: PlayersProps) {
   const room = useGetRoom(roomId);
   const session = useGetSession();
-  const { t } = useTranslation();
-
   const hasPlayersAtLeastOneMission = (hasAtLeastOneMission: boolean) => {
     if (hasAtLeastOneMission) {
-      return t('pending_room.players.has_mission');
+      return m.pending_room_players_has_mission();
     }
 
-    return t('pending_room.players.no_mission');
+    return m.pending_room_players_no_mission();
   };
 
   const isPlayerReady = (player: Player) => {
@@ -35,9 +33,9 @@ export function Players({ roomId }: PlayersProps) {
 
   return (
     <View style={styles.playersSection}>
-      <Text style={styles.sectionTitle}>{t('pending_room.players.title')}</Text>
+      <Text style={styles.sectionTitle}>{m.pending_room_players_title()}</Text>
       <Text style={styles.sectionDescription}>
-        {t('pending_room.players.description')}
+        {m.pending_room_players_description()}
       </Text>
 
       <View style={styles.playersContainer}>
@@ -50,10 +48,10 @@ export function Players({ roomId }: PlayersProps) {
                 <View style={styles.playerNameContainer}>
                   <Text style={styles.playerName}>{player.name}</Text>
                   {player.id === room.data?.admin.id && (
-                    <Text style={styles.adminBadge}>{t('common.admin')}</Text>
+                    <Text style={styles.adminBadge}>{m.common_admin()}</Text>
                   )}
                   {player.id === session.data?.currentPlayer?.id && (
-                    <Text style={styles.youBadge}>{t('common.you')}</Text>
+                    <Text style={styles.youBadge}>{m.common_you()}</Text>
                   )}
                   {!room.data?.isGameMastered && (
                     <View
@@ -81,8 +79,8 @@ export function Players({ roomId }: PlayersProps) {
                         ]}
                       >
                         {ready
-                          ? t('pending_room.players.ready')
-                          : t('pending_room.players.not_ready')}
+                          ? m.pending_room_players_ready()
+                          : m.pending_room_players_not_ready()}
                       </Text>
                     </View>
                   )}

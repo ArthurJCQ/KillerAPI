@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 
-import { useTranslation } from '@/translations/translate';
+import { m } from '@/paraglide/messages';
 
 export function Footer() {
-  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -15,29 +14,27 @@ export function Footer() {
               to="/"
               className="text-gray-400 hover:text-blood-light transition-colors duration-200 text-sm font-medium"
             >
-              {t('home.page.title')}
+              {m.home_page_title()}
             </Link>
             <Link
               to="/privacy"
               className="text-gray-400 hover:text-blood-light transition-colors duration-200 text-sm font-medium"
             >
-              {t('privacy.policy.title')}
+              {m.privacy_policy_title()}
             </Link>
             <Link
               to="/contact"
               className="text-gray-400 hover:text-blood-light transition-colors duration-200 text-sm font-medium"
             >
-              {t('contact.title')}
+              {m.contact_title()}
             </Link>
           </nav>
 
           <div className="flex flex-col items-center md:items-end gap-3 text-sm text-gray-600 pt-0 font-medium">
-            <span className="flex items-center gap-2">
-              {t('footer.hosted')}
-            </span>
-            <span>{t('footer.copyright', { year: currentYear })}</span>
+            <span className="flex items-center gap-2">{m.footer_hosted()}</span>
+            <span>{m.footer_copyright({ year: currentYear })}</span>
             <span className="text-gray-500">
-              {t('footer.made.by')}{' '}
+              {m.footer_made_by()}{' '}
               <a
                 href="https://miskoune.com"
                 target="_blank"
@@ -47,7 +44,7 @@ export function Footer() {
                   @miskoune
                 </strong>
               </a>{' '}
-              {t('footer.and')}{' '}
+              {m.footer_and()}{' '}
               <a
                 href="https://x.com/astroguy"
                 target="_blank"

@@ -1,11 +1,9 @@
 import { H2 } from '@/components/h2';
-import { useTranslation } from '@/translations/translate';
+import { m } from '@/paraglide/messages';
 
 import { AppStoreLinks } from './app-store-links';
 
 export function DownloadCTA() {
-  const { t } = useTranslation();
-
   return (
     <section className="relative py-20 px-6 overflow-hidden">
       <div className="max-w-4xl mx-auto mb-20">
@@ -28,10 +26,10 @@ export function DownloadCTA() {
 
           <div className="relative mb-8">
             <H2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-white via-red-100 to-white bg-clip-text text-transparent">
-              {t('home.download.title')}
+              {m.home_download_title()}
             </H2>
             <p className="text-gray-300 text-lg">
-              {t('home.download.subtitle')}
+              {m.home_download_subtitle()}
             </p>
           </div>
 
@@ -45,7 +43,7 @@ export function DownloadCTA() {
                 1000+
               </p>
               <p className="text-gray-400 text-sm">
-                {t('home.download.stats.parties')}
+                {m.home_download_stats_parties()}
               </p>
             </div>
             <div>
@@ -53,7 +51,7 @@ export function DownloadCTA() {
                 5000+
               </p>
               <p className="text-gray-400 text-sm">
-                {t('home.download.stats.players')}
+                {m.home_download_stats_players()}
               </p>
             </div>
             <div>
@@ -61,7 +59,7 @@ export function DownloadCTA() {
                 5⭐
               </p>
               <p className="text-gray-400 text-sm">
-                {t('home.download.stats.rating')}
+                {m.home_download_stats_rating()}
               </p>
             </div>
           </div>
@@ -70,15 +68,15 @@ export function DownloadCTA() {
         <div className="mt-12 flex flex-wrap items-center justify-center gap-8 text-gray-500 text-sm">
           <div className="flex items-center gap-2">
             <span>🔒</span>
-            <span>{t('home.download.trust.secure')}</span>
+            <span>{m.home_download_trust_secure()}</span>
           </div>
           <div className="flex items-center gap-2">
             <span>🆓</span>
-            <span>{t('home.download.trust.free')}</span>
+            <span>{m.home_download_trust_free()}</span>
           </div>
           <div className="flex items-center gap-2">
             <span>📱</span>
-            <span>{t('home.download.trust.available')}</span>
+            <span>{m.home_download_trust_available()}</span>
           </div>
         </div>
       </div>

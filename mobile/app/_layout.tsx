@@ -4,8 +4,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
-import { init18n } from '@/locales';
 import { Providers } from '@/shared/utils/providers';
+import { initLocale, selectLocale, useLocaleStore } from '@/utils/locale';
 import { registerForPushNotificationsAsync } from '@/utils/notifications';
 
 import App from './app';
@@ -21,12 +21,16 @@ Notifications.setNotificationHandler({
 
 SplashScreen.preventAutoHideAsync();
 
-init18n();
+initLocale();
 
 export default function RootLayout() {
+  const locale = useLocaleStore(selectLocale);
+
   useEffect(() => {
-    SplashScreen.hideAsync();
-  }, []);
+    if (locale) {
+      SplashScreen.hideAsync();
+    }
+  }, [locale]);
 
   useEffect(() => {
     registerForPushNotificationsAsync();
@@ -40,9 +44,13 @@ export default function RootLayout() {
     };
   }, []);
 
+  if (!locale) {
+    return null;
+  }
+
   return (
     <Providers>
-      <App />
+      <App key={locale} />
     </Providers>
   );
 }

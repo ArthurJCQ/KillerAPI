@@ -2,16 +2,14 @@ import { Image } from 'expo-image';
 import { Text, View, StyleSheet } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 
 export function Hero() {
-  const { t } = useTranslation();
-
   return (
     <View style={styles.mainContent}>
       <View style={styles.header}>
-        <Text style={styles.title}>{t('home.title')}</Text>
-        <Text style={styles.subtitle}>{t('home.subtitle')}</Text>
+        <Text style={styles.title}>{m.home_title()}</Text>
+        <Text style={styles.subtitle}>{m.home_subtitle()}</Text>
         <Image source={require('./images/home.png')} style={styles.image} />
       </View>
     </View>

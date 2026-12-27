@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { Button } from '@/shared/components/button';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
@@ -17,8 +17,6 @@ export function RequestKill() {
   const killTargetRequest = useKillTargetRequest();
   const { handleError } = useErrorHandler();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const { t } = useTranslation();
-
   const handleShowConfirmModal = () => {
     setShowConfirmModal(true);
   };
@@ -46,7 +44,7 @@ export function RequestKill() {
       <Button
         color="primary"
         onPress={handleShowConfirmModal}
-        text={t('in_game.request_kill.button')}
+        text={m.in_game_request_kill_button()}
       />
 
       <Modal
@@ -73,7 +71,7 @@ export function RequestKill() {
             </TouchableOpacity>
 
             <Text style={styles.modalTitle}>
-              {t('in_game.request_kill.title')}
+              {m.in_game_request_kill_title()}
             </Text>
 
             {session.data?.currentPlayer?.target &&
@@ -92,8 +90,8 @@ export function RequestKill() {
               )}
 
             <Text style={styles.modalMessage}>
-              {t('in_game.request_kill.message', {
-                targetName: session.data?.currentPlayer?.target?.name,
+              {m.in_game_request_kill_message({
+                targetName: session.data?.currentPlayer?.target?.name ?? '',
               })}
             </Text>
 
@@ -109,8 +107,8 @@ export function RequestKill() {
               >
                 <Text style={styles.confirmButtonText}>
                   {killTargetRequest.isPending
-                    ? t('in_game.request_kill.sending')
-                    : t('in_game.request_kill.send')}
+                    ? m.in_game_request_kill_sending()
+                    : m.in_game_request_kill_send()}
                 </Text>
               </TouchableOpacity>
             </View>

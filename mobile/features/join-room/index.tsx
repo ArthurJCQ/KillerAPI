@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { View, ScrollView, Text, Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
 import { Input } from '@/shared/components/input';
@@ -22,8 +22,6 @@ export function JoinRoom() {
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
   const joinRoom = useJoinRoom();
-  const { t } = useTranslation();
-
   useEffect(() => {
     if (code) {
       setRoomCode(code);
@@ -68,7 +66,7 @@ export function JoinRoom() {
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <Header
-          title={t('join_room.title')}
+          title={m.join_room_title()}
           showBackButton
           onBackPress={handleBackPress}
         />
@@ -81,19 +79,19 @@ export function JoinRoom() {
           <Button
             color="primary"
             onPress={handleOpenScanner}
-            text={t('join_room.scan_qr')}
+            text={m.join_room_scan_qr()}
           />
 
           <View style={styles.divider}>
             <View style={styles.dividerLine} />
             <Text style={styles.dividerText}>
-              {t('join_room.or_enter_code')}
+              {m.join_room_or_enter_code()}
             </Text>
             <View style={styles.dividerLine} />
           </View>
 
           <Input
-            label={t('join_room.code_label')}
+            label={m.join_room_code_label()}
             value={roomCode}
             setValue={(name) => setRoomCode(name)}
             autoFocus={false}
@@ -108,7 +106,7 @@ export function JoinRoom() {
             disabled={!roomCode || joinRoom.isPending}
             color="secondary"
             onPress={handleRoomName}
-            text={t('join_room.join_button')}
+            text={m.join_room_join_button()}
             isLoading={joinRoom.isPending}
           />
         </View>

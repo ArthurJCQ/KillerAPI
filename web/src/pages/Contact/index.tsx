@@ -1,9 +1,7 @@
 import { H1 } from '@/components/h1';
-import { useTranslation } from '@/translations/translate';
+import { m } from '@/paraglide/messages';
 
 export function ContactPage() {
-  const { t } = useTranslation();
-
   return (
     <div className="relative min-h-[calc(100vh-200px)] flex items-center justify-center overflow-hidden py-12">
       <div className="container mx-auto px-4">
@@ -29,17 +27,17 @@ export function ContactPage() {
               </div>
 
               <H1 className="mb-4 text-4xl md:text-5xl !font-black bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
-                {t('contact.title')}
+                {m.contact_title()}
               </H1>
 
               <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
-                {t('contact.description')}
+                {m.contact_description()}
               </p>
             </div>
 
             <div className="flex flex-col items-center space-y-6 mb-8">
               <a
-                href={`mailto:${t('contact.email')}`}
+                href={`mailto:${m.contact_email()}`}
                 className="group relative px-8 py-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl font-bold text-white text-lg md:text-xl shadow-lg hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105 active:scale-95 overflow-hidden"
               >
                 <span className="relative z-10 flex items-center gap-3">
@@ -56,14 +54,12 @@ export function ContactPage() {
                       d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                     />
                   </svg>
-                  {t('contact.email')}
+                  {m.contact_email()}
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-purple-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </a>
 
-              <p className="text-sm text-gray-500">
-                {t('contact.last.update')}
-              </p>
+              <p className="text-sm text-gray-500">{m.contact_last_update()}</p>
             </div>
           </div>
         </div>

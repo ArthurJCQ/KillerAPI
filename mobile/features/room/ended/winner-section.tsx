@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { type Player } from '@/shared/types/player';
 
@@ -11,22 +11,20 @@ interface WinnerSectionProps {
 }
 
 export function WinnerSection({ winner }: WinnerSectionProps) {
-  const { t } = useTranslation();
-
   return (
     <View style={styles.winnerSection}>
-      <Text style={styles.winnerTitle}>{t('ended_room.winner')}</Text>
+      <Text style={styles.winnerTitle}>{m.ended_room_winner()}</Text>
       <View style={styles.winnerCard}>
         <Avatar avatarId={winner.avatar} size={100} />
         <View style={styles.winnerInfo}>
           <Text style={styles.winnerName}>{winner.name}</Text>
           {winner.points !== undefined && (
             <Text style={styles.winnerPoints}>
-              {winner.points} {t('ended_room.points')}
+              {winner.points} {m.ended_room_points()}
             </Text>
           )}
           <Text style={styles.winnerSubtitle}>
-            {t('ended_room.congratulations')}
+            {m.ended_room_congratulations()}
           </Text>
         </View>
       </View>

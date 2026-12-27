@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { type Player } from '@/shared/types/player';
 
 import { RankingPlayerCard } from './ranking-player-card';
@@ -17,8 +17,6 @@ export function RankingSection({
   winnerId,
   currentPlayerId,
 }: RankingSectionProps) {
-  const { t } = useTranslation();
-
   const sortedPlayers = players.sort((a, b) => {
     if (a.id === winnerId) {
       return -1;
@@ -33,7 +31,7 @@ export function RankingSection({
 
   return (
     <View style={styles.playersSection}>
-      <Text style={styles.sectionTitle}>{t('ended_room.ranking')}</Text>
+      <Text style={styles.sectionTitle}>{m.ended_room_ranking()}</Text>
       <View style={styles.playersContainer}>
         {sortedPlayers.map((player, index) => (
           <RankingPlayerCard

@@ -1,7 +1,7 @@
 import { BlurView } from 'expo-blur';
 import { View, Text } from 'react-native';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { type Player } from '@/shared/types/player';
 
 import { styles } from './line.styles';
@@ -14,7 +14,6 @@ interface LineProps {
 }
 
 export function Line({ player, blurred = false }: LineProps) {
-  const { t } = useTranslation();
   const isKilled = player.status === 'KILLED';
 
   const getStatusBadgeStyle = (status: string) => {
@@ -27,10 +26,10 @@ export function Line({ player, blurred = false }: LineProps) {
 
   const getStatusText = (status: string) => {
     if (status === 'ALIVE') {
-      return t('in_game.game_stats.status.alive');
+      return m.in_game_game_stats_status_alive();
     }
 
-    return t('in_game.game_stats.status.killed');
+    return m.in_game_game_stats_status_killed();
   };
 
   const getDisplayName = () => {
@@ -75,7 +74,7 @@ export function Line({ player, blurred = false }: LineProps) {
         {player.points !== undefined && (
           <View style={styles.playerPointsContainer}>
             <Text style={[styles.playerPoints]}>
-              {player.points} {t('in_game.game_stats.points')}
+              {player.points} {m.in_game_game_stats_points()}
             </Text>
           </View>
         )}

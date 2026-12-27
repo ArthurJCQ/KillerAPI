@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
@@ -25,8 +25,6 @@ export function PendingRoom() {
   const room = useGetRoom(roomId);
   const { handleError } = useErrorHandler();
   const leaveRoom = useLeaveRoom();
-  const { t } = useTranslation();
-
   const handleRefresh = async () => {
     await Promise.allSettled([room.refetch(), session.refetch()]);
   };
@@ -76,7 +74,7 @@ export function PendingRoom() {
           />
         }
       >
-        <Header title={t('pending_room.title')} rightAction={settingsAction} />
+        <Header title={m.pending_room_title()} rightAction={settingsAction} />
 
         <FadeInView style={styles.content}>
           <RoomCode roomCode={room.data?.id} />

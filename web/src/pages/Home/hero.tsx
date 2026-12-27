@@ -1,14 +1,12 @@
 import MobileLeftSide from '@/assets/images/mobile-left-side.jpg';
 import MobileRightSide from '@/assets/images/mobile-right-side.jpg';
 import { H1 } from '@/components/h1';
-import { useTranslation } from '@/translations/translate';
+import { m } from '@/paraglide/messages';
 
 import { AppStoreLinks } from './app-store-links';
 import { Crosshair } from './crosshair';
 
 export function Hero() {
-  const { t } = useTranslation();
-
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-24 pb-16">
       <Crosshair className="absolute top-28 left-[6%] w-24 h-24 text-blood/15 animate-crosshair pointer-events-none" />
@@ -23,22 +21,22 @@ export function Hero() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-blood animate-ping opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-blood" />
                 </span>
-                {t('home.badge')}
+                {m.home_badge()}
               </span>
             </div>
 
             <H1 className="mb-6 text-5xl md:text-7xl font-black leading-[1.05]">
               <span className="bg-gradient-to-br from-white via-red-100 to-blood-light bg-clip-text text-transparent">
-                {t('home.title')}
+                {m.home_title()}
               </span>
             </H1>
 
             <p className="text-xl md:text-2xl text-gray-200 font-medium mb-4">
-              {t('home.tagline')}
+              {m.home_tagline()}
             </p>
 
             <p className="text-gray-400 max-w-xl mx-auto lg:mx-0 mb-10">
-              {t('home.description')}
+              {m.home_description()}
             </p>
 
             <div className="flex flex-col md:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
@@ -55,7 +53,7 @@ export function Hero() {
                   <div className="relative bg-black rounded-[2rem] overflow-hidden">
                     <img
                       src={MobileLeftSide}
-                      alt={t('home.hero.phone.lobby')}
+                      alt={m.home_hero_phone_lobby()}
                       className="w-full h-auto"
                     />
                   </div>
@@ -72,7 +70,7 @@ export function Hero() {
                   <div className="relative bg-black rounded-[2rem] overflow-hidden">
                     <img
                       src={MobileRightSide}
-                      alt={t('home.hero.phone.game')}
+                      alt={m.home_hero_phone_game()}
                       className="w-full h-auto"
                     />
                   </div>

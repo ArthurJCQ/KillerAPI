@@ -11,7 +11,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Avatar } from '@/shared/components/avatar';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
@@ -35,8 +35,6 @@ export function ChoosePseudo() {
   const insets = useSafeAreaInsets();
   const createUser = useCreateUser();
   const { handleError } = useErrorHandler();
-  const { t } = useTranslation();
-
   const handleContinue = () => {
     trackEvent.track('Onboarding Pseudo Selected', { pseudo: player?.name });
     updatePlayer({ name: '' });
@@ -61,7 +59,7 @@ export function ChoosePseudo() {
   return (
     <View style={[styles.content]}>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Header title={t('onboarding.choose_pseudo.title')} showBackButton />
+        <Header title={m.onboarding_choose_pseudo_title()} showBackButton />
         <ProgressIndicator currentStep={1} totalSteps={3} />
         <TouchableWithoutFeedback onPress={() => inputRef.current?.blur()}>
           <View style={[styles.view]}>
@@ -72,7 +70,7 @@ export function ChoosePseudo() {
             />
             <Input
               testID="username-input"
-              label={t('onboarding.choose_pseudo.label')}
+              label={m.onboarding_choose_pseudo_label()}
               value={player?.name ?? ''}
               setValue={(name) => updatePlayer({ name })}
               autoFocus={false}
@@ -86,7 +84,7 @@ export function ChoosePseudo() {
           disabled={!player?.name || createUser.isPending}
           color="primary"
           onPress={handleCreateUser}
-          text={t('onboarding.choose_pseudo.next')}
+          text={m.onboarding_choose_pseudo_next()}
           customStyle={nextButtonStyle}
           isLoading={createUser.isPending}
         />

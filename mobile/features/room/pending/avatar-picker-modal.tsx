@@ -2,7 +2,7 @@ import { Modal, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { AVATARS } from '@/constants/avatars';
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import CloseIcon from '@/shared/assets/icons/close.svg';
 import { Avatar } from '@/shared/components/avatar';
 
@@ -21,8 +21,6 @@ export function AvatarPickerModal({
   onSelect,
   onClose,
 }: AvatarPickerModalProps) {
-  const { t } = useTranslation();
-
   return (
     <Modal
       visible={visible}
@@ -34,7 +32,7 @@ export function AvatarPickerModal({
         <View style={styles.modalContent}>
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>
-              {t('pending_room.settings.choose_avatar')}
+              {m.pending_room_settings_choose_avatar()}
             </Text>
             <TouchableOpacity onPress={onClose} style={styles.modalCloseButton}>
               <CloseIcon

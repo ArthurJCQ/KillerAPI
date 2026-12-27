@@ -1,4 +1,5 @@
-import { ERROR_MESSAGES } from '../../constants/errors';
+import { ERROR_MESSAGES } from '@/constants/errors';
+import { m } from '@/paraglide/messages';
 
 import { RequestError } from './errors';
 import { tokenManager } from './token-manager';
@@ -9,6 +10,12 @@ interface RequestParams {
   requestInit?: RequestInit;
   isRetry?: boolean;
   newToken?: string | null;
+}
+
+function translateError(errorCode: string) {
+  const translate = ERROR_MESSAGES[errorCode] ?? m.errors_server_error;
+
+  return translate();
 }
 
 export async function request<T>({
@@ -59,7 +66,7 @@ export async function request<T>({
         await tokenManager.clearTokens();
 
         throw new RequestError({
-          message: ERROR_MESSAGES['EXPIRED_TOKEN'] ?? 'errors.expired_token',
+          message: m.errors_expired_token(),
           errorCode: 'EXPIRED_TOKEN',
         });
       }
@@ -67,8 +74,7 @@ export async function request<T>({
 
     await tokenManager.clearTokens();
 
-    const errorMessage =
-      ERROR_MESSAGES[result.message] ?? 'errors.server_error';
+    const errorMessage = translateError(result.message);
 
     throw new RequestError({
       message: errorMessage,
@@ -78,7 +84,7 @@ export async function request<T>({
 
   if (response.status >= 400) {
     const ERROR_KEY = result?.violations?.at(0)?.template ?? result?.detail;
-    const ERROR_MESSAGE = ERROR_MESSAGES[ERROR_KEY] ?? 'errors.server_error';
+    const ERROR_MESSAGE = translateError(ERROR_KEY);
 
     throw new RequestError({ message: ERROR_MESSAGE, errorCode: ERROR_KEY });
   }

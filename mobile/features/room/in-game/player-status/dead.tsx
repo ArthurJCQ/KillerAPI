@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
@@ -30,23 +30,21 @@ export function Dead() {
   const session = useGetSession();
   const room = useGetRoom(roomId);
   const leaveRoom = useLeaveRoom();
-  const { t } = useTranslation();
-
   const handleLeaveRoom = () => {
     leaveRoom.mutate(undefined, { onError: handleError });
   };
 
   const confirmLeaveRoom = () => {
     Alert.alert(
-      t('pending_room.settings.leave_confirm_in_game.title'),
-      t('pending_room.settings.leave_confirm_in_game.message'),
+      m.pending_room_settings_leave_confirm_in_game_title(),
+      m.pending_room_settings_leave_confirm_in_game_message(),
       [
         {
-          text: t('pending_room.settings.leave_confirm_in_game.cancel'),
+          text: m.pending_room_settings_leave_confirm_in_game_cancel(),
           style: 'cancel',
         },
         {
-          text: t('pending_room.settings.leave_confirm_in_game.confirm'),
+          text: m.pending_room_settings_leave_confirm_in_game_confirm(),
           style: 'destructive',
           onPress: handleLeaveRoom,
         },
@@ -68,28 +66,28 @@ export function Dead() {
             />
           }
         >
-          <Header title={t('in_game.dead_view.title')} />
+          <Header title={m.in_game_dead_view_title()} />
 
           <View style={styles.mainContent}>
             <Image source={require('./images/dead.png')} style={styles.image} />
 
             <Text style={styles.description}>
-              {t('in_game.dead_view.message')}
+              {m.in_game_dead_view_message()}
             </Text>
 
             <View style={styles.infoBox}>
               <Text style={styles.info_title}>
-                {t('in_game.dead_view.info_title')}
+                {m.in_game_dead_view_info_title()}
               </Text>
               <Text style={styles.info_text}>
-                {t('in_game.dead_view.info_text')}
+                {m.in_game_dead_view_info_text()}
               </Text>
             </View>
 
             {room.data?.status === 'ENDED' && (
               <View style={styles.game_endedBox}>
                 <Text style={styles.game_endedText}>
-                  {t('in_game.dead_view.game_ended')}
+                  {m.in_game_dead_view_game_ended()}
                 </Text>
               </View>
             )}
@@ -103,7 +101,7 @@ export function Dead() {
           <Button
             color="primary"
             onPress={confirmLeaveRoom}
-            text={t('in_game.dead_view.leave_button')}
+            text={m.in_game_dead_view_leave_button()}
             isLoading={leaveRoom.isPending}
           />
         </View>

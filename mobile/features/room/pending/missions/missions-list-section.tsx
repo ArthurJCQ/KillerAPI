@@ -1,7 +1,7 @@
 import { Text, View, StyleSheet } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
 import { type Mission } from '@/shared/types/mission';
 import { trackEvent } from '@/utils/analytics';
@@ -17,8 +17,6 @@ interface MissionsListSectionProps {
 export function MissionsListSection({ missions }: MissionsListSectionProps) {
   const { handleError } = useErrorHandler();
   const deleteMission = useDeleteMission();
-  const { t } = useTranslation();
-
   const handleDeleteMission = (missionId: number) => {
     trackEvent.track('Mission Deleted', { from: 'pending_room' });
 
@@ -34,7 +32,7 @@ export function MissionsListSection({ missions }: MissionsListSectionProps) {
   return (
     <View style={styles.missionsListSection}>
       <Text style={styles.sectionTitle}>
-        {t('pending_room.missions.count', { count: missions.length })}
+        {m.pending_room_missions_count({ count: missions.length })}
       </Text>
 
       <View style={styles.missionsContainer}>

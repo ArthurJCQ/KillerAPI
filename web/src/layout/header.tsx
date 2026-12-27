@@ -1,14 +1,12 @@
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 
-import { useTranslation } from '@/translations/translate';
+import { changeLocale, useLocale } from '@/helpers/locale';
 
 export function Header() {
-  const { i18n } = useTranslation();
+  const currentLanguage = useLocale();
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-
-  const currentLanguage = i18n.language;
 
   const languages = [
     { code: 'en-US', label: 'EN' },
@@ -17,8 +15,7 @@ export function Header() {
 
   const toggleLanguage = () => {
     const newLanguage = currentLanguage === 'en-US' ? 'fr-FR' : 'en-US';
-    i18n.changeLanguage(newLanguage);
-    localStorage.setItem('locale', newLanguage);
+    changeLocale(newLanguage);
   };
 
   useEffect(() => {

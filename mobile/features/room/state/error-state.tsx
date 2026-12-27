@@ -9,7 +9,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
 
@@ -26,7 +26,6 @@ export function ErrorState({
   refreshLoading,
   leaveRoomLoading,
 }: ErrorStateProps) {
-  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
   return (
@@ -37,14 +36,14 @@ export function ErrorState({
           <RefreshControl refreshing={refreshLoading} onRefresh={refresh} />
         }
       >
-        <Header title={t('error_state.title')} />
+        <Header title={m.error_state_title()} />
         <View style={styles.errorContainer}>
           <View style={styles.imageContainer}>
             <Image
               source={require('./images/room-error.png')}
               style={styles.image}
             />
-            <Text style={styles.errorText}>{t('error_state.message')}</Text>
+            <Text style={styles.errorText}>{m.error_state_message()}</Text>
           </View>
           <View
             style={[styles.buttonsContainer, { marginBottom: insets.bottom }]}
@@ -52,14 +51,14 @@ export function ErrorState({
             <Button
               color="primary"
               onPress={refresh}
-              text={t('error_state.refresh')}
+              text={m.error_state_refresh()}
               disabled={refreshLoading}
               isLoading={refreshLoading}
             />
             <Button
               color="secondary"
               onPress={leaveRoom}
-              text={t('error_state.action')}
+              text={m.error_state_action()}
               disabled={leaveRoomLoading}
               isLoading={leaveRoomLoading}
             />

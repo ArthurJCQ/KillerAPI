@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
 import { trackEvent } from '@/utils/analytics';
@@ -20,8 +20,6 @@ export function CreateMissionSection() {
   const textInputRef = useRef<TextInputInstance>(null);
   const { handleError } = useErrorHandler();
   const createMission = useCreateMission();
-  const { t } = useTranslation();
-
   const handleCreateMission = () => {
     trackEvent.track('Mission Created', {
       missionContent: newMissionContent.trim(),
@@ -36,10 +34,10 @@ export function CreateMissionSection() {
   return (
     <View style={styles.createMissionSection}>
       <Text style={styles.sectionTitle}>
-        {t('pending_room.missions.add_new')}
+        {m.pending_room_missions_add_new()}
       </Text>
       <Text style={styles.sectionDescription}>
-        {t('pending_room.missions.add_new_description')}
+        {m.pending_room_missions_add_new_description()}
       </Text>
 
       <View style={styles.inputContainer}>
@@ -59,7 +57,7 @@ export function CreateMissionSection() {
       <Button
         color="primary"
         onPress={handleCreateMission}
-        text={t('pending_room.missions.add_button')}
+        text={m.pending_room_missions_add_button()}
         disabled={!newMissionContent.trim() || createMission.isPending}
         isLoading={createMission.isPending}
       />

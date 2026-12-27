@@ -1,12 +1,8 @@
 import { createRoot } from 'react-dom/client';
 
-import { init18n } from '@/translations';
-
 import { Routes } from './routes';
 
 import '@/assets/styles/index.css';
-
-init18n();
 
 const rootElement = document.getElementById('root');
 

@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 
 import { styles } from './how-to-play.styles';
@@ -20,18 +20,16 @@ export function TutorialActions({
   onSkip,
 }: TutorialActionsProps) {
   const insets = useSafeAreaInsets();
-  const { t } = useTranslation();
-
   const getNextButtonText = () => {
     if (!isLastStep) {
-      return t('onboarding.how_to_play.next');
+      return m.onboarding_how_to_play_next();
     }
 
     if (isLoggedIn) {
-      return t('onboarding.how_to_play.done');
+      return m.onboarding_how_to_play_done();
     }
 
-    return t('onboarding.how_to_play.lets_go');
+    return m.onboarding_how_to_play_lets_go();
   };
 
   return (
@@ -43,7 +41,7 @@ export function TutorialActions({
         <Button
           color="secondary"
           onPress={onSkip}
-          text={t('onboarding.how_to_play.skip')}
+          text={m.onboarding_how_to_play_skip()}
         />
       )}
     </View>

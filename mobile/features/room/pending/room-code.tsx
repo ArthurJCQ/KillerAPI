@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 
 import { useGetRoom } from '../hooks/use-get-room';
@@ -16,21 +16,19 @@ interface RoomCodeProps {
 
 export function RoomCode({ roomCode }: RoomCodeProps) {
   const room = useGetRoom(roomCode);
-  const { t } = useTranslation();
-
   const getPlayerCount = () => {
     if (room.data?.players.length === 1) {
-      return `${room.data?.players.length} ${t('common.player')}`;
+      return `${room.data?.players.length} ${m.common_player()}`;
     }
 
-    return `${room.data?.players.length} ${t('common.players')}`;
+    return `${room.data?.players.length} ${m.common_players()}`;
   };
 
   const getMissionCount = () => {
     if (room.data?.missions.length === 1) {
-      return `${room.data?.missions.length} ${t('common.mission')}`;
+      return `${room.data?.missions.length} ${m.common_mission()}`;
     }
-    return `${room.data?.missions.length} ${t('common.missions')}`;
+    return `${room.data?.missions.length} ${m.common_missions()}`;
   };
 
   const handleSharePress = () => {
@@ -46,7 +44,7 @@ export function RoomCode({ roomCode }: RoomCodeProps) {
       <Button
         color="secondary"
         onPress={handleSharePress}
-        text={t('pending_room.room_code.share_button')}
+        text={m.pending_room_room_code_share_button()}
       />
       <View style={styles.statsContainer}>
         <Text style={styles.statsText}>{getPlayerCount()}</Text>

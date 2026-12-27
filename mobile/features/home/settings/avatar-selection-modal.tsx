@@ -10,7 +10,7 @@ import {
 
 import { AVATARS } from '@/constants/avatars';
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import CloseIcon from '@/shared/assets/icons/close.svg';
 import { Avatar } from '@/shared/components/avatar';
 
@@ -27,8 +27,6 @@ export function AvatarSelectionModal({
   onClose,
   onSelectAvatar,
 }: AvatarSelectionModalProps) {
-  const { t } = useTranslation();
-
   return (
     <Modal
       visible={visible}
@@ -39,7 +37,7 @@ export function AvatarSelectionModal({
       <View style={styles.modalOverlay}>
         <View style={styles.modalContent}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>{t('settings.choose_avatar')}</Text>
+            <Text style={styles.modalTitle}>{m.settings_choose_avatar()}</Text>
             <TouchableOpacity onPress={onClose} style={styles.modalCloseButton}>
               <CloseIcon
                 width={24}

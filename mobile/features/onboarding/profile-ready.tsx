@@ -9,7 +9,7 @@ import {
   usePlayerStore,
   selectPlayer,
 } from '@/features/onboarding/store/player';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
 import { ProgressIndicator } from '@/shared/components/progress-indicator';
@@ -20,15 +20,13 @@ export function ProfileReady() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const playerAvatar = AVATARS.find((avatar) => avatar.id === player?.avatar);
-  const { t } = useTranslation();
-
   return (
     <View style={styles.content}>
       <ScrollView
         contentContainerStyle={styles.scrollViewContent}
         showsVerticalScrollIndicator={false}
       >
-        <Header title={t('onboarding.profile_ready.title')} />
+        <Header title={m.onboarding_profile_ready_title()} />
         <ProgressIndicator currentStep={2} totalSteps={3} />
         <View style={styles.view}>
           <View style={styles.playerInfoContainer}>
@@ -37,7 +35,7 @@ export function ProfileReady() {
             )}
             <Text style={styles.playerName}>{player?.name}</Text>
             <Text style={styles.playerSubtitle}>
-              {t('onboarding.profile_ready.subtitle')}
+              {m.onboarding_profile_ready_subtitle()}
             </Text>
           </View>
         </View>
@@ -49,7 +47,7 @@ export function ProfileReady() {
               trackEvent.track('Profile Ready Confirmed');
               router.push('/');
             }}
-            text={t('onboarding.profile_ready.action')}
+            text={m.onboarding_profile_ready_action()}
           />
         </View>
       </ScrollView>

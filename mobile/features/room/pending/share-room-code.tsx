@@ -6,14 +6,13 @@ import QRCode from 'react-native-qrcode-svg';
 
 import { JOIN_ROOM_DEEP_LINK } from '@/constants/deeplinks';
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import CloseIcon from '@/shared/assets/icons/close.svg';
 import { Button } from '@/shared/components/button';
 import { Header } from '@/shared/components/header';
 
 export function ShareRoomCode() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
-  const { t } = useTranslation();
 
   if (!roomId) {
     return null;
@@ -24,8 +23,8 @@ export function ShareRoomCode() {
   const handleCopyCode = async () => {
     await Clipboard.setStringAsync(roomId);
     Alert.alert(
-      t('pending_room.share_code.copied'),
-      t('pending_room.share_code.copied_message', { roomCode: roomId }),
+      m.pending_room_share_code_copied(),
+      m.pending_room_share_code_copied_message({ roomCode: roomId }),
     );
   };
 
@@ -38,7 +37,7 @@ export function ShareRoomCode() {
   return (
     <View style={styles.container}>
       <Header
-        title={t('pending_room.share_code.title')}
+        title={m.pending_room_share_code_title()}
         rightAction={closeAction}
       />
       <ScrollView
@@ -53,10 +52,10 @@ export function ShareRoomCode() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
-            {t('pending_room.share_code.qr_title')}
+            {m.pending_room_share_code_qr_title()}
           </Text>
           <Text style={styles.sectionDescription}>
-            {t('pending_room.share_code.qr_description')}
+            {m.pending_room_share_code_qr_description()}
           </Text>
           <View style={styles.qrContainer}>
             <QRCode value={deepLinkUrl} size={150} backgroundColor="white" />
@@ -67,10 +66,10 @@ export function ShareRoomCode() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
-            {t('pending_room.share_code.code_title')}
+            {m.pending_room_share_code_code_title()}
           </Text>
           <Text style={styles.sectionDescription}>
-            {t('pending_room.share_code.code_description')}
+            {m.pending_room_share_code_code_description()}
           </Text>
           <View style={styles.codeContainer}>
             <Text style={styles.codeText}>{roomId}</Text>
@@ -78,7 +77,7 @@ export function ShareRoomCode() {
           <Button
             color="secondary"
             onPress={handleCopyCode}
-            text={t('pending_room.share_code.copy_button')}
+            text={m.pending_room_share_code_copy_button()}
           />
         </View>
       </ScrollView>

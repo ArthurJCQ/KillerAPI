@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { View, ScrollView, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import { Button } from '@/shared/components/button';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { useErrorHandler } from '@/shared/hooks/use-error-handler';
@@ -27,7 +27,6 @@ export function EndedRoom() {
   const leaveRoom = useLeaveRoom();
   const { handleError } = useErrorHandler();
   const insets = useSafeAreaInsets();
-  const { t } = useTranslation();
   const handleRefresh = () => {
     Promise.all([room.refetch(), session.refetch()]);
   };
@@ -81,7 +80,7 @@ export function EndedRoom() {
         >
           <Button
             color="primary"
-            text={t('ended_room.new_game')}
+            text={m.ended_room_new_game()}
             onPress={handleLeaveRoom}
             isLoading={leaveRoom.isPending}
           />

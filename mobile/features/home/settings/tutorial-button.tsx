@@ -3,7 +3,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import RulesIcon from '@/shared/assets/icons/rules.svg';
 import { Button } from '@/shared/components/button';
 import { trackEvent } from '@/utils/analytics';
@@ -11,8 +11,6 @@ import { trackEvent } from '@/utils/analytics';
 export function TutorialButton() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { t } = useTranslation();
-
   const buttonStyle = [
     styles.tutorialButtonContainer,
     { marginBottom: insets.bottom + 10, width: '100%' },
@@ -21,7 +19,7 @@ export function TutorialButton() {
   return (
     <Button
       color="secondary"
-      text={t('settings.review_tutorial')}
+      text={m.settings_review_tutorial()}
       onPress={() => {
         trackEvent.track('Tutorial Reopened', { from: 'home_settings' });
         router.push('/onboarding/how-to-play');

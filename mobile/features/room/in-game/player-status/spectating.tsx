@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useTranslation } from '@/locales/translate';
+import { m } from '@/paraglide/messages';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
 import { FadeInView } from '@/shared/components/fade-in-view';
 import { Header } from '@/shared/components/header';
@@ -23,8 +23,6 @@ export function Spectating() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
   const session = useGetSession();
   const room = useGetRoom(roomId);
-  const { t } = useTranslation();
-
   const handleRefresh = () => {
     session.refetch();
     room.refetch();
@@ -50,7 +48,7 @@ export function Spectating() {
           }
         >
           <Header
-            title={t('in_game.spectating_view.title')}
+            title={m.in_game_spectating_view_title()}
             rightAction={settingsAction}
           />
           <View style={styles.gameMasterCard}>
@@ -59,19 +57,19 @@ export function Spectating() {
               style={styles.image}
             />
             <Text style={styles.game_master_title}>
-              {t('in_game.spectating_view.game_master_title')}
+              {m.in_game_spectating_view_game_master_title()}
             </Text>
             <Text style={styles.game_master_description}>
-              {t('in_game.spectating_view.game_master_description')}
+              {m.in_game_spectating_view_game_master_description()}
             </Text>
           </View>
 
           <View style={styles.endGameCard}>
             <Text style={styles.endGameTitle}>
-              {t('in_game.spectating_view.victory_condition_title')}
+              {m.in_game_spectating_view_victory_condition_title()}
             </Text>
             <Text style={styles.endGameDescription}>
-              {t('in_game.spectating_view.victory_condition_description')}
+              {m.in_game_spectating_view_victory_condition_description()}
             </Text>
           </View>
 

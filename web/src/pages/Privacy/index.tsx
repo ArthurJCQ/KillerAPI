@@ -1,88 +1,86 @@
-import { useTranslation } from '@/translations/translate';
+import { m } from '@/paraglide/messages';
 
 export function PrivacyPage() {
-  const { t } = useTranslation();
-
   return (
     <div className="max-w-[800px] px-5 py-[50px] mx-auto text-white">
-      <h1 className="mb-8 text-white text-4xl">{t('privacy.policy.title')}</h1>
-      <p className="mb-6 text-lg">{t('privacy.policy.description')}</p>
+      <h1 className="mb-8 text-white text-4xl">{m.privacy_policy_title()}</h1>
+      <p className="mb-6 text-lg">{m.privacy_policy_description()}</p>
       <h2 className="my-8 text-white text-3xl">
-        {t('privacy.policy.information.title')}
+        {m.privacy_policy_information_title()}
       </h2>
       <p className="mb-6 text-lg">
-        {t('privacy.policy.information.description')}
+        {m.privacy_policy_information_description()}
       </p>
       <p className="mb-6 text-lg">
         <strong className="text-white">
-          {t('privacy.policy.information.description.first.item.subtitle')}
+          {m.privacy_policy_information_description_first_item_subtitle()}
         </strong>
         &nbsp;
-        {t('privacy.policy.information.description.first.item.description')}
+        {m.privacy_policy_information_description_first_item_description()}
       </p>
       <p className="mb-6 text-lg">
         <strong className="text-white">
-          {t('privacy.policy.information.description.second.item.subtitle')}
+          {m.privacy_policy_information_description_second_item_subtitle()}
         </strong>
         &nbsp;
-        {t('privacy.policy.information.description.second.item.description')}
+        {m.privacy_policy_information_description_second_item_description()}
       </p>
       <h2 className="my-8 text-white text-3xl">
-        {t('privacy.policy.information.usage.title')}
+        {m.privacy_policy_information_usage_title()}
       </h2>
       <p className="mb-6 text-lg">
-        {t('privacy.policy.information.usage.description')}
+        {m.privacy_policy_information_usage_description()}
       </p>
       <ul className="pl-6 mb-6 list-disc">
         <li className="mb-2 text-white text-lg">
-          {t('privacy.policy.information.usage.first.item.description')}
+          {m.privacy_policy_information_usage_first_item_description()}
         </li>
         <li className="mb-2 text-white text-lg">
-          {t('privacy.policy.information.usage.second.item.description')}
+          {m.privacy_policy_information_usage_second_item_description()}
         </li>
         <li className="mb-2 text-white text-lg">
-          {t('privacy.policy.information.usage.third.item.description')}
+          {m.privacy_policy_information_usage_third_item_description()}
         </li>
         <li className="mb-2 text-white text-lg">
-          {t('privacy.policy.information.usage.fourth.item.description')}
+          {m.privacy_policy_information_usage_fourth_item_description()}
         </li>
       </ul>
       <h2 className="my-8 text-white text-3xl">
-        {t('privacy.policy.information.share.title')}
+        {m.privacy_policy_information_share_title()}
       </h2>
       <p className="mb-6 text-lg">
-        {t('privacy.policy.information.share.description')}
+        {m.privacy_policy_information_share_description()}
       </p>
       <ul className="pl-6 mb-6 list-disc">
         <li className="mb-2 text-white text-lg">
-          {t('privacy.policy.information.share.first.item.description')}
+          {m.privacy_policy_information_share_first_item_description()}
         </li>
         <li className="mb-2 text-white text-lg">
-          {t('privacy.policy.information.share.second.item.description')}
+          {m.privacy_policy_information_share_second_item_description()}
         </li>
         <li className="mb-2 text-white text-lg">
-          {t('privacy.policy.information.share.third.item.description')}
+          {m.privacy_policy_information_share_third_item_description()}
         </li>
       </ul>
       <h2 className="my-8 text-white text-3xl">
-        {t('privacy.policy.security.title')}
+        {m.privacy_policy_security_title()}
       </h2>
-      <p className="mb-6 text-lg">{t('privacy.policy.security.description')}</p>
+      <p className="mb-6 text-lg">{m.privacy_policy_security_description()}</p>
       <h2 className="my-8 text-white text-3xl">
-        {t('privacy.policy.confidential.edition.title')}
+        {m.privacy_policy_confidential_edition_title()}
       </h2>
       <p className="mb-6 text-lg">
-        {t('privacy.policy.confidential.edition.description')}
+        {m.privacy_policy_confidential_edition_description()}
       </p>
       <h2 className="my-8 text-white text-3xl">
-        {t('privacy.policy.contact.title')}
+        {m.privacy_policy_contact_title()}
       </h2>
       <p className="mb-6 text-lg">
-        {t('privacy.policy.contact.description')}&nbsp;
-        <strong className="text-white">{t('contact.email')}</strong>.
+        {m.privacy_policy_contact_description()}&nbsp;
+        <strong className="text-white">{m.contact_email()}</strong>.
       </p>
-      <p className="mb-6 text-lg">{t('privacy.policy.terms.validation')}</p>
-      <p className="mb-6 text-lg">{t('privacy.policy.last.update')}</p>
+      <p className="mb-6 text-lg">{m.privacy_policy_terms_validation()}</p>
+      <p className="mb-6 text-lg">{m.privacy_policy_last_update()}</p>
     </div>
   );
 }
