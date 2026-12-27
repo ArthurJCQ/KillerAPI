@@ -1,20 +1,20 @@
-import { useTranslation } from '@miskoune/translate';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { FadeInView } from '@/shared/components/FadeInView';
-import { Header } from '@/shared/components/Header';
-import { LanguageSelector } from '@/shared/components/LanguageSelector';
-import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useUpdateUser } from '@/shared/hooks/useUpdateUser';
+import { useTranslation } from '@/locales/translate';
+import { FadeInView } from '@/shared/components/fade-in-view';
+import { Header } from '@/shared/components/header';
+import { LanguageSelector } from '@/shared/components/language-selector';
+import { useErrorHandler } from '@/shared/hooks/use-error-handler';
+import { useGetSession } from '@/shared/hooks/use-get-session';
+import { useUpdateUser } from '@/shared/hooks/use-update-user';
 import { trackEvent } from '@/utils/analytics';
 
-import { AvatarEditor } from './AvatarEditor';
-import { AvatarSelectionModal } from './AvatarSelectionModal';
-import { TutorialButton } from './TutorialButton';
+import { AvatarEditor } from './avatar-editor';
+import { AvatarSelectionModal } from './avatar-selection-modal';
+import { TutorialButton } from './tutorial-button';
 
 export function HomeSettings() {
   const router = useRouter();

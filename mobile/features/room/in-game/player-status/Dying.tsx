@@ -1,26 +1,20 @@
-import { useTranslation } from '@miskoune/translate';
 import { useState } from 'react';
-import {
-  Image,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Image, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { COLORS } from '@/constants/theme';
-import { Button } from '@/shared/components/Button';
-import { FadeInView } from '@/shared/components/FadeInView';
-import { Header } from '@/shared/components/Header';
-import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useGetSession } from '@/shared/hooks/useGetSession';
-import { useUpdatePlayer } from '@/shared/hooks/useUpdatePlayer';
+import { useTranslation } from '@/locales/translate';
+import { Button } from '@/shared/components/button';
+import { FadeInView } from '@/shared/components/fade-in-view';
+import { Header } from '@/shared/components/header';
+import { useErrorHandler } from '@/shared/hooks/use-error-handler';
+import { useGetSession } from '@/shared/hooks/use-get-session';
+import { useUpdatePlayer } from '@/shared/hooks/use-update-player';
 import { trackEvent } from '@/utils/analytics';
 
-import { useKillContest } from '../../hooks/useKillContest';
-import { ConfirmationModal } from '../modals/ConfirmationModal';
+import { useKillContest } from '../../hooks/use-kill-contest';
+import { ConfirmationModal } from '../modals/confirmation-modal';
+
+import { styles } from './dying.styles';
 
 export function Dying() {
   const insets = useSafeAreaInsets();
@@ -63,7 +57,7 @@ export function Dying() {
           refreshControl={
             <RefreshControl
               refreshing={session.isPending}
-              onRefresh={session.refetch}
+              onRefresh={() => void session.refetch()}
             />
           }
         >
@@ -114,49 +108,3 @@ export function Dying() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.primaryBackgroundColor,
-  },
-  content: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-  },
-  mainContent: {
-    alignItems: 'center',
-    paddingVertical: 20,
-  },
-  image: {
-    width: 300,
-    height: 300,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: COLORS.textPrimaryColor,
-    textAlign: 'center',
-    marginBottom: 12,
-  },
-  description: {
-    fontSize: 16,
-    color: COLORS.textSecondaryColor,
-    textAlign: 'center',
-    lineHeight: 22,
-    marginBottom: 30,
-  },
-
-  bottomActions: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.inputBorderColor,
-    gap: 12,
-  },
-});

@@ -10,10 +10,11 @@ import {
 } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
+import { HIT_SLOP } from '@/constants/touch';
 
 import BackIcon from '../assets/icons/back.svg';
 
-interface Props {
+interface HeaderProps {
   title?: string;
   showBackButton?: boolean;
   onBackPress?: () => void;
@@ -30,7 +31,7 @@ export function Header({
   showBackButton = false,
   onBackPress,
   rightAction,
-}: Props) {
+}: HeaderProps) {
   const router = useRouter();
 
   const handleBackPress = () => {
@@ -59,7 +60,7 @@ export function Header({
             styles.arrowIconContainer,
             pressed && styles.arrowIconPressedContainer,
           ]}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          hitSlop={HIT_SLOP}
           testID="arrow-back-icon"
         >
           <BackIcon height={20} width={20} fill={COLORS.whiteColor} />
@@ -78,7 +79,7 @@ export function Header({
             pressed && styles.rightActionPressed,
           ]}
           disabled={rightAction.loading}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          hitSlop={HIT_SLOP}
         >
           {rightAction.loading ? (
             <ActivityIndicator size="small" color={COLORS.textSecondaryColor} />
@@ -130,7 +131,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.arrowButtonPressedColor,
   },
   placeholder: {
-    width: 36, // Same width as the arrow icon container
+    width: 36,
     height: 36,
   },
 });

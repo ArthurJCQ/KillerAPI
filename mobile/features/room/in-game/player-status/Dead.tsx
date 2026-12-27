@@ -1,9 +1,7 @@
-import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams } from 'expo-router';
 import {
   View,
   Text,
-  StyleSheet,
   ScrollView,
   Alert,
   Image,
@@ -11,17 +9,19 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { COLORS } from '@/constants/theme';
-import { Button } from '@/shared/components/Button';
-import { FadeInView } from '@/shared/components/FadeInView';
-import { Header } from '@/shared/components/Header';
-import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useGetSession } from '@/shared/hooks/useGetSession';
+import { useTranslation } from '@/locales/translate';
+import { Button } from '@/shared/components/button';
+import { FadeInView } from '@/shared/components/fade-in-view';
+import { Header } from '@/shared/components/header';
+import { useErrorHandler } from '@/shared/hooks/use-error-handler';
+import { useGetSession } from '@/shared/hooks/use-get-session';
 
-import { useGetRoom } from '../../hooks/useGetRoom';
-import { useLeaveRoom } from '../../hooks/useLeaveRoom';
+import { useGetRoom } from '../../hooks/use-get-room';
+import { useLeaveRoom } from '../../hooks/use-leave-room';
 import { PlayerList } from '../player-list';
-import { PlayerScore } from '../PlayerScore';
+import { PlayerScore } from '../player-score';
+
+import { styles } from './dead.styles';
 
 export function Dead() {
   const insets = useSafeAreaInsets();
@@ -64,7 +64,7 @@ export function Dead() {
           refreshControl={
             <RefreshControl
               refreshing={session.isPending}
-              onRefresh={session.refetch}
+              onRefresh={() => void session.refetch()}
             />
           }
         >
@@ -111,79 +111,3 @@ export function Dead() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.primaryBackgroundColor,
-  },
-  content: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollViewContent: {
-    flexGrow: 1,
-  },
-  mainContent: {
-    flex: 1,
-    paddingHorizontal: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  description: {
-    fontSize: 16,
-    color: COLORS.textSecondaryColor,
-    textAlign: 'center',
-    lineHeight: 24,
-    marginBottom: 32,
-    paddingHorizontal: 20,
-  },
-  infoBox: {
-    backgroundColor: COLORS.secondaryBackgroundColor,
-    padding: 20,
-    borderRadius: 12,
-    marginBottom: 20,
-  },
-  info_title: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: COLORS.textPrimaryColor,
-    marginBottom: 12,
-  },
-  info_text: {
-    fontSize: 14,
-    color: COLORS.textSecondaryColor,
-    lineHeight: 20,
-  },
-  game_endedBox: {
-    backgroundColor: COLORS.buttonPrimaryColor,
-    padding: 16,
-    borderRadius: 12,
-    marginTop: 16,
-  },
-  game_endedText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: COLORS.buttonPrimaryTextColor,
-    textAlign: 'center',
-  },
-  bottomActions: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    backgroundColor: COLORS.primaryBackgroundColor,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.inputBorderColor,
-    gap: 12,
-  },
-  image: {
-    width: 200,
-    height: 200,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: COLORS.inputBorderColor,
-    marginVertical: 20,
-  },
-});

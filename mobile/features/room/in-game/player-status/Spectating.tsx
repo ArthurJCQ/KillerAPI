@@ -1,4 +1,3 @@
-import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
@@ -11,12 +10,13 @@ import {
 } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
+import { useTranslation } from '@/locales/translate';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
-import { FadeInView } from '@/shared/components/FadeInView';
-import { Header } from '@/shared/components/Header';
-import { useGetSession } from '@/shared/hooks/useGetSession';
+import { FadeInView } from '@/shared/components/fade-in-view';
+import { Header } from '@/shared/components/header';
+import { useGetSession } from '@/shared/hooks/use-get-session';
 
-import { useGetRoom } from '../../hooks/useGetRoom';
+import { useGetRoom } from '../../hooks/use-get-room';
 import { PlayerList } from '../player-list';
 
 export function Spectating() {
@@ -28,6 +28,11 @@ export function Spectating() {
   const handleRefresh = () => {
     session.refetch();
     room.refetch();
+  };
+
+  const settingsAction = {
+    icon: SettingsIcon,
+    onPress: () => router.push(`/room/${roomId}/in-game/settings`),
   };
 
   return (
@@ -46,12 +51,8 @@ export function Spectating() {
         >
           <Header
             title={t('in_game.spectating_view.title')}
-            rightAction={{
-              icon: SettingsIcon,
-              onPress: () => router.push(`/room/${roomId}/in-game/settings`),
-            }}
+            rightAction={settingsAction}
           />
-          {/* Game Master Info */}
           <View style={styles.gameMasterCard}>
             <Image
               source={require('./images/admin.png')}
@@ -65,7 +66,6 @@ export function Spectating() {
             </Text>
           </View>
 
-          {/* End Game Condition */}
           <View style={styles.endGameCard}>
             <Text style={styles.endGameTitle}>
               {t('in_game.spectating_view.victory_condition_title')}

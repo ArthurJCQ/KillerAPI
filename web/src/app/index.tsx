@@ -8,7 +8,13 @@ import '@/assets/styles/index.css';
 
 init18n();
 
-const root = createRoot(document.getElementById('root') as HTMLElement);
+const rootElement = document.getElementById('root');
+
+if (!rootElement) {
+  throw new Error('Missing #root element');
+}
+
+const root = createRoot(rootElement);
 
 function App() {
   return <Routes />;

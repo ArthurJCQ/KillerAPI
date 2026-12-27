@@ -1,14 +1,14 @@
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { FadeInView } from '@/shared/components/FadeInView';
-import { useGetSession } from '@/shared/hooks/useGetSession';
+import { FadeInView } from '@/shared/components/fade-in-view';
+import { useGetSession } from '@/shared/hooks/use-get-session';
 
-import { LoadingState } from '../../shared/components/LoadingState';
+import { LoadingState } from '../../shared/components/loading-state';
 
-import { Footer } from './Footer';
-import { Hero } from './Hero';
-import { SettingsButton } from './SettingsButton';
+import { Footer } from './footer';
+import { Hero } from './hero';
+import { SettingsButton } from './settings-button';
 
 export function Home() {
   const session = useGetSession();
@@ -25,7 +25,7 @@ export function Home() {
         refreshControl={
           <RefreshControl
             refreshing={session.isPending}
-            onRefresh={session.refetch}
+            onRefresh={() => void session.refetch()}
           />
         }
       >

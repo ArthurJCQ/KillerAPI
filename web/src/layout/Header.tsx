@@ -1,6 +1,7 @@
-import { useTranslation } from '@miskoune/translate';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
+
+import { useTranslation } from '@/translations/translate';
 
 export function Header() {
   const { i18n } = useTranslation();
@@ -28,7 +29,6 @@ export function Header() {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
 
-          // Only show header when at the top of the page
           if (currentScrollY < 100) {
             setIsVisible(true);
           } else {
@@ -62,16 +62,13 @@ export function Header() {
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-end">
-          {/* Language Toggle */}
           <button
             onClick={toggleLanguage}
             className="group relative flex items-center gap-2 px-4 py-2 bg-gray-800/50 hover:bg-gray-800 rounded-full border border-gray-700 hover:border-blood/50 transition-all duration-300 cursor-pointer overflow-hidden"
             aria-label="Toggle language"
           >
-            {/* Animated background */}
             <div className="absolute inset-0 bg-gradient-to-r from-blood/10 to-red-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            {/* Flags and labels */}
             <div className="relative flex items-center gap-2">
               {languages.map((language) => (
                 <div

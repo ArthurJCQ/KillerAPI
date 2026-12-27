@@ -1,19 +1,19 @@
-import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, Text, Modal } from 'react-native';
+import { View, ScrollView, Text, Modal } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { COLORS } from '@/constants/theme';
-import { Button } from '@/shared/components/Button';
-import { Header } from '@/shared/components/Header';
-import { Input } from '@/shared/components/Input';
-import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
+import { useTranslation } from '@/locales/translate';
+import { Button } from '@/shared/components/button';
+import { Header } from '@/shared/components/header';
+import { Input } from '@/shared/components/input';
+import { useErrorHandler } from '@/shared/hooks/use-error-handler';
 import { trackEvent } from '@/utils/analytics';
 
-import { useJoinRoom } from './hooks/useJoinRoom';
-import { QRCodeScanner } from './QRCodeScanner';
+import { useJoinRoom } from './hooks/use-join-room';
+import { styles } from './index.styles';
+import { QRCodeScanner } from './qr-code-scanner';
 
 export function JoinRoom() {
   const { code } = useLocalSearchParams<{ code?: string }>();
@@ -24,7 +24,6 @@ export function JoinRoom() {
   const joinRoom = useJoinRoom();
   const { t } = useTranslation();
 
-  // Pre-fill room code if coming from deep link
   useEffect(() => {
     if (code) {
       setRoomCode(code);
@@ -128,44 +127,3 @@ export function JoinRoom() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    flex: 1,
-    backgroundColor: COLORS.primaryBackgroundColor,
-  },
-  view: {
-    display: 'flex',
-    flex: 1,
-    paddingHorizontal: 20,
-    gap: 20,
-  },
-  scrollViewContent: {
-    flexGrow: 1,
-  },
-  buttonContainer: {
-    padding: 20,
-    paddingBottom: 0,
-  },
-  image: {
-    height: 200,
-    width: 200,
-    alignSelf: 'center',
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 10,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: COLORS.textSecondaryColor,
-    opacity: 0.3,
-  },
-  dividerText: {
-    marginHorizontal: 10,
-    color: COLORS.textSecondaryColor,
-    fontSize: 14,
-  },
-});

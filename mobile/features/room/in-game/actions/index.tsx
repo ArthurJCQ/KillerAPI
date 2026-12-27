@@ -3,9 +3,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
 
-import { useGetRoom } from '../../hooks/useGetRoom';
+import { useGetRoom } from '../../hooks/use-get-room';
 import { GuessKiller } from '../guess-killer';
-import { RequestKill } from '../RequestKill';
+import { RequestKill } from '../request-kill';
 
 interface ActionsProps {
   roomId: string;

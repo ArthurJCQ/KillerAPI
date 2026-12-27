@@ -1,5 +1,5 @@
 import { Home } from '@/features/home';
-import { useRoomRedirect } from '@/shared/hooks/useRoomRedirect';
+import { useRoomRedirect } from '@/shared/hooks/use-room-redirect';
 
 export default function HomePage() {
   useRoomRedirect();

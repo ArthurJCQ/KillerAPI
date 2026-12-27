@@ -1,9 +1,10 @@
 import { Stack } from 'expo-router';
 
-import { usePreventBackAndroid } from '@/shared/hooks/useBackHandler';
-import { useRoomEvents } from '@/shared/hooks/useRoomEvents';
-import { useRoomNotifications } from '@/shared/hooks/useRoomNotifications';
-import { useRoomRedirect } from '@/shared/hooks/useRoomRedirect';
+import { FADE_SCREEN_OPTIONS } from '@/constants/navigation';
+import { usePreventBackAndroid } from '@/shared/hooks/use-back-handler';
+import { useRoomEvents } from '@/shared/hooks/use-room-events';
+import { useRoomNotifications } from '@/shared/hooks/use-room-notifications';
+import { useRoomRedirect } from '@/shared/hooks/use-room-redirect';
 
 export default function RoomLayout() {
   useRoomRedirect();
@@ -11,14 +12,5 @@ export default function RoomLayout() {
   useRoomNotifications();
   usePreventBackAndroid();
 
-  return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        animation: 'fade',
-        animationDuration: 100,
-        gestureEnabled: false,
-      }}
-    />
-  );
+  return <Stack screenOptions={FADE_SCREEN_OPTIONS} />;
 }

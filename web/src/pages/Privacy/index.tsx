@@ -1,4 +1,4 @@
-import { useTranslation } from '@miskoune/translate';
+import { useTranslation } from '@/translations/translate';
 
 export function PrivacyPage() {
   const { t } = useTranslation();

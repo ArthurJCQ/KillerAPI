@@ -1,11 +1,11 @@
-import { useTranslation } from '@miskoune/translate';
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { Button } from '@/shared/components/Button';
-import { useGetSession } from '@/shared/hooks/useGetSession';
+import { useTranslation } from '@/locales/translate';
+import { Button } from '@/shared/components/button';
+import { useGetSession } from '@/shared/hooks/use-get-session';
 import { trackEvent } from '@/utils/analytics';
 
 export function Footer() {

@@ -1,5 +1,6 @@
-import { useTranslation } from '@miskoune/translate';
 import { Link } from 'react-router-dom';
+
+import { useTranslation } from '@/translations/translate';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -9,7 +10,6 @@ export function Footer() {
     <footer className="relative border-t border-gray-800 bg-gray-900/50 backdrop-blur-sm mt-auto">
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {/* Left Column - Navigation Links */}
           <nav className="flex flex-col items-center md:items-start gap-3 pb-8 md:pb-0 border-b md:border-b-0 border-gray-800">
             <Link
               to="/"
@@ -31,7 +31,6 @@ export function Footer() {
             </Link>
           </nav>
 
-          {/* Right Column - Info Section */}
           <div className="flex flex-col items-center md:items-end gap-3 text-sm text-gray-600 pt-0 font-medium">
             <span className="flex items-center gap-2">
               {t('footer.hosted')}

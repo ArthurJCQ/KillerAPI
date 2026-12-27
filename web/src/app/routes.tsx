@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
-import { Layout } from '@/layout/Layout';
+import { Layout } from '@/layout/layout';
 import { ContactPage } from '@/pages/Contact';
 import { HomePage } from '@/pages/Home';
 import { NotFoundPage } from '@/pages/NotFound';

@@ -1,8 +1,8 @@
-import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { Text, View, StyleSheet } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
+import { useTranslation } from '@/locales/translate';
 
 export function Hero() {
   const { t } = useTranslation();

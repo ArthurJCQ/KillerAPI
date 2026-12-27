@@ -1,3 +1,10 @@
-import { prettierConfig } from '@miskoune/config';
-
-export default prettierConfig;
+export default {
+  endOfLine: 'lf',
+  printWidth: 80,
+  tabWidth: 2,
+  useTabs: false,
+  semi: true,
+  singleQuote: true,
+  bracketSpacing: true,
+  trailingComma: 'all',
+};

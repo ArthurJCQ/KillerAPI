@@ -1,25 +1,25 @@
 import { impactAsync, ImpactFeedbackStyle } from 'expo-haptics';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   TextInput,
+  type TextInputInstance,
   StyleSheet,
   Pressable,
   type StyleProp,
-  type ViewStyle,
   type TextStyle,
 } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
 
-interface Props {
+interface InputProps {
   testID?: string;
   value: string;
   setValue: (value: string) => void;
   label: string;
-  innerRef?: React.RefObject<TextInput | null>;
+  innerRef?: React.RefObject<TextInputInstance | null>;
   autoFocus?: boolean;
-  customStyle?: StyleProp<ViewStyle>;
+  customStyle?: StyleProp<TextStyle>;
 }
 
 export function Input({
@@ -30,10 +30,10 @@ export function Input({
   innerRef,
   autoFocus = true,
   customStyle,
-}: Props) {
-  const focusAnim = useMemo(() => new Animated.Value(0), []);
+}: InputProps) {
+  const [focusAnim] = useState(() => new Animated.Value(0));
   const [isFocused, setFocused] = useState(false);
-  const textInputRef = useRef<TextInput>(null);
+  const textInputRef = useRef<TextInputInstance>(null);
 
   const refToUse = innerRef || textInputRef;
 
@@ -47,7 +47,6 @@ export function Input({
     impactAsync(ImpactFeedbackStyle.Light);
     setFocused(true);
 
-    // Ensure the input is focused with a slight delay to make sure the animation has started
     setTimeout(() => {
       refToUse.current?.focus();
     }, 100);
@@ -96,7 +95,7 @@ export function Input({
         ref={refToUse}
         style={[
           styles.input,
-          customStyle as StyleProp<TextStyle>,
+          customStyle,
           (isFocused || value) && {
             borderColor: COLORS.inputBorderColor,
             borderWidth: 0.5,

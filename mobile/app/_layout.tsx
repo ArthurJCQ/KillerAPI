@@ -10,7 +10,6 @@ import { registerForPushNotificationsAsync } from '@/utils/notifications';
 
 import App from './app';
 
-// Set the notification handler
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldPlaySound: true,
@@ -20,7 +19,6 @@ Notifications.setNotificationHandler({
   }),
 });
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 init18n();
@@ -33,7 +31,6 @@ export default function RootLayout() {
   useEffect(() => {
     registerForPushNotificationsAsync();
 
-    // Listen to active focus and informs React Query to leverage window focus
     const appStateListener = AppState.addEventListener('change', (status) =>
       focusManager.setFocused(status === 'active'),
     );

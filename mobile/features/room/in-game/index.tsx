@@ -1,27 +1,27 @@
-import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { View, StyleSheet, ScrollView, RefreshControl } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
+import { useTranslation } from '@/locales/translate';
 import SettingsIcon from '@/shared/assets/icons/settings.svg';
-import { FadeInView } from '@/shared/components/FadeInView';
-import { Header } from '@/shared/components/Header';
-import { LoadingState } from '@/shared/components/LoadingState';
-import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useGetSession } from '@/shared/hooks/useGetSession';
+import { FadeInView } from '@/shared/components/fade-in-view';
+import { Header } from '@/shared/components/header';
+import { LoadingState } from '@/shared/components/loading-state';
+import { useErrorHandler } from '@/shared/hooks/use-error-handler';
+import { useGetSession } from '@/shared/hooks/use-get-session';
 
-import { useGetRoom } from '../hooks/useGetRoom';
-import { useLeaveRoom } from '../hooks/useLeaveRoom';
-import { ErrorState } from '../state/ErrorState';
+import { useGetRoom } from '../hooks/use-get-room';
+import { useLeaveRoom } from '../hooks/use-leave-room';
+import { ErrorState } from '../state/error-state';
 
 import { Actions } from './actions';
-import { MissionView } from './MissionView';
+import { MissionView } from './mission-view';
 import { PlayerList } from './player-list';
-import { Dead } from './player-status/Dead';
-import { Dying } from './player-status/Dying';
-import { Spectating } from './player-status/Spectating';
-import { PlayerScore } from './PlayerScore';
+import { PlayerScore } from './player-score';
+import { Dead } from './player-status/dead';
+import { Dying } from './player-status/dying';
+import { Spectating } from './player-status/spectating';
 
 export function InGameRoom() {
   const { roomId } = useLocalSearchParams<{ roomId: string }>();
@@ -71,6 +71,12 @@ export function InGameRoom() {
     return <Dead />;
   }
 
+  const settingsAction = {
+    icon: SettingsIcon,
+    onPress: () => router.push(`/room/${roomId}/in-game/settings`),
+    testID: 'room-settings-icon',
+  };
+
   return (
     <View style={styles.container}>
       <FadeInView style={styles.content}>
@@ -81,18 +87,11 @@ export function InGameRoom() {
           refreshControl={
             <RefreshControl
               refreshing={session.isPending}
-              onRefresh={session.refetch}
+              onRefresh={() => void session.refetch()}
             />
           }
         >
-          <Header
-            title={t('in_game.title')}
-            rightAction={{
-              icon: SettingsIcon,
-              onPress: () => router.push(`/room/${roomId}/in-game/settings`),
-              testID: 'room-settings-icon',
-            }}
-          />
+          <Header title={t('in_game.title')} rightAction={settingsAction} />
           <MissionView
             roomId={roomId}
             mission={session.data.currentPlayer.assignedMission}

@@ -26,7 +26,7 @@ async function createRoom({ token }) {
   return json(response.body).id;
 }
 
-async function joinRoom(room, { id, token }) {
+async function joinRoom({ room, id, token }) {
   const response = http.request(`https://api.killerparty.app/player/${id}`, {
     method: 'PATCH',
     headers: {
@@ -71,8 +71,12 @@ async function addPlayersToRoom() {
 
   const roomId = await createRoom({ token: playerOneToken });
 
-  await joinRoom(roomId, { id: playerTwoId, token: playerTwoToken });
-  await joinRoom(roomId, { id: playerThreeId, token: playerThreeToken });
+  await joinRoom({ room: roomId, id: playerTwoId, token: playerTwoToken });
+  await joinRoom({
+    room: roomId,
+    id: playerThreeId,
+    token: playerThreeToken,
+  });
 
   await createMission({ token: playerOneToken, content: 'Mission 1' });
   await createMission({ token: playerTwoToken, content: 'Mission 2' });

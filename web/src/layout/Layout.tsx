@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
-import { Footer } from './Footer';
-import { Header } from './Header';
+import { Footer } from './footer';
+import { Header } from './header';
 
 export function Layout() {
   const location = useLocation();

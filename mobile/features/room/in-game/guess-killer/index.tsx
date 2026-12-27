@@ -1,16 +1,16 @@
-import { useTranslation } from '@miskoune/translate';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/shared/components/Button';
-import { useErrorHandler } from '@/shared/hooks/useErrorHandler';
-import { useGetSession } from '@/shared/hooks/useGetSession';
+import { useTranslation } from '@/locales/translate';
+import { Button } from '@/shared/components/button';
+import { useErrorHandler } from '@/shared/hooks/use-error-handler';
+import { useGetSession } from '@/shared/hooks/use-get-session';
 import { type Player } from '@/shared/types/player';
 import { trackEvent } from '@/utils/analytics';
 
-import { useGuessKiller } from '../../hooks/useGuessKiller';
+import { useGuessKiller } from '../../hooks/use-guess-killer';
 
-import { GuessKillerModal } from './GuessKillerModal';
+import { GuessKillerModal } from './guess-killer-modal';
 
 interface GuessKillerProps {
   alivePlayers: Player[];
@@ -34,7 +34,9 @@ export function GuessKiller({ alivePlayers, roomId }: GuessKillerProps) {
   };
 
   const handleConfirmGuess = () => {
-    if (!selectedPlayer) return;
+    if (!selectedPlayer) {
+      return;
+    }
 
     trackEvent.track('Killer Guessed', {
       guessedPlayerName: selectedPlayer.name,
@@ -60,7 +62,6 @@ export function GuessKiller({ alivePlayers, roomId }: GuessKillerProps) {
     setSelectedPlayer(null);
   };
 
-  // Filter out the current player from the list
   const availablePlayers = alivePlayers.filter(
     (player) => player.id !== session.data?.currentPlayer?.id,
   );
@@ -71,7 +72,7 @@ export function GuessKiller({ alivePlayers, roomId }: GuessKillerProps) {
         color="secondary"
         onPress={handleShowGuessModal}
         text={t('in_game.guess_killer.button')}
-        customStyle={[styles.bottomActions]}
+        customStyle={styles.bottomActions}
       />
 
       <GuessKillerModal

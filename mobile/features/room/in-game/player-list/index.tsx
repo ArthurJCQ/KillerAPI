@@ -1,14 +1,14 @@
-import { useTranslation } from '@miskoune/translate';
 import { useLocalSearchParams } from 'expo-router';
 import { View, Text, StyleSheet } from 'react-native';
 
 import { COLORS } from '@/constants/theme';
-import { useGetSession } from '@/shared/hooks/useGetSession';
+import { useTranslation } from '@/locales/translate';
+import { useGetSession } from '@/shared/hooks/use-get-session';
 import { type Player } from '@/shared/types/player';
 
-import { useGetRoom } from '../../hooks/useGetRoom';
+import { useGetRoom } from '../../hooks/use-get-room';
 
-import { Line } from './Line';
+import { Line } from './line';
 
 interface PlayerListProps {
   blurred?: boolean;

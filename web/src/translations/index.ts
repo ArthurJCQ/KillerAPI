@@ -1,7 +1,7 @@
-import { setupTranslate, type TranslationKeys } from '@miskoune/translate';
-
 import english from '@/translations/locales/en-US.json';
 import french from '@/translations/locales/fr-FR.json';
+
+import { setupTranslate, type TranslationKeys } from './translate';
 
 const resources = {
   'fr-FR': { translation: french },
@@ -10,7 +10,7 @@ const resources = {
 
 export function init18n() {
   return setupTranslate({
-    locale: (localStorage.getItem('locale') as 'fr-FR') || 'fr-FR',
+    locale: localStorage.getItem('locale') || 'fr-FR',
     resources,
   });
 }

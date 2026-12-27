@@ -1,7 +1,8 @@
-import { useTranslation } from '@miskoune/translate';
 import { useNavigate } from 'react-router-dom';
 
-import { H1, H2 } from '@/components/Typography';
+import { H1 } from '@/components/h1';
+import { H2 } from '@/components/h2';
+import { useTranslation } from '@/translations/translate';
 
 import notFoundImage from './images/404.png';
 
@@ -11,7 +12,6 @@ export function NotFoundPage() {
 
   return (
     <div className="relative min-h-[calc(100vh-200px)] flex items-center justify-center overflow-hidden">
-      {/* Animated background blobs */}
       <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
         <div className="absolute top-[10%] right-[15%] w-[300px] h-[300px] bg-purple-500 rounded-full opacity-10 blur-3xl animate-pulse" />
         <div className="absolute bottom-[15%] left-[10%] w-[350px] h-[350px] bg-purple-600 rounded-full opacity-8 blur-3xl animate-pulse delay-1000" />
@@ -19,10 +19,8 @@ export function NotFoundPage() {
 
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
-          {/* Image Section */}
           <div className="relative w-full max-w-md lg:max-w-lg">
             <div className="relative">
-              {/* Image container */}
               <div className="relative overflow-hidden">
                 <img
                   src={notFoundImage}
@@ -33,7 +31,6 @@ export function NotFoundPage() {
             </div>
           </div>
 
-          {/* Content Section */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl space-y-6">
             <H1 className="text-5xl lg:text-6xl !font-black bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
               {t('notfound.title')}
@@ -43,7 +40,6 @@ export function NotFoundPage() {
               {t('notfound.description')}
             </H2>
 
-            {/* Action buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto">
               <button
                 onClick={() => navigate('/')}

@@ -7,17 +7,16 @@ interface PlayerStore {
   updatePlayer: (player: Partial<Player>) => void;
 }
 
-/**
- * Player Store
- */
 export const usePlayerStore = create<PlayerStore>((set) => ({
   player: { avatar: 'mummy' },
   updatePlayer: (player: Partial<Player>) =>
     set((state) => ({ player: { ...state.player, ...player } })),
 }));
 
-/**
- * Player Selectors
- */
-export const selectPlayer = (state: PlayerStore) => state.player;
-export const selectUpdatePlayer = (state: PlayerStore) => state.updatePlayer;
+export function selectPlayer(state: PlayerStore) {
+  return state.player;
+}
+
+export function selectUpdatePlayer(state: PlayerStore) {
+  return state.updatePlayer;
+}

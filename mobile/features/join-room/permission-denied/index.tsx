@@ -1,11 +1,11 @@
-import { useTranslation } from '@miskoune/translate';
 import { Image } from 'expo-image';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { COLORS } from '@/constants/theme';
-import { Button } from '@/shared/components/Button';
-import { Header } from '@/shared/components/Header';
+import { useTranslation } from '@/locales/translate';
+import { Button } from '@/shared/components/button';
+import { Header } from '@/shared/components/header';
 
 interface PermissionDeniedProps {
   onClose: () => void;

@@ -1,7 +1,7 @@
-import { useTranslation } from '@miskoune/translate';
-
-import { H2, H3 } from '@/components/Typography';
+import { H2 } from '@/components/h2';
+import { H3 } from '@/components/h3';
 import { type TranslationKey } from '@/translations';
+import { useTranslation } from '@/translations/translate';
 
 interface Feature {
   icon: string;

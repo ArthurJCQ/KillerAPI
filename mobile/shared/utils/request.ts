@@ -1,13 +1,13 @@
 import { ERROR_MESSAGES } from '../../constants/errors';
 
 import { RequestError } from './errors';
-import { tokenManager } from './tokenManager';
+import { tokenManager } from './token-manager';
 
 interface RequestParams {
   url: string;
   method: string;
   requestInit?: RequestInit;
-  isRetry?: boolean; // Flag to prevent infinite retry loops
+  isRetry?: boolean;
   newToken?: string | null;
 }
 
@@ -32,6 +32,7 @@ export async function request<T>({
   });
 
   if (response.status === 204) {
+    // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- a 204 response has no body
     return undefined as T;
   }
 

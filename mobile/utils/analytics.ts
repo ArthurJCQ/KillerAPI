@@ -1,7 +1,7 @@
 import { Mixpanel } from 'mixpanel-react-native';
 
-const trackAutomaticEvents = false; //disable legacy mobile autotrack
-const useNative = false; //disable Native Mode, use Javascript Mode
+const trackAutomaticEvents = false;
+const useNative = false;
 
 const PROJECT_TOKEN = process.env.EXPO_PUBLIC_MIXPANEL_TOKEN;
 
