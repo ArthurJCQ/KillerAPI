@@ -9,8 +9,6 @@
   },
   "scripts": {
     "start": "expo start --clear",
-    "test": "maestro test",
-    "test:parallel": "maestro test --shard-split 3 .maestro",
     "build:android:dev": "eas build --profile development --platform android --local",
     "build:android:prod": "eas build --profile production --platform android --local",
     "build:ios:prod": "eas build --profile production --platform ios --local",

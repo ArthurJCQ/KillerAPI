@@ -22,7 +22,6 @@ Killerparty is a social deduction game where players are assigned secret mission
 - **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
 - **Data Fetching**: [TanStack Query](https://tanstack.com/query)
 - **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
-- **Testing**: [Maestro](https://maestro.mobile.dev/) for E2E tests
 
 ## Getting Started
 
@@ -76,7 +75,6 @@ npm run build:ios:prod       # Production build
 | `npm run typecheck` | Run TypeScript type checking |
 | `npm run format:check` | Check code formatting with Prettier |
 | `npm run format:fix` | Fix code formatting |
-| `npm test` | Run Maestro E2E tests |
 
 ## Project Structure
 
