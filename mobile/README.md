@@ -17,7 +17,7 @@ Killerparty is a social deduction game where players are assigned secret mission
 
 ## Tech Stack
 
-- **Framework**: [Expo](https://expo.dev) (SDK 54)
+- **Framework**: [Expo](https://expo.dev) (SDK 58)
 - **Navigation**: [Expo Router](https://docs.expo.dev/router/introduction/) with file-based routing
 - **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
 - **Data Fetching**: [TanStack Query](https://tanstack.com/query)

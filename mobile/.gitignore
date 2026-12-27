@@ -39,3 +39,6 @@ app-example
 
 # build
 ios/
+
+# StoreScreenshot captures
+storescreenshot-captures/
