@@ -1,3 +1,13 @@
+## [2.11.0](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.5...killerparty-mobile@v2.11.0) (2026-12-27)
+
+### Features
+
+* add Google Play store SVG and enhance styling with new animations and color variables ([8365c3e](https://github.com/miskoune/killerparty/commit/8365c3e257d7c1cc90cea6c66503ee5fb683caac))
+
+### Bug Fixes
+
+* correct two french typos in the mission texts, since they show on the app store screenshots [skip ci] ([57f0398](https://github.com/miskoune/killerparty/commit/57f039851c13c6e125ad671f78ac833e8296ab25))
+
 ## [2.10.5](https://github.com/miskoune/killerparty/compare/killerparty-mobile@v2.10.4...killerparty-mobile@v2.10.5) (2026-02-03)
 
 ### Bug Fixes
