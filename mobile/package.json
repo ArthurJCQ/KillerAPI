@@ -88,5 +88,15 @@
     "semantic-release": "^26.0.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.28"
+    },
+    "mixpanel-react-native": {
+      "uuid": "^11.1.1"
+    },
+    "css-what": "^8.1.0"
   }
 }
