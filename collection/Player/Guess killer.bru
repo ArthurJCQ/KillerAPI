@@ -1,0 +1,26 @@
+meta {
+  name: Guess killer
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{apiUrl}}/player/116/guess-killer
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3NjE4MzI3NjgsImV4cCI6MTc2MTg5Mjc2OCwicm9sZXMiOlsiUk9MRV9BRE1JTiIsIlJPTEVfVVNFUiJdLCJ1c2VybmFtZSI6IjExNiJ9.EtPQHUvKuldN1h2h1DHsmZSnRn924Pthzh-Pak73fcK4fuQp_Jt74_HnUNCzyhHTMmYdnzdSAE8-kUuH_t1FwbiXvK5NBKOYcGHFherCz9qAjw2Yt7QPTz8uRGukYE8GLUbfz1vrlFppb-k6Xx4bAjn0SGoz4p5C4A8nZd_fYjgsHRJWxTRGwkHyGeOPppz5mQpfkMNr5MmtfwZmpxgoPLBL-e1QwazTsQPMsR53Vrk3nzy1gwP44w419ajWux8cL9I4FiyegjkCef6UpseXLb9e5eXZi4qnPCYFVI9VArb6Seqfds04NkI1yTSBkmsXr6s5qC1ie6ebr4QA4yFpaA
+}
+
+body:json {
+  {
+    "guessedPlayerId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

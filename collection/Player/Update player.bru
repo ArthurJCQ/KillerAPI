@@ -1,0 +1,22 @@
+meta {
+  name: Update player
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{apiUrl}}/player/39
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3NjI4OTUzNTksImV4cCI6MTc2MjkwMjU1OSwicm9sZXMiOlsiUk9MRV9VU0VSIl0sInVzZXJuYW1lIjoiNDIifQ.Pbc0iZ4gzNoJUDtBmk81eIhhNWb4jGxxU7lSO_4gmfxLOsFs2rA8b6y5YegOBOAS7g6IOvAtGuycl73-4yoOcdn4p0yQzc72ctaOyUBc1BCJeulToyYGLmCYldxbJFlQL_Zs4ai3beeLjozrzgKW9xHbU0OLwkCgAWmGa6YuLHnKK-mSSFTob9DEQsL3nknqDtNFSpdT7XiTa6voiGfHkVl9uaDFTg9ujvsBHhXwsxx-oRevEy_U3j36XGbdawOuuVk16JAT5XSmc63JBJASg-x5ERNrwcyRj7FMH-OqoR2e0DVquwW-1Am45CDI4oVndV9RU-JEPSBKhBCYjPk8sg
+}
+
+body:json {
+  {
+    "name": "Test3",
+    "avatar": "pumpkin"
+  }
+}
