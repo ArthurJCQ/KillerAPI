@@ -1,0 +1,15 @@
+meta {
+  name: Retrieve room
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{apiUrl}}/room/DIPEJ
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

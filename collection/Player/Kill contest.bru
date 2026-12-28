@@ -1,0 +1,15 @@
+meta {
+  name: Kill contest
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{apiUrl}}/player/22/kill-contest
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

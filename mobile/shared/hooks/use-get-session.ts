@@ -1,0 +1,19 @@
+import { useQuery } from '@tanstack/react-query';
+
+import { USER_ENDPOINT } from '@/constants/endpoints';
+import { type Session } from '@/shared/types/session';
+import { request } from '@/shared/utils/request';
+
+export function useGetSession() {
+  const queryFn = () => {
+    return request<Session>({
+      url: `${USER_ENDPOINT}/me`,
+      method: 'GET',
+    });
+  };
+
+  return useQuery({
+    queryKey: ['session'],
+    queryFn,
+  });
+}

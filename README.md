@@ -1,115 +1,100 @@
-# Killer API
+# Killerparty
 
-This code runs the API of https://killerparty.app
+This repository contains the source code of the **Killerparty** app, API included - a social game where players must eliminate their targets while avoiding being killed themselves.
 
-# Installation
+## 🏗️ Project Structure
 
-## Requirements
+This monorepo contains three applications:
 
-Make sure that you have [composer](https://getcomposer.org/download/) and PHP 8.2 minimum installed on your system.
+- **`/api`** - REST API (Symfony + FrankenPHP + PostgreSQL + Mercure), see [api/README.md](api/README.md)
+- **`/web`** - Marketing website (React + Vite + Tailwind CSS)
+- **`/mobile`** - Cross-platform mobile app (React Native + Expo)
 
-[Docker compose](https://docs.docker.com/compose/) is recommended for database, although you can use PostgreSQL without container if you rather.
+## 🛠️ Tech Stack
 
-You will have to install [Mercure](https://mercure.rocks/) binary as well.
+- **TypeScript** - Type-safe development
+- **React** - UI framework
+- **React Native** - Mobile development
+- **Expo** - Mobile development platform
+- **Vite** - Build tool for web
+- **Tailwind CSS** - Styling (web)
+- **React Query** - Data fetching & caching
+- **Paraglide JS** - Internationalization
 
-## Install dependencies
+## 🚀 Getting Started
 
-```bash
-$ composer install
-```
+### Prerequisites
 
-## Set up database
+- Node.js
+- npm
+- For mobile development: [Expo Go](https://expo.dev/go) app on your phone, or iOS Simulator/Android Emulator
 
-Run database with docker-compose file :
-```bash
-$ docker-compose up -d
-```
+### Web Application
 
-... Or with any other way you choose.
-
-Then, create your database using this command :
-```bash
-$ bin/console doctrine:database:create
-```
-
-And run migrations (you can use quick notation as follow) :
-```bash
-$ bin/console do:mi:mi
-```
-
-## Generate Keypair for JWT Authentication
-
-This API is using JWT tokens to authenticate clients.
-A keypair must be generated in order to sign these JWTs. To do so, run :
-```bash
-$ bin/console lexik:jwt:generate-keypair --overwrite
-```
-
-## Mercure
-
-To use SSE events with Mercure, start with downloading Mercure binary on the [github release page](https://github.com/dunglas/mercure/releases), according to your dev environment.
-
-Unzip the archive anywhere your want in your PC (not in this project).
-Then, open `Caddyfile.dev` and add this line above the `route {` directive :
-```Caddyfile
-header Access-Control-Allow-Origin http://YOU-FRONT-END-APP-DOMAIN:PORT
-```
-
-To launch mercure, just launch this command :
-```bash
-$ MERCURE_PUBLISHER_JWT_KEY='dev-@1123581321-killer-mercure-secret' \
-MERCURE_SUBSCRIBER_JWT_KEY='dev-@1123581321-killer-mercure-secret' \
-./mercure run --config Caddyfile.dev
-```
-
-`MERCURE_PUBLISHER_JWT_KEY` & `MERCURE_SUBSCRIBER_JWT_KEY` must have the same value as the `MERCURE_JWT_SECRET` in your `.env`.
-
-Check Mercure on this url : https://localhost/.well-known/mercure/ui/
-
-You may have to authorize `unsecure https` on this domain.
-
-## Running the Symfony API
-
-If you have the Symfony CLI, just run :
-```bash
-$ symfony serve
-```
-
-Otherwise, use just php and run :
-```bash
-$ php -S 127.0.0.1:8000 -t public
-```
-
-# Tests & Static analysis
-
-A Makefile is provided to ease tests & static analysis commands.
-
-## PHPcs
+Navigate to the web directory and install dependencies:
 
 ```bash
-$ make phpcs
+cd web
+npm install
 ```
 
-## PHPstan
+Start the development server:
 
 ```bash
-$ make phpstan
+npm start
 ```
 
-## PHPstan
+The web app will be available at `https://localhost:4000`
+
+Build for production:
 
 ```bash
-$ make phpstan
+npm run build
 ```
 
-## Unit tests
+### Mobile Application
+
+Navigate to the mobile directory and install dependencies:
 
 ```bash
-$ make unit-tests
+cd mobile
+npm install
 ```
 
-## Functional tests
+Start the Expo development server:
 
 ```bash
-$ make functional-tests
+npm start
 ```
+
+Run on specific platforms:
+
+- Press `i` for iOS simulator
+- Press `a` for Android emulator
+- Scan QR code with Expo Go app for physical device
+
+Build for production:
+
+```bash
+# Android
+npm run build:android
+
+# iOS
+npm run build:ios
+```
+
+- `/mobile/messages/` and `/web/messages/` (compiled to `paraglide/` by `npm run paraglide`)
+
+## 📱 Features
+
+- Real-time game updates via Server-Sent Events (SSE)
+- Push notifications for game events
+- Multiple game modes (Free-for-all, Game Master)
+- Custom missions creation
+- Avatar selection
+- Room management
+- Multi-language support
+
+## 📄 License
+
+This project is private and proprietary.

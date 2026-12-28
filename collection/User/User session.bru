@@ -1,0 +1,20 @@
+meta {
+  name: User session
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{apiUrl}}/user/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

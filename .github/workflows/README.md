@@ -1,10 +1,10 @@
 # GitHub Actions Workflows
 
-This directory contains GitHub Actions workflows for the KillerAPI project.
+This directory contains GitHub Actions workflows for the API (`api/`). The mobile app and the web site have their own, `mobile.yml` and `web.yml`.
 
 ## Available Workflows
 
-### 1. Deploy (`deploy.yml`)
+### 1. Deploy (`api-deploy.yml`)
 
 Automatically deploys the application to production when a new version tag is pushed.
 
@@ -31,7 +31,7 @@ git push origin v1.0.0
 
 ---
 
-### 2. Manage Database (`database-manage.yml`)
+### 2. Manage Database (`api-database.yml`)
 
 Manually manage the database service on the production server.
 
@@ -74,11 +74,11 @@ Manually manage the database service on the production server.
 
 ---
 
-### 3. Push (`push.yml`)
+### 3. Push (`api.yml`)
 
 Runs tests and checks on every push to the repository.
 
-**Trigger:** Push to any branch
+**Trigger:** Push to any branch that changes `api/`
 
 ---
 
@@ -126,9 +126,9 @@ POSTGRES_VERSION=16  # Optional, defaults to 16
 .github/
 └── workflows/
     ├── README.md                 # This file
-    ├── deploy.yml                # Automatic deployment on tag push
-    ├── database-manage.yml       # Manual database management
-    └── push.yml                  # CI tests on push
+    ├── api-deploy.yml            # Automatic deployment on tag push
+    ├── api-database.yml          # Manual database management
+    └── api.yml                  # CI tests on push
 ```
 
 ## Best Practices

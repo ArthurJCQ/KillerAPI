@@ -1,0 +1,103 @@
+{
+  "name": "killerparty-mobile",
+  "main": "expo-router/entry",
+  "version": "2.11.0",
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ArthurJCQ/KillerAPI.git"
+  },
+  "scripts": {
+    "start": "npm run paraglide && expo start --clear",
+    "build:android:dev": "eas build --profile development --platform android --local",
+    "build:android:prod": "eas build --profile production --platform android --local",
+    "build:ios:prod": "eas build --profile production --platform ios --local",
+    "build:ios:preview": "eas build --profile preview --platform ios --local",
+    "paraglide": "paraglide-js compile --project ./project.inlang",
+    "lint": "eslint",
+    "typecheck": "tsc",
+    "format:check": "prettier --check \"{**/*.js,**/*.ts,**/*.tsx}\"",
+    "format:fix": "prettier --write \"{**/*.js,**/*.ts,**/*.tsx}\"",
+    "postinstall": "patch-package && npm run paraglide"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@tanstack/react-query": "^5.74.4",
+    "expo": "~58.1.5",
+    "expo-blur": "~58.0.7",
+    "expo-camera": "~58.0.15",
+    "expo-clipboard": "~58.0.4",
+    "expo-constants": "~58.0.16",
+    "expo-device": "~58.0.5",
+    "expo-haptics": "~58.0.8",
+    "expo-image": "~58.0.19",
+    "expo-linear-gradient": "~58.0.4",
+    "expo-linking": "~58.0.18",
+    "expo-localization": "~58.0.5",
+    "expo-navigation-bar": "~58.0.4",
+    "expo-notifications": "~58.1.12",
+    "expo-router": "~58.1.2",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "mixpanel-react-native": "^3.1.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-qrcode-svg": "^6.3.20",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-sse": "^1.2.1",
+    "react-native-svg": "15.16.0",
+    "react-native-worklets": "0.13.3",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@eslint/js": "^10.0.1",
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/plugin-message-format": "^4.6.4",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/npm": "^14.0.1",
+    "@semantic-release/release-notes-generator": "^15.0.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "@types/react": "~19.3.0",
+    "@typescript-eslint/utils": "^8.77.0",
+    "conventional-changelog-conventionalcommits": "^10.4.3",
+    "eslint": "^10.8.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-check-file": "^3.3.2",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "expo-dev-client": "~58.0.23",
+    "globals": "^17.15.1",
+    "patch-package": "^8.0.1",
+    "prettier": "^3.10.3",
+    "react-native-svg-transformer": "^1.5.1",
+    "semantic-release": "^26.0.3",
+    "semantic-release-monorepo": "^8.0.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.28"
+    },
+    "mixpanel-react-native": {
+      "uuid": "^11.1.1"
+    },
+    "css-what": "^8.1.0"
+  }
+}

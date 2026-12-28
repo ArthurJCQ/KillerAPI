@@ -1,0 +1,21 @@
+meta {
+  name: Create Room
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{apiUrl}}/room
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "isGameMastered": false
+  }
+}

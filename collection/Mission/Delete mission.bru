@@ -1,0 +1,15 @@
+meta {
+  name: Delete mission
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{apiUrl}}/mission/500
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

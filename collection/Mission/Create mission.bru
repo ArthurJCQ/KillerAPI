@@ -1,0 +1,26 @@
+meta {
+  name: Create mission
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{apiUrl}}/mission
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "content": "Mission 1"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

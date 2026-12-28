@@ -1,0 +1,53 @@
+name: Deploying web app
+
+on:
+  push:
+    paths:
+      - 'web/**'
+      - '.github/workflows/web.yml'
+    branches: [main]
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_HOST: ${{ secrets.HOST }}
+    defaults:
+      run:
+        working-directory: ./web
+
+    steps:
+      - name: Copy Repository
+        uses: actions/checkout@v7
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check linting
+        run: npm run lint
+
+      - name: Build packages
+        run: npm run build
+
+      # The site is still hosted outside this repository's server: the deploy
+      # steps only run once the five deploy secrets are set here.
+      - name: SSH auth
+        if: env.DEPLOY_HOST != ''
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.PRIVATE_KEY }}" > ~/.ssh/ci_key
+          chmod 600 ~/.ssh/ci_key
+          ssh-keyscan -p "${{ secrets.PORT }}" "${{ secrets.HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Deploy to production
+        if: env.DEPLOY_HOST != ''
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/ci_key -p ${{ secrets.PORT }} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            dist/ \
+            "${{ secrets.USER }}@${{ secrets.HOST }}:${{ secrets.DEPLOY_PATH }}/"

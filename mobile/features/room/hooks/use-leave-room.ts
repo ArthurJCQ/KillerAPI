@@ -1,0 +1,26 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
+
+import { USER_ENDPOINT } from '@/constants/endpoints';
+import { request } from '@/shared/utils/request';
+
+export function useLeaveRoom() {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
+  const mutationFn = () => {
+    return request<void>({
+      url: `${USER_ENDPOINT}`,
+      method: 'PATCH',
+      requestInit: { body: JSON.stringify({ room: null }) },
+    });
+  };
+
+  const onSuccess = async () => {
+    await queryClient.invalidateQueries({ queryKey: ['session'] });
+
+    router.replace('/');
+  };
+
+  return useMutation({ mutationFn, onSuccess });
+}

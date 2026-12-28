@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "name": "killerparty",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ],
+  "size": 0.003962516784667969,
+  "filesCount": 7
+}

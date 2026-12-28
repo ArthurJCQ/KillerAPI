@@ -1,0 +1,21 @@
+meta {
+  name: Start Room
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{apiUrl}}/room/7YCCW
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "status": "IN_GAME"
+  }
+}

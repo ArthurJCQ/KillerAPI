@@ -1,0 +1,20 @@
+meta {
+  name: Kill player
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{apiUrl}}/player/6/kill-target-request
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Switch mission
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{apiUrl}}/player/116/switch-mission
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

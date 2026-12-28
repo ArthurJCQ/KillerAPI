@@ -1,0 +1,26 @@
+meta {
+  name: Guess killer
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{apiUrl}}/player/116/guess-killer
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "guessedPlayerId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
