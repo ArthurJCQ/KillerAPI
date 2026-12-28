@@ -50,7 +50,7 @@
         "symfony/yaml": "^7.3"
     },
     "require-dev": {
-        "arty/php-coding-standard": "^2.0",
+        "arty/php-coding-standard": "^3.0",
         "codeception/codeception": "^5.0",
         "codeception/module-asserts": "^3.0",
         "codeception/module-db": "^3.0",
