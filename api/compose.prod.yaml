@@ -1,4 +1,7 @@
 # Production configuration
+# Keep the project name the stack had before the move into api/: Compose derives
+# it from the folder name, and a new name would start on empty volumes.
+name: killerapi
 services:
   php:
     image: ${IMAGES_PREFIX:-}app-php

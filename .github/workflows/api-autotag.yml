@@ -5,6 +5,8 @@ on:
       - closed
     branches:
       - main
+    paths:
+      - 'api/**'
 
 jobs:
   build:

@@ -63,7 +63,7 @@ jobs:
             echo "🗄️ Managing database service: $ACTION"
 
             # Navigate to application directory
-            cd $APP_DIR
+            cd $APP_DIR/api
 
             # Perform the requested action
             case $ACTION in

@@ -1,8 +1,15 @@
 name: KillerAPI push actions
-on: [push]
+on:
+  push:
+    paths:
+      - 'api/**'
+      - '.github/workflows/api.yml'
 jobs:
   tests:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./api
     strategy:
       fail-fast: true
       matrix:

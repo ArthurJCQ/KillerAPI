@@ -74,6 +74,15 @@ jobs:
             echo "🏷️  Checking out tag: $TAG_NAME"
             git checkout ${TAG_NAME}
 
+            # L'API vit dans api/ depuis le passage en monorepo
+            cd api
+
+            # Les fichiers non versionnés (clés JWT) doivent avoir suivi le code dans api/
+            if [ ! -f config/jwt/private.pem ]; then
+              echo "❌ api/config/jwt/private.pem is missing: move the untracked files (config/jwt, config/apple, .env.local, backups) into api/ first"
+              exit 1
+            fi
+
             # Construire la nouvelle image Docker avant d'arrêter les conteneurs
             echo "📦 Building new Docker image..."
             APP_ENV=$APP_ENV \
