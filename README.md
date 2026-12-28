@@ -1,11 +1,12 @@
 # Killerparty
 
-This repository contains the **frontend** source code for the **Killerparty** app - a social game where players must eliminate their targets while avoiding being killed themselves.
+This repository contains the source code of the **Killerparty** app, API included - a social game where players must eliminate their targets while avoiding being killed themselves.
 
 ## 🏗️ Project Structure
 
-This monorepo contains two applications:
+This monorepo contains three applications:
 
+- **`/api`** - REST API (Symfony + FrankenPHP + PostgreSQL + Mercure), see [api/README.md](api/README.md)
 - **`/web`** - Marketing website (React + Vite + Tailwind CSS)
 - **`/mobile`** - Cross-platform mobile app (React Native + Expo)
 
